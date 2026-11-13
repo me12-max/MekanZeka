@@ -1,0 +1,58 @@
+name: aetheros_app
+description: AetherOS — AI destekli yerel otomasyon runtime
+
+publish_to: "none"
+version: 0.1.0+1
+
+# Flutter 3.47.x (stable) + Dart 3.13.x — https://docs.flutter.dev/release/release-notes
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0 <3.48.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  flutter_rust_bridge: ^2.12.0
+  path_provider: ^2.1.5
+  # frb_generated.dart (UuidValue) tarafından kullanılır.
+  uuid: ^4.5.1
+  flutter_riverpod: ^2.6.1
+  # bridge/types.dart (freezed) tarafından kullanılır.
+  freezed_annotation: ^3.1.0
+
+  # Sprint 3 — WASM modül yükleyici + lokal depolama
+  file_picker: ^8.3.7
+  shared_preferences: ^2.5.3
+
+  # Çoklu AI provider Ayarları (API key güvenli depolama)
+  flutter_secure_storage: ^9.2.4
+  http: ^1.3.0
+  archive: ^4.0.2
+
+  # Workbench code editor — native Flutter, Monaco-class features
+  re_editor: ^0.10.0
+  re_highlight: ^0.0.3
+
+  sentry_flutter: ^10.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  # flutter_rust_bridge_codegen tarafından çağrılır; kaldırmayın.
+  ffigen: ^18.1.0
+  freezed: ^4.0.3
+  build_runner: ^2.4.15
+
+# ============================================================
+# KRİTİK: Bu bölüm olmadan Material Icons fontu APK'ya dahil
+# edilmez ve TÜM ikonlar (Icons.* — geri ok, arama, ayarlar,
+# her şey) kutu (□) olarak görünür. _rounded/_outlined
+# varyantlarıyla ilgisi yok — bu eksik bölüm yüzünden font
+# hiç paketlenmiyordu.
+# ============================================================
+flutter:
+  uses-material-design: true

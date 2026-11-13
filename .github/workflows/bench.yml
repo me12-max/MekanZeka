@@ -1,0 +1,104 @@
+name: ⏱️ Rust Bench
+
+# Telefonda (Termux) tam ölçüm pratik değil: LTO'lu bench profili çok uzun derleniyor
+# ve ısınan cihaz sonuçları oynatıyor. Bu iş benches/runtime_bench.rs'yi GitHub'da çalıştırır.
+#
+# Tetikleyiciler:
+#   - elle (Actions → "Rust Bench" → Run workflow)
+#   - haftalık (pazartesi 03:00 UTC) — trend takibi
+# Her push'ta ÇALIŞMAZ: paylaşımlı runner'larda ölçüm gürültülüdür, CI'ı yavaşlatır.
+#
+# Önceki çalışmayla karşılaştırma: target/criterion önbelleğe alınır; Criterion bir
+# sonraki çalışmada "change: ±x%" satırlarını önceki sonuca göre yazar. Ham HTML raporu
+# ve metin çıktısı artifact olarak saklanır.
+# NOT: Paylaşımlı runner'da ±5-10% oynama normaldir; yalnızca belirgin ve tekrarlanan
+# sapmaları regresyon say.
+
+on:
+  workflow_dispatch:
+    inputs:
+      filter:
+        description: "Yalnızca bu gruplar (örn. task_queue, security). Boş = hepsi"
+        required: false
+        default: ""
+      quick:
+        description: "Hızlı mod (--quick, daha az doğru)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 3 * * 1'
+
+env:
+  RUST_VERSION: '1.99.1'
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+concurrency:
+  group: bench-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bench:
+    name: ⏱️ runtime_bench
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: bench
+
+      # Önceki sonuçlar (karşılaştırma tabanı). Her çalışma yeni anahtarla kaydedilir,
+      # restore-keys en sonuncuyu getirir.
+      - name: Önceki ölçümleri geri yükle
+        uses: actions/cache@v5
+        with:
+          path: target/criterion
+          key: criterion-${{ github.run_id }}
+          restore-keys: |
+            criterion-
+
+      - name: Bench çalıştır
+        shell: bash
+        env:
+          FILTER: ${{ inputs.filter }}
+          QUICK: ${{ inputs.quick }}
+        run: |
+          set -o pipefail
+          args=()
+          [ -n "$FILTER" ] && args+=("$FILTER")
+          extra=(--noplot)
+          [ "$QUICK" = "true" ] && extra+=(--quick)
+          cargo bench --bench runtime_bench --locked -- "${args[@]}" "${extra[@]}" \
+            2>&1 | tee bench-output.txt
+
+      - name: Özet
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## runtime_bench"
+            echo
+            echo "Değişim satırları (önceki çalışmaya göre):"
+            echo '```'
+            grep -E "^(task_|scheduler|backpressure|retry|events_metrics|security)|time:|change:|Performance has|No change|within noise" bench-output.txt || true
+            echo '```'
+            echo
+            echo "Payload boyutları:"
+            echo '```'
+            grep "^payload\[" bench-output.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: criterion-report
+          path: |
+            bench-output.txt
+            target/criterion/**/report/index.html
+            target/criterion/**/new/estimates.json
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,3 @@
+# Merge into flutter_app/pubspec.yaml dependencies:
+dependencies:
+  sentry_flutter: ^8.14.0

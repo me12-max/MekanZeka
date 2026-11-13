@@ -1,0 +1,513 @@
+name: 🚀 Build Android APK
+
+on:
+  push:
+    branches: [main, develop, release/**]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+# Maliyet: push'ta yalnızca analiz+test çalışır; üst üste push'larda eski çalışma
+# iptal edilir. APK üreten çalışmalar ([apk] / elle / release) iptal EDİLMEZ.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' && !contains(github.event.head_commit.message, '[apk]') && !startsWith(github.ref, 'refs/heads/release/') }}
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: '3.47.8'
+  # Rust araç zinciri sabit (ci.yml ile aynı tutulmalı).
+  RUST_VERSION: '1.99.1'
+  NDK_VERSION: '27.0.12077973'
+  RUST_ANDROID_FEATURES: '--no-default-features --features backend-wasmi'
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  # ─────────────────────────────────────────────────────────────────────────
+  # JOB 0: FRB artifacts
+  # Generated dosyalar repoda commit'li. CI'da regenerate ETME —
+  # flutter_rust_bridge_codegen bu codebase'de 30+ dk asılı kalıyor
+  # (tüm crate parse + duplicate type merge). Yerelde gerektiğinde:
+  #   cd flutter_app && flutter_rust_bridge_codegen generate
+  # ─────────────────────────────────────────────────────────────────────────
+  codegen:
+    name: ⚙️ FRB Codegen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v5
+
+      - name: ✅ Commit'li generated dosyaları doğrula + hash senkron
+        id: frb_check
+        run: |
+          set -euo pipefail
+          echo "FRB generate CI'da atlanıyor (hang riski). Commit'li çıktılar kullanılıyor."
+          test -f src/frb_generated.rs || { echo "❌ src/frb_generated.rs yok"; exit 1; }
+          test -f flutter_app/lib/src/rust/frb_generated.dart || { echo "❌ frb_generated.dart yok"; exit 1; }
+          test -d flutter_app/lib/src/rust || { echo "❌ lib/src/rust yok"; exit 1; }
+
+          # bridge_api barrel yoksa oluştur (export listesi)
+          barrel=flutter_app/lib/src/rust/api/bridge_api.dart
+          if [ ! -f "$barrel" ] && [ -d flutter_app/lib/src/rust/bridge/api ]; then
+            {
+              echo "// GENERATED (CI) — elle düzenlemeyin."
+              echo "// ignore_for_file: directives_ordering"
+              for f in $(ls flutter_app/lib/src/rust/bridge/api/*.dart 2>/dev/null | grep -v '\.\(freezed\|g\)\.dart$' | sort); do
+                echo "export '../bridge/api/$(basename "$f")';"
+              done
+            } > "$barrel"
+            echo "📦 bridge_api.dart oluşturuldu"
+          fi
+
+          # ── Content hash senkron kontrolü (erken fail) ──────────────────
+          RUST_HASH=$(grep -oP 'FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH:\s*i32\s*=\s*\K-?\d+' src/frb_generated.rs || true)
+          DART_HASH=$(grep -oP 'rustContentHash\s*=>\s*\K-?\d+' flutter_app/lib/src/rust/frb_generated.dart || true)
+
+          echo "Rust content hash : ${RUST_HASH:-YOK}"
+          echo "Dart content hash : ${DART_HASH:-YOK}"
+
+          if [ -z "${RUST_HASH:-}" ] || [ -z "${DART_HASH:-}" ]; then
+            echo "❌ Content hash okunamadı — generated dosyalar bozuk olabilir"
+            exit 1
+          fi
+          if [ "$RUST_HASH" != "$DART_HASH" ]; then
+            echo "❌ FRB content hash uyuşmazlığı!"
+            echo "   Rust ($RUST_HASH) ≠ Dart ($DART_HASH)"
+            echo "   Çözüm: yerelde 'flutter_rust_bridge_codegen generate' çalıştırıp"
+            echo "   hem src/frb_generated.rs hem flutter_app/lib/src/rust/ commit edin."
+            exit 1
+          fi
+          echo "✅ Hash'ler eşleşiyor ($RUST_HASH)"
+          echo "hash=$RUST_HASH" >> "$GITHUB_OUTPUT"
+
+          echo "✅ Generated artifacts hazır"
+          ls -la src/frb_generated.rs flutter_app/lib/src/rust/frb_generated.dart
+
+      - name: 📤 Üretilen dosyaları artifact olarak yükle
+        uses: actions/upload-artifact@v7
+        with:
+          name: frb-generated
+          path: |
+            src/frb_generated.rs
+            flutter_app/lib/src/rust/
+          retention-days: 1
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # JOB: Analyzer gate — error = 0 (APK'yı bloklar)
+  # ─────────────────────────────────────────────────────────────────────────
+  analyze:
+    name: 🔍 Analyze (error=0)
+    runs-on: ubuntu-24.04
+    needs: codegen
+    timeout-minutes: 20
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v5
+
+      - name: 📥 FRB artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: frb-generated
+          path: .
+
+      - name: 🐦 Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: 📦 pub get
+        working-directory: flutter_app
+        run: flutter pub get
+
+      - name: 🌐 l10n ARB ↔ Dart sync
+        working-directory: flutter_app
+        run: python3 tool/l10n_gen.py --check
+
+      - name: 🔍 Analyzer gate (error = 0)
+        working-directory: flutter_app
+        run: bash tool/check_analyze.sh lib
+
+      - name: 📏 God-file size guard
+        working-directory: flutter_app
+        run: bash tool/check_file_sizes.sh
+
+      - name: 🔥 Critical path smoke (blocking)
+        working-directory: flutter_app
+        run: bash tool/run_smoke.sh
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # JOB: Test + coverage — soft gate (APK'yı bloklamaz)
+  # ─────────────────────────────────────────────────────────────────────────
+  quality-test:
+    name: 🧪 Test & Coverage
+    runs-on: ubuntu-24.04
+    needs: codegen
+    timeout-minutes: 30
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v5
+
+      - name: 📥 FRB artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: frb-generated
+          path: .
+
+      - name: 🐦 Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: 📦 pub get
+        working-directory: flutter_app
+        run: flutter pub get
+
+      - name: 🧪 flutter test + coverage (floor 24%)
+        working-directory: flutter_app
+        run: |
+          flutter test --coverage
+          MIN_COVERAGE_PCT=24 bash tool/check_coverage.sh
+
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # JOB 1: Rust → .so  (arm64-v8a & armeabi-v7a paralel)
+  # ─────────────────────────────────────────────────────────────────────────
+  build-rust:
+    name: 🦀 Rust → ${{ matrix.abi }}
+    runs-on: ubuntu-24.04
+    needs: codegen
+    timeout-minutes: 60
+    # Maliyet: Rust derleme + APK yalnızca elle / [apk] / release dalında.
+    # build-apk bu işe bağlı olduğu için o da otomatik atlanır.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[apk]') || startsWith(github.ref, 'refs/heads/release/')
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - abi: arm64-v8a
+            rust_target: aarch64-linux-android
+          - abi: armeabi-v7a
+            rust_target: armv7-linux-androideabi
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v5
+
+      - name: 📥 Üretilen FRB dosyaları indir
+        uses: actions/download-artifact@v8
+        with:
+          name: frb-generated
+          # Dosyalar orijinal yollarına yerleşir
+          path: .
+
+      - name: 🔑 FRB content hash oku
+        id: frb_hash
+        run: |
+          set -euo pipefail
+          HASH=$(grep -oP 'FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH:\s*i32\s*=\s*\K-?\d+' src/frb_generated.rs || echo "none")
+          echo "hash=$HASH" >> "$GITHUB_OUTPUT"
+          echo "FRB content hash: $HASH"
+
+      - name: ☕ Java 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: 📦 Android NDK
+        run: |
+          SDKMANAGER=$(find "${ANDROID_SDK_ROOT}/cmdline-tools" \
+            -name "sdkmanager" -type f 2>/dev/null | sort -V | tail -1)
+          [ -z "$SDKMANAGER" ] && SDKMANAGER=$(which sdkmanager 2>/dev/null || true)
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          NDK_PATH="${ANDROID_SDK_ROOT}/ndk/${{ env.NDK_VERSION }}"
+          # İndirme zaman zaman bozuk zip döndürüyor ("Error reading Zip content from a
+          # SeekableByteChannel", 2026-11-02 armeabi-v7a). Kod hatası değil, geçici ağ
+          # sorunu: yarım kurulumu silip yeniden dene; sonunda kurulumu doğrula.
+          for attempt in 1 2 3; do
+            if "$SDKMANAGER" "ndk;${{ env.NDK_VERSION }}" && [ -f "$NDK_PATH/source.properties" ]; then
+              echo "✓ NDK kuruldu (deneme $attempt)"
+              break
+            fi
+            echo "⚠ NDK kurulumu başarısız (deneme $attempt/3); temizleniyor"
+            rm -rf "$NDK_PATH" "${ANDROID_SDK_ROOT}/.temp"
+            [ "$attempt" = 3 ] && { echo "❌ NDK 3 denemede kurulamadı"; exit 1; }
+            sleep $((attempt * 10))
+          done
+          echo "ANDROID_NDK_HOME=$NDK_PATH" >> $GITHUB_ENV
+          echo "NDK_HOME=$NDK_PATH"         >> $GITHUB_ENV
+          echo "${NDK_PATH}/toolchains/llvm/prebuilt/linux-x86_64/bin" >> $GITHUB_PATH
+
+      - name: 🦀 Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          targets: ${{ matrix.rust_target }}
+
+      # Cache key artık FRB content hash içeriyor.
+      # frb_generated.rs değişince eski .so cache'i otomatik geçersiz olur.
+      - name: 🗃️ Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: android-${{ matrix.rust_target }}-frb-${{ steps.frb_hash.outputs.hash }}
+          cache-on-failure: true
+
+      - name: 🔧 cargo-ndk cache
+        id: cargo-ndk-cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.cargo/bin/cargo-ndk
+          key: cargo-ndk-3.5.4-${{ runner.os }}-${{ runner.arch }}
+
+      - name: 🔧 cargo-ndk kur
+        if: steps.cargo-ndk-cache.outputs.cache-hit != 'true'
+        run: cargo install cargo-ndk --version 3.5.4
+
+      - name: 🩹 Android kaynak patch'leri
+        run: |
+          # memory.rs → wasmtime-only guard
+          if ! head -1 src/wasm/memory.rs | grep -q "cfg(feature"; then
+            { printf '#![cfg(feature = "backend-wasmtime")]\n'; \
+              cat src/wasm/memory.rs; } > /tmp/mem.rs && mv /tmp/mem.rs src/wasm/memory.rs
+          fi
+          # frb_generated.rs lib.rs'e bağlı mı?
+          if [ -f src/frb_generated.rs ]; then
+            if ! grep -q "mod frb_generated" src/lib.rs; then
+              printf '\npub mod frb_generated;\n' >> src/lib.rs
+              echo "✓ mod frb_generated eklendi"
+            else
+              echo "✓ mod frb_generated zaten var"
+            fi
+          else
+            echo "❌ src/frb_generated.rs YOK — codegen artifact kontrol et!"
+            exit 1
+          fi
+
+      - name: 🏗️ Rust .so → ${{ matrix.abi }}
+        run: |
+          cargo ndk \
+            --target ${{ matrix.rust_target }} \
+            --output-dir flutter_app/android/app/src/main/jniLibs \
+            build --release \
+            --lib \
+            ${{ env.RUST_ANDROID_FEATURES }}
+
+      - name: ✅ Content hash senkron (post-build)
+        run: |
+          set -euo pipefail
+          DART_HASH=$(grep -oP 'rustContentHash\s*=>\s*\K-?\d+' flutter_app/lib/src/rust/frb_generated.dart)
+          RUST_HASH=$(grep -oP 'FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH:\s*i32\s*=\s*\K-?\d+' src/frb_generated.rs)
+          SO="flutter_app/android/app/src/main/jniLibs/${{ matrix.abi }}/libaetheros.so"
+
+          echo "Dart hash : $DART_HASH"
+          echo "Rust hash : $RUST_HASH"
+          echo "SO path   : $SO"
+
+          if [ "$DART_HASH" != "$RUST_HASH" ]; then
+            echo "❌ FRB content hash uyuşmazlığı! Codegen çıktıları senkron değil."
+            exit 1
+          fi
+          test -f "$SO" || { echo "❌ $SO üretilmedi"; exit 1; }
+          echo "✅ Hash'ler eşleşiyor ($DART_HASH) — ${{ matrix.abi }} .so hazır"
+
+      - name: 📤 .so artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: rust-so-${{ matrix.abi }}
+          path: flutter_app/android/app/src/main/jniLibs/${{ matrix.abi }}/libaetheros.so
+          retention-days: 1
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # JOB 2: Flutter APK
+  # ─────────────────────────────────────────────────────────────────────────
+  build-apk:
+    name: 📱 Flutter APK
+    runs-on: ubuntu-24.04
+    needs: [build-rust, analyze]
+    timeout-minutes: 40
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v5
+
+      - name: 📥 Üretilen FRB dosyaları indir
+        uses: actions/download-artifact@v8
+        with:
+          name: frb-generated
+          path: .
+
+      - name: ☕ Java 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: 📁 jniLibs dizinleri
+        run: |
+          mkdir -p flutter_app/android/app/src/main/jniLibs/arm64-v8a
+          mkdir -p flutter_app/android/app/src/main/jniLibs/armeabi-v7a
+
+      - name: 📥 arm64-v8a .so
+        uses: actions/download-artifact@v8
+        with:
+          name: rust-so-arm64-v8a
+          path: flutter_app/android/app/src/main/jniLibs/arm64-v8a
+
+      - name: 📥 armeabi-v7a .so
+        uses: actions/download-artifact@v8
+        with:
+          name: rust-so-armeabi-v7a
+          path: flutter_app/android/app/src/main/jniLibs/armeabi-v7a
+
+      - name: 🐦 Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: 📝 local.properties
+        run: |
+          echo "flutter.sdk=${FLUTTER_ROOT}" > flutter_app/android/local.properties
+          echo "sdk.dir=${ANDROID_SDK_ROOT}"  >> flutter_app/android/local.properties
+
+      - name: 📦 Flutter pub get
+        working-directory: flutter_app
+        run: flutter pub get
+
+      - name: 🔐 Release keystore (optional secrets)
+        working-directory: flutter_app
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+            cat > android/key.properties <<EOF
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF
+            echo "Release keystore configured"
+          else
+            echo "::warning title=Debug imzası::KEYSTORE_BASE64 secret'ı yok — APK debug anahtarıyla imzalanıyor (yalnızca geliştirme/test için)."
+          fi
+
+      - name: 🏗️ APK derle
+        working-directory: flutter_app
+        run: |
+          flutter build apk \
+            --release \
+            --split-per-abi \
+            --build-number=${{ github.run_number }}
+
+      - name: 🧹 Keystore temizle
+        if: always()
+        working-directory: flutter_app
+        run: rm -f android/key.properties android/app/upload-keystore.jks
+
+      - name: 📤 APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: aetheros-apk-${{ github.run_number }}
+          path: flutter_app/build/app/outputs/flutter-apk/*.apk
+          retention-days: 3
+
+      - name: 📋 Cihaz smoke checklist hazırla
+        if: always()
+        run: |
+          set -euo pipefail
+          HASH=$(grep -oP 'rustContentHash\s*=>\s*\K-?\d+' flutter_app/lib/src/rust/frb_generated.dart 2>/dev/null || echo "n/a")
+          TEMPLATE="docs/DEVICE_SMOKE_CHECKLIST.md"
+          if [ ! -f "$TEMPLATE" ]; then
+            TEMPLATE="flutter_app/docs/DEVICE_SMOKE_CHECKLIST.md"
+          fi
+          mkdir -p device_smoke
+          if [ -f "$TEMPLATE" ]; then
+            # Use | delimiters — branch names may contain /
+            sed -e "s|\${BUILD_NUMBER}|${{ github.run_number }}|g" \
+                -e "s|\${BRANCH}|${{ github.ref_name }}|g" \
+                -e "s|\${FRB_HASH}|$HASH|g" \
+                "$TEMPLATE" > device_smoke/DEVICE_SMOKE_CHECKLIST.md
+          else
+            echo "# Checklist template missing in repo" > device_smoke/DEVICE_SMOKE_CHECKLIST.md
+          fi
+          {
+            echo ""
+            echo "---"
+            echo ""
+            echo "## CI meta"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Run | [#${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) |"
+            echo "| Commit | \`${{ github.sha }}\` |"
+            echo "| Actor | ${{ github.actor }} |"
+            echo "| FRB hash | \`$HASH\` |"
+            echo ""
+            echo "APK artifact: \`aetheros-apk-${{ github.run_number }}\`"
+          } >> device_smoke/DEVICE_SMOKE_CHECKLIST.md
+          echo "Checklist written:"
+          head -20 device_smoke/DEVICE_SMOKE_CHECKLIST.md
+
+      - name: 📤 Cihaz smoke checklist artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: device-smoke-checklist-${{ github.run_number }}
+          path: device_smoke/DEVICE_SMOKE_CHECKLIST.md
+          retention-days: 3
+
+      - name: 📊 Build özeti
+        if: always()
+        run: |
+          HASH=$(grep -oP 'rustContentHash\s*=>\s*\K-?\d+' flutter_app/lib/src/rust/frb_generated.dart 2>/dev/null || echo "n/a")
+          echo "## 🚀 AetherOS Android Build" >> $GITHUB_STEP_SUMMARY
+          echo "| | |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|" >> $GITHUB_STEP_SUMMARY
+          echo "| Build | #${{ github.run_number }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Branch | \`${{ github.ref_name }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| Flutter | ${{ env.FLUTTER_VERSION }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| NDK | ${{ env.NDK_VERSION }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Backend | wasmi |" >> $GITHUB_STEP_SUMMARY
+          echo "| FRB content hash | \`$HASH\` |" >> $GITHUB_STEP_SUMMARY
+          echo "### 📦 APK'lar" >> $GITHUB_STEP_SUMMARY
+          find flutter_app/build/app/outputs/flutter-apk -name "*.apk" 2>/dev/null | \
+            while read f; do
+              echo "- \`$(basename $f)\` ($(du -sh $f | cut -f1))" >> $GITHUB_STEP_SUMMARY
+            done || echo "APK üretilemedi" >> $GITHUB_STEP_SUMMARY
+
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### 📋 Cihaz smoke" >> $GITHUB_STEP_SUMMARY
+          echo "APK ile birlikte artifact: \`device-smoke-checklist-${{ github.run_number }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Kurulum sonrası checklist maddelerini işaretleyin (AI rehydrate, WASM→task fail/retry, terminal ask/confirm)." >> $GITHUB_STEP_SUMMARY
+          if [ -f device_smoke/DEVICE_SMOKE_CHECKLIST.md ]; then
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "<details><summary>Checklist önizleme</summary>" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            # Summary'ye ilk 40 satır
+            head -40 device_smoke/DEVICE_SMOKE_CHECKLIST.md >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "</details>" >> $GITHUB_STEP_SUMMARY
+          fi

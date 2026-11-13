@@ -1,0 +1,37 @@
+// flutter_app/android/build.gradle (root)
+// Flutter 3.16+ — plugin tanımları settings.gradle'a taşındı.
+// Bu dosya artık yalnızca subproject config için kullanılır.
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = "../build"
+
+// Eski plugin'ler (örn. file_picker 8.x → compileSdk 34) flutter_plugin_android_lifecycle'ın
+// istediği API 36 ile derlenmeli; aksi hâlde :checkReleaseAarMetadata kırılır.
+// ÖNEMLİ: evaluationDependsOn bloğundan ÖNCE kayıtlı olmalı.
+subprojects {
+    afterEvaluate { p ->
+        if (p.name != "app" && p.hasProperty("android")) {
+            try {
+                def cur = p.android.compileSdk
+                if (cur == null || cur < 36) { p.android.compileSdk = 36 }
+            } catch (Throwable ignored) {
+                p.android.compileSdkVersion(36)
+            }
+        }
+    }
+}
+
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

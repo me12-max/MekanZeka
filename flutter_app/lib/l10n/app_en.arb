@@ -1,0 +1,1108 @@
+{
+  "@@locale": "en",
+  "active": "Active",
+  "activeModel": "Active model",
+  "activityBar": "Activity bar",
+  "add": "Add",
+  "addNode": "Add node",
+  "addNodeTitle": "Add new node",
+  "addStep": "Add step",
+  "addressRequired": "Address cannot be empty.",
+  "agentDetail": "Agent detail",
+  "agentEmpty": "No agents yet\nStart an agent by setting an objective",
+  "agentHintMessage": "Write a message to the agent…",
+  "agentHintObjective": "Write a goal for the agent…",
+  "agentId": "Agent ID",
+  "agentManagement": "Agent management",
+  "agentNoSession": "No agent session",
+  "agentPanelEmptyHint": "Task context, plan and approvals appear here.",
+  "agentPrimaryHintMessage": "Agent panel is available in the secondary sidebar.",
+  "agentPrimaryHintTitle": "Agent",
+  "agentStarted": "Agent started",
+  "agentSummary": "Agent summary",
+  "agentTitle": "Agent",
+  "aiAssistant": "AI Assistant",
+  "aiInference": "AI inference",
+  "aiProviderSettings": "AI Provider Settings",
+  "aiProviders": "AI providers",
+  "aiProvidersCardBody": "Manage Anthropic, OpenAI, Gemini, and Ollama in one place. API keys are stored securely.",
+  "aiProvidersFooter": "Models and API keys are stored separately from operational settings (backup, audit, chrome).",
+  "aiProvidersSubtitle": "Anthropic, OpenAI, Gemini, Ollama — required for agent plan generation",
+  "aiSettingsIntro": "To activate a model, enter an API key (Gemini is free) or connect to an Ollama server running on your own device/network. If you connect multiple models, you choose which one is used.",
+  "aiSettingsIntroCloud": "Enter an API key to activate a model (Gemini has a free tier), or run a local/network model.",
+  "aiSettingsIntroOllama": "Connect to an Ollama server. If multiple models are available, you choose which one to use.",
+  "aiSettingsTitle": "AI Settings",
+  "anchorBrokenTitle": "Anchor found but the chain is broken",
+  "anchorInvalidDetail": "The chain head is a 64-character hexadecimal (hex) value.",
+  "anchorInvalidTitle": "Invalid anchor",
+  "anchorMissingTitle": "Anchor not in the chain",
+  "anchorPasteHint": "Paste the chain-head hash you previously copied and saved somewhere safe.",
+  "anchorVerifiedTitle": "Anchor verified",
+  "apiKey": "API Key",
+  "apiKeyHint": "Enter API key",
+  "apiKeyRequired": "API key required",
+  "apiKeyStored": "•••••••• saved — enter a new key to change",
+  "appInitFailed": "AetherApplication failed to start.",
+  "appTitle": "AetherOS",
+  "apply": "Apply",
+  "approvalDenied": "Approval denied",
+  "approvalsEmptyHint": "Appears here when a risky command is about to run.",
+  "approve": "Approve",
+  "approved": "Approved",
+  "askAboutAutomation": "Ask about WASM, workflows and automation",
+  "askAgentToFix": "Ask the agent to fix",
+  "askQuestionHint": "Ask a question...",
+  "assignShortcutsHint": "Assign shortcuts to commands, see conflicts",
+  "attachFile": "Attach file",
+  "attemptLabel": "Attempt",
+  "auditAsAgentRuns": "Records are chained as the agent runs.",
+  "auditChainOk": "Integrity verified",
+  "auditEmpty": "No audit records yet",
+  "auditLoadFailed": "Could not load audit records",
+  "auditLogs": "Audit logs",
+  "auditLogsSubtitle": "What the agent did; integrity verified with a hash chain",
+  "auditLogsTitle": "Audit logs",
+  "auditNothingToVerify": "Nothing to verify yet",
+  "auditTitle": "Audit",
+  "awaitingApprovalGoTo": "Awaiting approval — go to Pending Approvals",
+  "backupApiKeysExcluded": "API keys are never included in backups.",
+  "backupCardBody": "Backup / restore WASM modules and script cache. API keys are not included.",
+  "backupExport": "Export backup",
+  "backupImport": "Restore backup",
+  "backupRestore": "Backup and restore",
+  "backupRestoreSubtitle": "WASM modules and script cache — API keys are not included in backups",
+  "backupSaveDialog": "Save AetherOS backup",
+  "backupTitle": "Backup",
+  "backupV2Note": "AetherOS v2 backups store real WASM binaries inside the ZIP.",
+  "bottomPanel": "Bottom panel",
+  "builtinMode": "Built-in mode",
+  "builtinOnlyInfo": "This device has no real process/PTY; only built-in commands work (type help).",
+  "cancel": "Cancel",
+  "cancelAction": "Cancel",
+  "cancelTask": "Cancel task",
+  "cancelTaskTitle": "Cancel this task?",
+  "cancelTasksBody": "Tasks will be stopped. This cannot be undone.",
+  "cancelled": "Cancelled",
+  "capDescAiReasoning": "Allows tools that can call the AI provider.",
+  "capDescGithubAccess": "Reads workflow and run status and failed-step logs in GitHub Actions; triggers workflows (triggering goes to Pending Approvals). Requires a GitHub connection under Settings first.",
+  "capDescLogRead": "Reads system logs and the logs of the agent's own tasks.",
+  "capDescRemoteExecution": "Can run jobs on other nodes in the cluster.",
+  "capDescTaskExecution": "Registers WASM modules, submits tasks, queries their status, cancels or resubmits them. Only sees agent-originated tasks; registering, submitting and resubmitting go to Pending Approvals.",
+  "capDescTerminalExecution": "Runs commands on the device. Safe read commands (e.g. git status) run without approval; others go to Pending Approvals. Interpreters such as sh/python are always rejected.",
+  "capDescWasmExecution": "Runs registered WASM modules / scripts.",
+  "capDescWorkflowExecution": "Can start workflows.",
+  "capDescWorkspaceMutate": "Renames or DELETES files and folders in the workspace. Every operation goes to Pending Approvals.",
+  "capDescWorkspaceRead": "Reads, lists and searches files in the workspace; sees git status. Cannot leave the workspace. Reading .git contents requires separate approval.",
+  "capDescWorkspaceWrite": "Creates files/folders in the workspace, writes and edits files. Cannot write outside the workspace or into .git.",
+  "capLabelAiReasoning": "AI reasoning",
+  "capLabelLogRead": "Log reading",
+  "capLabelRemoteExecution": "Remote node",
+  "capLabelTaskExecution": "Task queue",
+  "capLabelWasmExecution": "WASM",
+  "capLabelWorkspaceMutate": "File delete/move",
+  "capLabelWorkspaceRead": "File reading",
+  "capLabelWorkspaceWrite": "File writing",
+  "capabilities": "Capabilities:",
+  "capabilitiesLabel": "Capabilities:",
+  "categoryAgent": "Agent",
+  "categoryEditor": "Editor",
+  "categoryGeneral": "General",
+  "categoryGit": "Git",
+  "categoryPreferences": "Preferences",
+  "categoryView": "View",
+  "categoryWorkspace": "Workspace",
+  "chainBroken": "Chain broken",
+  "changesHeader": "CHANGES",
+  "chooseFile": "Choose file",
+  "clarifyTitle": "A small clarification",
+  "clear": "Clear",
+  "clearFilter": "Clear filter",
+  "clearScreen": "Clear screen",
+  "clearSearch": "Clear search",
+  "clearSelection": "Clear selection",
+  "clearView": "Clear view",
+  "close": "Close",
+  "closePanel": "Close panel",
+  "cmdAgentNewSession": "New Agent Session",
+  "cmdAgentStop": "Stop Agent",
+  "cmdEditorCloseTab": "Close Editor",
+  "cmdEditorCloseTabDesc": "Close active tab with dirty protection (shell-owned)",
+  "cmdEditorGoToDefinition": "Go to definition",
+  "cmdEditorGoToDefinitionDesc": "Language server: go to the definition of the symbol under the cursor",
+  "cmdEditorNextProblem": "Next problem",
+  "cmdEditorNextProblemDesc": "Go to the next error/warning after the cursor in the active file",
+  "cmdEditorNextTab": "Next Tab",
+  "cmdEditorOpenFile": "Open File",
+  "cmdEditorPrevProblem": "Previous problem",
+  "cmdEditorPrevProblemDesc": "Go to the previous error/warning before the cursor in the active file",
+  "cmdEditorPreviousTab": "Previous Tab",
+  "cmdEditorRedo": "Redo",
+  "cmdEditorRedoDesc": "Redo in active editor (shell-owned)",
+  "cmdEditorResetPreferences": "Reset Editor Preferences",
+  "cmdEditorResetPreferencesDesc": "Clear word-wrap and line-number overrides (use platform defaults)",
+  "cmdEditorSaveAll": "Save All",
+  "cmdEditorSaveAllDesc": "Save all dirty editors (shell-owned)",
+  "cmdEditorSaveDesc": "Save active editor (shell-owned; conflict UI)",
+  "cmdEditorShowHover": "Show symbol info",
+  "cmdEditorShowHoverDesc": "Language server: info about the symbol under the cursor",
+  "cmdEditorSplit": "Split Editor",
+  "cmdEditorToggleLineNumbers": "Toggle Line Numbers",
+  "cmdEditorToggleLineNumbersDesc": "Show or hide editor line numbers",
+  "cmdEditorToggleWordWrap": "Toggle Word Wrap",
+  "cmdEditorToggleWordWrapDesc": "Toggle soft word wrap in the editor",
+  "cmdEditorUndo": "Undo",
+  "cmdEditorUndoDesc": "Undo last edit in active editor (shell-owned)",
+  "cmdGitRefresh": "Git: Refresh",
+  "cmdLspStart": "Start language servers",
+  "cmdLspStartDesc": "Approve and start the language servers in .yoza/lsp.json",
+  "cmdLspStop": "Stop language servers",
+  "cmdWorkbenchCommandPaletteDesc": "Open the command palette (shell-owned overlay)",
+  "cmdWorkbenchKeyboardShortcuts": "Edit keyboard shortcuts",
+  "cmdWorkbenchKeyboardShortcutsDesc": "Assign shortcuts to commands, see conflicts, reset to defaults",
+  "cmdWorkbenchOpenAgent": "Show Agent",
+  "cmdWorkbenchOpenAudit": "Show Audit",
+  "cmdWorkbenchOpenExplorer": "Show Explorer",
+  "cmdWorkbenchOpenScm": "Show Source Control",
+  "cmdWorkbenchOpenSearch": "Show Search",
+  "cmdWorkbenchQuickOpenDesc": "Open file by name (shell-owned overlay)",
+  "cmdWorkbenchToggleBottomNav": "Show/hide bottom menu (mobile)",
+  "cmdWorkbenchToggleBottomNavDesc": "Hides the bottom navigation bar on mobile to free up space for the editor",
+  "cmdWorkbenchTogglePanel": "Toggle Bottom Panel",
+  "cmdWorkbenchToggleSecondarySidebar": "Toggle Secondary Sidebar",
+  "cmdWorkbenchToggleSidebar": "Toggle Primary Sidebar",
+  "cmdWorkbenchToggleTerminal": "Toggle Terminal",
+  "cmdWorkspaceRefresh": "Refresh Explorer",
+  "codeCopied": "Code copied",
+  "commandHint": "type a command (e.g. touch notes.txt)",
+  "commandPalette": "Command Palette",
+  "commandPaletteHint": "> Type a command",
+  "commit": "Commit",
+  "commitMessage": "Commit message",
+  "commitMessageHint": "Commit message",
+  "connectionFailed": "Connection failed",
+  "connectionOk": "Connection successful",
+  "constraints": "Constraints",
+  "continued": "Continued",
+  "copied": "Copied",
+  "copiedToClipboard": "Copied to clipboard.",
+  "copy": "Copy",
+  "copyChainHead": "Copy chain head",
+  "copyExecutionId": "Copy execution ID",
+  "copyId": "Copy ID",
+  "copyIdBulk": "Copy ID",
+  "createdLabel": "Created",
+  "currentContentWillBeReplaced": "Current content will be replaced.",
+  "decrease": "Decrease",
+  "defaultLabel": "Default",
+  "delete": "Delete",
+  "density": "Density",
+  "densityComfortable": "Comfortable",
+  "densityCompact": "Compact",
+  "densityStandard": "Standard",
+  "densitySubtitle": "Spacing of UI elements",
+  "detectedConstraints": "Detected constraints",
+  "dialogDismiss": "Cancel",
+  "diffUnavailable": "No diff: record not found, workspace is not a git repo, or the file is not tracked.",
+  "doWithAgent": "Do it with the agent",
+  "dontSave": "Don't save",
+  "edit": "Edit",
+  "enterApiKeyFirst": "Enter an API key first",
+  "enterCommandHint": "Enter command…",
+  "entryPoint": "Entry point",
+  "entrypoint": "Entrypoint",
+  "errorBadFormat": "Unexpected data received from the server.",
+  "errorGeneric": "Something went wrong.",
+  "errorLabel": "Error",
+  "errorPermissionSpawn": "External programs cannot run on this device (permission denied). Android may restrict this.",
+  "errorTimeout": "The operation timed out. Please try again.",
+  "eventHistory": "Event history",
+  "executionId": "Execution ID",
+  "executionIdCopied": "Execution ID copied",
+  "expired": "Expired",
+  "exportAction": "Export",
+  "extensionsUnavailableMessage": "Extensions view is not available in this build.",
+  "extensionsUnavailableTitle": "Extensions",
+  "fetchModels": "Fetch models",
+  "fetchingModels": "Fetching…",
+  "fileChangedBody": "This file changed after you opened it (an agent may have written to it). What should we do?",
+  "fileChangedTitle": "File has changed",
+  "fileNotFound": "File not found",
+  "fileReadOnly": "File is read-only.",
+  "fileTooLargeOrBinary": "File is too large or not text; diff/undo was not stored.",
+  "files": "Files",
+  "filterByTaskId": "Filter by task ID...",
+  "find": "Find",
+  "folderEmpty": "This folder is empty",
+  "fontSize": "Font size",
+  "gboardTip": "Tip: Gboard's toolbar above the letters can be collapsed by tapping the four-squares icon on the keyboard; it can be turned off entirely via Gboard → Preferences → \"Show suggestion strip\". The app cannot change this itself.",
+  "githubActionsInfo": "For mobile builds, the agent triggers a workflow through GitHub Actions, monitors the run and reads the log of the failed step. Triggering always goes to Pending Approvals. Recommended token: \"fine-grained\" for a single repo, permissions: Actions (read/write) and Contents (read).",
+  "githubAllowedBranches": "Allowed branches",
+  "githubAllowedBranchesHint": "Workflows may only run on these branches (comma-separated)",
+  "githubCardBody": "GitHub Actions for build and test. Token is stored securely; workflow triggers always require approval.",
+  "githubConnection": "GitHub connection",
+  "githubConnectionSubtitle": "Repo, token, and allowed branches — agent uses GitHub Actions for build/test",
+  "githubDismiss": "Dismiss",
+  "githubIntro": "For mobile builds the agent triggers GitHub Actions, watches the run, and reports failed steps.",
+  "githubRemoveConfirmBody": "The token is removed from this device. Agent gh_* tools will no longer work.",
+  "githubRemoveConfirmTitle": "Remove GitHub connection?",
+  "githubRemoveConnection": "Remove connection",
+  "githubRepo": "Repo (owner/name)",
+  "githubSaveOk": "Saved. Token is stored in secure storage.",
+  "githubTestConnection": "Test connection",
+  "githubTitle": "GitHub",
+  "githubToken": "Token",
+  "githubTokenStored": "Saved — enter a new one to change",
+  "goToSettings": "Settings",
+  "goToTaskList": "Go to task list",
+  "hash64Hint": "64-character hash",
+  "healthy": "Healthy",
+  "hide": "Hide",
+  "idCopied": "ID copied",
+  "importFromDevice": "Import from device",
+  "importFromDeviceHint": "Selected files are copied into this folder",
+  "increase": "Increase",
+  "intent": "Intent",
+  "invalidAnchor": "Invalid anchor",
+  "keepLocal": "Keep mine",
+  "keyboardShortcuts": "Keyboard shortcuts",
+  "kindLabel": "Type:",
+  "leader": "Leader",
+  "leave": "Leave",
+  "leavingLosesChanges": "If you leave, your changes will be lost.",
+  "legacySettings": "Legacy settings screen",
+  "lineNumbers": "Line numbers",
+  "listModels": "List models",
+  "live": "Live",
+  "loading": "Loading…",
+  "logsTitle": "Logs",
+  "lspStartBody": "This workspace (.yoza/lsp.json) wants to run the commands below. Only allow it in projects you trust.",
+  "lspStartTitle": "Start language servers?",
+  "maxSteps": "Max steps:",
+  "maxTokens": "Max tokens:",
+  "memory": "Memory",
+  "memoryUsage": "Memory usage",
+  "menu": "Menu",
+  "minimap": "Minimap",
+  "minimapSubtitle": "Code overview (experimental)",
+  "model": "Model",
+  "modelIdOptional": "Model ID (optional)",
+  "modelNameHint": "Enter model name",
+  "nameHint": "name",
+  "navAgent": "Agent",
+  "navAudit": "Audit",
+  "navExplorer": "Explorer",
+  "navRunDebug": "Run and Debug",
+  "navScm": "Source Control",
+  "navSearch": "Search",
+  "navSettings": "Settings",
+  "newAgent": "New agent",
+  "newAgentStart": "Start new agent",
+  "newFile": "New file",
+  "newFolder": "New folder",
+  "newSession": "New session",
+  "newTask": "New task",
+  "newWorkflow": "New workflow",
+  "next": "Next",
+  "noActiveAiModel": "No AI model is active",
+  "noAgentMatchesFilter": "No agents match this filter",
+  "noAuditEventsForFilter": "No audit events found for this filter.",
+  "noChanges": "No changes",
+  "noChatModels": "No chat models available for this account",
+  "noDiff": "No diff",
+  "noEventsForExecution": "No records for this execution.",
+  "noFolderOpen": "No folder open",
+  "noGitRepo": "No Git repository detected for this workspace.\nOpen a folder that is a Git repo, or initialize one externally.",
+  "noLinkedFileChanges": "No linked file changes",
+  "noLogsYet": "No logs yet",
+  "noMatchingCommand": "No matching commands",
+  "noPendingApprovals": "No pending approvals",
+  "noPermissions": "No permissions",
+  "noProblemsInOpenFiles": "No problems found in open files.",
+  "noRecords": "No records",
+  "noRegisteredNodes": "No registered nodes",
+  "noRepository": "No repository",
+  "noSavedViews": "No saved views yet",
+  "noWasmModules": "No WASM modules uploaded\nStart by uploading a .wasm file",
+  "noWorkflowMatchesFilter": "No workflows match this filter",
+  "nodeAddress": "Node address",
+  "nodeSaved": "Node registered",
+  "nodes": "Nodes",
+  "notNow": "Not now",
+  "objective": "Objective",
+  "objectiveDefinition": "Objective / task definition",
+  "objectiveHint": "e.g. Analyze project files and summarize",
+  "objectiveRequired": "Objective cannot be empty.",
+  "ok": "OK",
+  "openAndSend": "Open and send",
+  "openFileFromExplorer": "Open a file from the Explorer",
+  "openInteractiveShell": "Open interactive shell",
+  "openShell": "Open shell",
+  "openShellAsksApproval": "Open shell (asks for approval)",
+  "optionalAnswer": "Your answer (optional)",
+  "outputCopied": "Output copied",
+  "outputTruncated": "Output was truncated to 20,000 characters.",
+  "overwrite": "Overwrite",
+  "panelDebugConsole": "Debug Console",
+  "panelOutput": "Output",
+  "panelProblems": "Problems",
+  "paste": "Paste",
+  "paused": "Paused",
+  "pendingApprovals": "Pending approvals",
+  "pickWhichModelHint": "You connected multiple models — choose which one to use.",
+  "planAnswerReady": "Answer ready",
+  "planEmpty": "Plan not ready yet",
+  "planNextStep": "Planning the next step",
+  "planPreparing": "Preparing the plan",
+  "planSteps": "STEPS",
+  "planTaskCancelled": "Task cancelled",
+  "planTaskFailed": "Task failed",
+  "planned": "Planned",
+  "plannedCapabilityLimits": "Capability limits",
+  "plannedDefaultApproval": "Default approval policy",
+  "plannedExcludePatterns": "Exclude patterns",
+  "plannedFileWatcher": "File watcher behavior",
+  "plannedSecurity": "Security",
+  "plannedWorkspace": "Workspace",
+  "planning": "Planning",
+  "platformDefault": "Platform default",
+  "previous": "Previous",
+  "problemsTitle": "Problems",
+  "quickOpen": "Quick Open",
+  "realCommandLineHint": "A real command line — use the Agent screen for natural language.",
+  "refresh": "Refresh",
+  "register": "Register",
+  "registerToolInfo": "The agent calls this module by its tool name. To work, the \"WASM\" permission must be granted when the agent is started.",
+  "reject": "Reject",
+  "rejectAll": "Reject all",
+  "rejectApprovalsBody": "The related agent steps will not run. This cannot be undone.",
+  "reload": "Reload",
+  "reloadDiscardMine": "Reload (my changes are lost)",
+  "remoteTitle": "Remote",
+  "remove": "Remove",
+  "rename": "Rename",
+  "requiredCapabilityOff": "Required capability is off",
+  "reset": "Reset",
+  "resetAll": "Reset all",
+  "resetAllShortcutsBody": "All your customizations will be deleted.",
+  "resetAllShortcutsTitle": "Reset all shortcuts?",
+  "resetEditorDefaults": "Reset to platform defaults",
+  "restart": "Restart",
+  "restartWorkflow": "Restart",
+  "restartWorkflowAction": "Restart",
+  "restartWorkflowsBody": "Each starts a new run with the same steps. Workflows whose step definitions cannot be found are skipped.",
+  "restore": "Restore",
+  "restoreConfirmTitle": "Restore confirmation",
+  "retry": "Retry",
+  "riskPrefix": "Risk: ",
+  "runAction": "Run",
+  "runCommandBody": "If you approve, this command runs on your device and may not be reversible.",
+  "runCommandTitle": "Run this command?",
+  "runWorkflow": "Run",
+  "runningLabel": "Running",
+  "runtimeActive": "Active",
+  "runtimeBackend": "Backend",
+  "runtimeInfo": "Runtime info",
+  "runtimeLogs": "Runtime logs",
+  "runtimeNoServiceScope": "Service scope missing",
+  "runtimeStatus": "Status",
+  "runtimeStopped": "Stopped",
+  "runtimeUnavailable": "Runtime info unavailable",
+  "runtimeVersion": "Version",
+  "runtimeWorker": "Worker",
+  "save": "Save",
+  "saveCurrentView": "Save current view…",
+  "saveView": "Save view",
+  "saveWat": "Save WAT",
+  "savedDot": "Saved.",
+  "savedViews": "Saved views",
+  "saving": "Saving…",
+  "scriptEditor": "Script Editor",
+  "searchByFileName": "Search by file name",
+  "searchCommandOrShortcut": "Search for a command or shortcut",
+  "searchEmptyPrompt": "Enter a query to search the workspace",
+  "searchError": "Search failed",
+  "searchNoResults": "No results",
+  "sectionAi": "Artificial intelligence",
+  "sectionAiModel": "AI / Model (separate)",
+  "sectionAudit": "Audit",
+  "sectionEditor": "Editor",
+  "sectionGithub": "GitHub",
+  "sectionGithubLegacy": "GitHub",
+  "sectionOperations": "Operations",
+  "sectionPlanned": "Planned",
+  "sectionRuntime": "Runtime",
+  "sectionWorkbench": "Workbench (operations)",
+  "secureBackupTitle": "Secure and portable backup",
+  "selectAll": "All",
+  "selectModelAfterFetch": "Fetch models first, then select one",
+  "send": "Send",
+  "sendAsIs": "Send as-is",
+  "sendUnauthorized": "Send without permission",
+  "serverAddress": "Server address",
+  "servicesMissing": "Services unavailable",
+  "setUp": "Set up",
+  "settings": "Settings",
+  "settingsIntro": "Workbench layout applies and saves immediately. Model / provider settings are separate from operational settings.",
+  "shellOpen": "Shell open",
+  "shortcutConflict": "Conflict: the same shortcut is bound to multiple commands",
+  "shortcutTypeHint": "Or type it (e.g. ctrl+alt+k)",
+  "show": "Show",
+  "showDiff": "Show diff",
+  "showProblems": "Show problems",
+  "singleLineCommand": "Single-line command",
+  "singleNodeMode": "This device is running as a single node",
+  "skipped": "Skipped",
+  "somethingWentWrong": "Something went wrong",
+  "soon": "soon",
+  "stage": "Stage",
+  "stagedHeader": "STAGED",
+  "start": "Start",
+  "starting": "Starting…",
+  "statusBar": "Status bar",
+  "statusCompleted": "Completed",
+  "statusFailed": "Failed",
+  "statusLabel": "Status",
+  "statusPending": "Pending",
+  "statusRunning": "Running",
+  "statusUnknown": "Unknown status",
+  "statusWaiting": "Waiting",
+  "stay": "Stay",
+  "stepName": "Step name",
+  "steps": "Steps",
+  "stepsCacheMissing": "Step info for this workflow was not found (the app may have been restarted) — create a new workflow.",
+  "stepsRequired": "Add at least one step before running the workflow.",
+  "stop": "Stop",
+  "submit": "Submit",
+  "submitTask": "Submit task",
+  "tabSize": "Tab size",
+  "tabSizeSubtitle": "Tab width (spaces)",
+  "taskAccepted": "✓ Task accepted",
+  "taskDetail": "Task details",
+  "taskErrorMark": "✗ Error",
+  "taskIdCopied": "Task ID copied",
+  "taskIdLabel": "Task ID",
+  "taskPriority": "Priority",
+  "tasksLoadFailed": "Could not load tasks",
+  "tasksTitle": "Tasks",
+  "terminalConfirmTitle": "Confirm command",
+  "terminalHelpText": "This is a COMMAND line, not natural language: ls, touch notes.txt.\nFor plain-language instructions use the Agent screen (or Chat → Do it with the agent).\nThere is no shell: &&, ;, | and > are treated as plain arguments.\nRisky commands ask for approval; forbidden ones do not run.\nEvery run is written to the Audit Logs.",
+  "terminalNoOutput": "(no output — command may have succeeded silently)",
+  "terminalTitle": "Terminal",
+  "test": "Test",
+  "theme": "Theme",
+  "themeDark": "Dark",
+  "themeLight": "Light",
+  "themeSubtitle": "Light, dark, or system",
+  "themeSystem": "System",
+  "toolActivity": "TOOL ACTIVITY",
+  "toolCall": "Tool call",
+  "toolName": "Tool name",
+  "toolNameHint": "lowercase, digits, _ (max 48)",
+  "toolRan": "Tool ran",
+  "totalNodes": "Total nodes",
+  "undoChange": "Undo",
+  "undoChangeDone": "Change undone",
+  "undoChangeDoneDetail": "This change was reverted.",
+  "undoChangeTitle": "Undo this change?",
+  "undoOnlyIfUnedited": "If you edited the file afterward, it will not be reverted.",
+  "unsavedChangeExists": "You have unsaved changes",
+  "unsavedChanges": "Unsaved changes",
+  "unstage": "Unstage",
+  "updatedLabel": "Updated",
+  "verification": "VERIFICATION",
+  "verify": "Verify",
+  "verifyAnchor": "Verify anchor",
+  "viewCleared": "View cleared",
+  "viewName": "View name",
+  "waitLabel": "Wait:",
+  "wasmDeleteModule": "Delete module",
+  "wasmEntrypointHint": "Enter the WASM export name as entrypoint",
+  "wasmHashCopied": "Hash copied",
+  "wasmModulesTitle": "WASM Modules",
+  "wasmPickAndUpload": "Choose a .wasm file and upload",
+  "wasmPickFile": "Choose .wasm file",
+  "wasmRegisterAgentTool": "Register as agent tool",
+  "wasmTaskHashFills": "Hash is filled automatically on the Submit Task screen",
+  "wasmUsage": "WASM module usage",
+  "wordWrap": "Word wrap",
+  "workflowBuilderHint": "Start with \"Add step\". Steps run in order.\nAdd dependencies for parallel flow.",
+  "workflowDetail": "Workflow detail",
+  "workflowEmpty": "No workflows yet\nAdd steps and pick dependencies to create one",
+  "workflowId": "Workflow ID",
+  "workflowIdCopied": "Workflow ID copied",
+  "workflowManagement": "Workflow management",
+  "workflowName": "Workflow name",
+  "workflowNameRequired": "Workflow name cannot be empty.",
+  "workflowRestarted": "Workflow restarted",
+  "workflowStarted": "Workflow started",
+  "workflowTitle": "Workflows",
+  "you": "You",
+  "activeModelChangeFailed": "Could not change the active model: {error}",
+  "@activeModelChangeFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "agentIdsCopied": "{count} agent ID(s) copied",
+  "@agentIdsCopied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiProvidersLoadFailed": "{count} AI provider(s) could not be loaded.",
+  "@aiProvidersLoadFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiProvidersPartialLoadFailed": "Some AI providers could not be loaded:\n{errors}",
+  "@aiProvidersPartialLoadFailed": {
+    "placeholders": {
+      "errors": {
+        "type": "String"
+      }
+    }
+  },
+  "ambiguity": "Ambiguity: {question}",
+  "@ambiguity": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "anchorBrokenDetail": "The hash sits at record #{pos}, but the chain has an inconsistency (see the banner above).",
+  "@anchorBrokenDetail": {
+    "placeholders": {
+      "pos": {
+        "type": "int"
+      }
+    }
+  },
+  "anchorMissingDetail": "There are two possible causes and they cannot be told apart: the anchor is old enough to fall outside the {window}-record window in this view{oldest}, or records may have been deleted or modified.",
+  "@anchorMissingDetail": {
+    "placeholders": {
+      "window": {
+        "type": "int"
+      },
+      "oldest": {
+        "type": "String"
+      }
+    }
+  },
+  "anchorOldestRecord": " (oldest record: {date})",
+  "@anchorOldestRecord": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "anchorVerifiedDetail": "This hash is record #{pos} in the chain; {after} events were added after it. History up to the anchor moment is intact.",
+  "@anchorVerifiedDetail": {
+    "placeholders": {
+      "pos": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "approveRoutine": "Approve routine ones ({count})",
+  "@approveRoutine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attemptAgo": "Attempt {attempts} · {ago}",
+  "@attemptAgo": {
+    "placeholders": {
+      "attempts": {
+        "type": "int"
+      },
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "awaitingApprovalTool": "Awaiting approval: {tool}",
+  "@awaitingApprovalTool": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "backupInfo": "An AetherOS v2 backup bundles the real WASM binary files into a ZIP. {note}",
+  "@backupInfo": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "builtinCommandsList": "Built-in mode: only these commands are available on this device:\n{commands}",
+  "@builtinCommandsList": {
+    "placeholders": {
+      "commands": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelCount": "Cancel ({count})",
+  "@cancelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cancelFailed": "Cancel failed: {error}",
+  "@cancelFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelTaskBody": "Task {id} will be stopped. This cannot be undone.",
+  "@cancelTaskBody": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelTasksTitle": "Cancel {count} task(s)?",
+  "@cancelTasksTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "capabilityNeededBody": "This request seems to need the \"{names}\" permission. While it is off, the agent cannot see the related tool; tasks such as deleting/moving files may be left undone.\n\nIf you turn it on, every delete/move still goes to Pending Approvals.",
+  "@capabilityNeededBody": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "chainHead": "Chain head: {head}…",
+  "@chainHead": {
+    "placeholders": {
+      "head": {
+        "type": "String"
+      }
+    }
+  },
+  "commandFailed": "Command failed: {id} — {error}",
+  "@commandFailed": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "compiledLoaded": "✓ Compiled & uploaded\nHash: {hash}…\nSize: {size} bytes",
+  "@compiledLoaded": {
+    "placeholders": {
+      "hash": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "connectionError": "⚠️ Connection error: {error}",
+  "@connectionError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cursorsCount": "{count} cursors · Esc to clear",
+  "@cursorsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "customizedCommandSubtitle": "{category} · customized",
+  "@customizedCommandSubtitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteModuleConfirm": "Delete {name}? This cannot be undone.",
+  "@deleteModuleConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diffFailed": "Could not load diff: {error}",
+  "@diffFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsReadFailed": "Could not read events: {error}",
+  "@eventsReadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "executionShort": "execution {id}",
+  "@executionShort": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "fileExceedsLimit": "{name} exceeds the 8 MB limit; skipped.",
+  "@fileExceedsLimit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fontSizeThemeDefault": "Theme default ({size})",
+  "@fontSizeThemeDefault": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "githubConnectionOk": "Connection OK: {summary}",
+  "@githubConnectionOk": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "goalCount": "{n} goals",
+  "@goalCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "highRiskExcluded": "{count} high-risk request(s) are not included in bulk approve; review them one by one.",
+  "@highRiskExcluded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kindValue": "Type: {kind}",
+  "@kindValue": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "listRefreshFailed": "Could not refresh the list: {error}",
+  "@listRefreshFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "modelsFetchFailed": "Could not list models: {error}",
+  "@modelsFetchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "moduleUploaded": "✅ {name} uploaded ({size})",
+  "@moduleUploaded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "moreLinesScm": "… {n} more lines (full content in Source Control)",
+  "@moreLinesScm": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "noViewForActivity": "No view registered for activity \"{id}\".",
+  "@noViewForActivity": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "permissionsSummary": "Permissions: {summary}",
+  "@permissionsSummary": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "providerSaved": "{name} saved",
+  "@providerSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recentCommandSubtitle": "{category} · recently used",
+  "@recentCommandSubtitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "registerFailed": "Registration failed: {error}",
+  "@registerFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "registeredAsAgentTool": "\"{name}\" registered as an agent tool",
+  "@registeredAsAgentTool": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectApprovalsTitle": "Reject {count} pending approval(s)?",
+  "@rejectApprovalsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rejectCount": "Reject ({count})",
+  "@rejectCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "renamedTo": "Renamed: {fromPath} → {toPath}",
+  "@renamedTo": {
+    "placeholders": {
+      "fromPath": {
+        "type": "String"
+      },
+      "toPath": {
+        "type": "String"
+      }
+    }
+  },
+  "restartCount": "Restart ({count})",
+  "@restartCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restartFailed": "Could not restart: {error}",
+  "@restartFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "restartWorkflowsTitle": "Restart {count} workflow(s)?",
+  "@restartWorkflowsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreConfirmBody": "{count} WASM records and editor data will overwrite existing data. Continue?",
+  "@restoreConfirmBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "retryCount": "Retry ({count})",
+  "@retryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "retryFailed": "Retry failed: {error}",
+  "@retryFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "saveFailed": "Could not save: {error}",
+  "@saveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedCount": "{count} selected",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shortcutTakenBy": "This shortcut is currently assigned to \"{command}\". Saving will take it from there.",
+  "@shortcutTakenBy": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "showDiffStats": "Show diff (+{added} −{removed})",
+  "@showDiffStats": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
+  "sortBy": "Sort: {sort}",
+  "@sortBy": {
+    "placeholders": {
+      "sort": {
+        "type": "String"
+      }
+    }
+  },
+  "stepAwaitingApproval": "{step} — awaiting approval",
+  "@stepAwaitingApproval": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "stepLabel": "Step {n}",
+  "@stepLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "taskIdsCopied": "{count} task ID(s) copied",
+  "@taskIdsCopied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskRequeued": "Task re-queued: {id}…",
+  "@taskRequeued": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "templateTitle": "{name} template",
+  "@templateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undoChangeBody": "{path} will return to the state BEFORE the agent's change.",
+  "@undoChangeBody": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownCommand": "Unknown command: {id}",
+  "@unknownCommand": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "unsavedChangesBody": "There are unsaved changes in “{fileName}”. Close without saving?",
+  "@unsavedChangesBody": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "workflowIdsCopied": "{count} workflow ID(s) copied",
+  "@workflowIdsCopied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

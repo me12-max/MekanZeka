@@ -1,0 +1,59 @@
+# cargo-deny yapılandırması (v2 şeması: cargo-deny >= 0.16).
+#
+# İLK KURULUM: bu dosya, bağımlılık ağacı görülmeden yazıldı. CI işi
+# `continue-on-error: true` ile BİLGİLENDİRİCİ başlar. İlk raporda çıkan
+# lisansları gözden geçirip `allow` listesini netleştirin, sonra
+# ci.yml'deki `continue-on-error` satırını kaldırıp işi zorunlu yapın.
+#
+# Çalıştırma:  cargo install cargo-deny --locked && cargo deny check
+
+[advisories]
+version = 2
+# Bakımsız (unmaintained) crate'ler: yalnız doğrudan bağımlılıklar için hata.
+unmaintained = "workspace"
+yanked = "deny"
+# zstd advisory'leri artık ignore EDİLMİYOR: wasmtime `default-features = false`
+# (derleme önbelleği yok) ile zstd zinciri bağımlılık ağacından çıktı. Geri gelirse
+# `cargo deny check` kırılır ve bu bilinçli bir karar gerektirir.
+ignore = []
+
+[licenses]
+version = 2
+confidence-threshold = 0.8
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "CC0-1.0",
+    "Unicode-3.0",
+    "BSL-1.0",
+    # webpki-roots (Mozilla kök sertifika verisi); izinli/permissive veri lisansı.
+    "CDLA-Permissive-2.0",
+]
+
+# Yayımlanmayan (publish = false) kendi crate'lerimiz lisans denetiminden muaf.
+[licenses.private]
+ignore = true
+
+[bans]
+# Aynı crate'in birden çok sürümü: bilgilendirici (WASM/FRB ağaçları buna yol açar).
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true # `path = "…"` bağımlılıkları (aetheros-*) için
+deny = [
+    # Güvenlik sınırı: sistem OpenSSL'ine bağlanma (Android/Termux derlemesi
+    # zorlaşır, sürüm kayması riski). rustls tercih edilir.
+    # { crate = "openssl" },
+    # { crate = "openssl-sys" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

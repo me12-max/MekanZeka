@@ -1,0 +1,5 @@
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=upload
+# android/app/ dizinine göre (app/build.gradle içindeki file(...) kuralı)
+storeFile=upload-keystore.jks

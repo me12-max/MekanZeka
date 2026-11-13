@@ -1,0 +1,35 @@
+[package]
+name = "aetheros-workspace"
+version = "0.5.0"
+edition = "2021"
+description = "AetherOS coding-agent workspace engine: guarded FS, incremental index, search, symbols, LSP, git"
+license = "MIT"
+
+[features]
+default = []
+watcher = ["dep:notify"]
+# Tree-sitter integration (host supplies grammar crates via SymbolParser trait).
+symbols = []
+# LSP stdio JSON-RPC client helpers.
+lsp-client = []
+# Gömülü libgit2 git motoru: `git` programı gerektirmez, süreç başlatmaz
+# (Android/iOS mağaza sürümleri için). Varsayılan KAPALI; Android build'i açar.
+libgit2 = ["dep:git2"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0.61"
+walkdir = "2.5.0"
+ignore = "0.4.22"
+regex = "1.10.5"
+notify = { version = "6.1.1", optional = true }
+# Yalnızca yerel işlemler (https/ssh yok → OpenSSL bağımlılığı yok); libgit2 kaynağı derlenir.
+git2 = { version = "0.21", default-features = false, optional = true }
+
+# fd-göreli güvenli yazma (securefs.rs): openat/renameat/mkdirat. Ağaçta zaten var.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3.10.1"

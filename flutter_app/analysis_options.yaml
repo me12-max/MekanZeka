@@ -1,0 +1,50 @@
+include: package:flutter_lints/flutter.yaml
+
+# ─────────────────────────────────────────────────────────────
+# AetherOS analyzer policy (kurumsal)
+#
+# CI kapısı: `tool/check_analyze.sh` (kademeli sıkılaştırma):
+#   error = 0 (sabit), warning ≤ MAX_WARNINGS (0), info ≤ MAX_INFOS (0).
+# Hedef: MAX_INFOS'u zamanla 0'a indirmek.
+# ─────────────────────────────────────────────────────────────
+
+analyzer:
+  exclude:
+    - lib/src/rust/frb_generated*.dart
+    - lib/src/rust/api/aetheros.dart
+    - lib/src/rust/api/bridge_api.dart
+    - lib/src/rust/bridge/**
+    - lib/src/rust/api/rest/**
+    - lib/src/rust/metrics/**
+    - lib/src/rust/registry/**
+    - lib/src/rust/types/**
+    - '**/*.freezed.dart'
+    - '**/*.g.dart'
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # ── Hard errors (CI fail) ───────────────────────────────
+    invalid_assignment: error
+    missing_return: error
+    dead_code: warning
+    unused_import: warning
+    unused_local_variable: warning
+    # ── Noise until design tokens fully migrate ─────────────
+    # Color.withOpacity / Switch.activeColor vb.
+    deprecated_member_use: ignore
+    deprecated_member_use_from_same_package: ignore
+
+linter:
+  rules:
+    avoid_print: true
+    cancel_subscriptions: true
+    close_sinks: true
+    empty_catches: true
+    prefer_final_locals: true
+    use_build_context_synchronously: true
+    # Style-only; do not fail CI
+    prefer_const_constructors_in_immutables: false
+    prefer_const_constructors: false
+    prefer_const_literals_to_create_immutables: false

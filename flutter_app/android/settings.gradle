@@ -1,0 +1,34 @@
+// flutter_app/android/settings.gradle
+// Flutter 3.47 — AGP 9.1.0 + KGP 2.4.0 (verified matrix)
+// https://docs.flutter.dev/release/release-notes/release-notes-3.47.0
+
+pluginManagement {
+    def flutterSdkPath = {
+        def properties = new Properties()
+        def localPropsFile = file("local.properties")
+        if (localPropsFile.exists()) {
+            localPropsFile.withInputStream { properties.load(it) }
+        }
+        // CI'da FLUTTER_ROOT env var'dan al, local.properties yoksa
+        def path = properties.getProperty("flutter.sdk") \
+                   ?: System.getenv("FLUTTER_ROOT")
+        assert path != null, "flutter.sdk not set in local.properties and FLUTTER_ROOT not set"
+        return path
+    }()
+
+    includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id "dev.flutter.flutter-plugin-loader" version "1.0.0"
+    id "com.android.application" version "9.1.0" apply false
+    id "org.jetbrains.kotlin.android" version "2.4.0" apply false
+}
+
+include ":app"

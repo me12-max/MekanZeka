@@ -1,0 +1,476 @@
+// ============================================================
+// src/bridge/types.rs
+//
+// Flutter ↔ Rust arasındaki veri tipleri.
+//
+// NEDEN ayrı tipler?
+//   TaskDefinition içinde Timestamp, RetryPolicy, wasm_module_hash
+//   gibi Rust-spesifik tipler var. FRB bunları Dart'a çeviremez
+//   (özellikle [u8;32] array ve chrono::DateTime).
+//
+//   Bu tipler:
+//   - Dart'ın anlayacağı String/i64/bool/u32 kullanır
+//   - Flutter UI doğrudan bu tipleri render eder
+//   - Rust iç tiplerinden bağımsız evrilebilir
+//
+// FRB, pub struct alanlarını otomatik Dart sınıfına çevirir.
+// Tüm alanlar public olmalı.
+// ============================================================
+
+use flutter_rust_bridge::frb;
+
+// ── Task gönderme isteği ──────────────────────────────────
+
+/// Flutter'ın task göndermek için kullandığı tip.
+///
+/// wasm_module_hash: 64 karakter hex string (SHA-256)
+/// Boş string → modülsüz task (test için)
+#[frb(dart_metadata = ("freezed"))]
+pub struct TaskRequest {
+    /// WASM modülünün SHA-256 hash'i (hex, 64 karakter)
+    /// Boş: "" → modülsüz task
+    pub wasm_module_hash: String,
+
+    /// Modül içindeki fonksiyon adı
+    pub entrypoint: String,
+
+    /// "critical" | "high" | "normal" | "low"
+    pub priority: String,
+
+    /// Milisaniye cinsinden timeout (0 = 30s varsayılan)
+    pub timeout_ms: u64,
+
+    /// Yeniden deneme sayısı
+    pub max_retries: u32,
+}
+
+// ── Task durum yanıtı ─────────────────────────────────────
+
+/// Flutter'ın task durumunu göstermek için kullandığı tip.
+#[frb(dart_metadata = ("freezed"))]
+pub struct TaskStatusResponse {
+    pub task_id: String,
+
+    /// "Created"|"Queued"|"Executing"|"Completed"|"Failed"|"Cancelled"|"Retrying"
+    pub state: String,
+
+    pub created_at: i64, // Unix timestamp (ms)
+    pub updated_at: i64,
+
+    /// Kaç kez denendi
+    pub attempts: u32,
+
+    /// Hata varsa açıklaması
+    pub error_message: Option<String>,
+}
+
+// ── Metrik anlık görüntüsü ────────────────────────────────
+// metrics::runtime::MetricsSnapshot ile aynı alanlar —
+// pub use ile tek tip kalır, FRB SseEncode impl çakışmaz.
+pub use crate::metrics::runtime::MetricsSnapshot;
+
+// ── Runtime bilgisi ───────────────────────────────────────
+
+#[frb(dart_metadata = ("freezed"))]
+pub struct RuntimeInfo {
+    pub version: String,
+    pub is_running: bool,
+    pub backend: String, // "wasmtime" | "wasmi"
+    pub worker_count: u32,
+}
+
+// ── Modül yükleme yanıtı ─────────────────────────────────
+
+#[frb(dart_metadata = ("freezed"))]
+pub struct ModuleUploadResponse {
+    /// Başarılı SHA-256 hash (hex)
+    pub hash: String,
+    /// Bayt cinsinden modül boyutu
+    pub size: u64,
+}
+
+// ── Log entry (Dart'a açık) ───────────────────────────────
+//
+// logging::buffer::LogEntry'nin FRB-uyumlu karşılığı.
+// Adı bilerek "LogEntry" DEĞİL "LogRecord" — FRB tip taraması
+// bare-name (tam path'siz) çalışıyor; iki ayrı modülde aynı
+// isimli tip olunca (bridge::types::LogEntry vs
+// logging::buffer::LogEntry) FRB rastgele/yanlış olanını
+// SseEncode ile bağlıyor ve Dart tarafı kırılıyor. Bu yüzden
+// burada kasıtlı olarak farklı bir isim kullanılıyor.
+
+#[frb(dart_metadata = ("freezed"))]
+pub struct LogRecord {
+    /// Unix ms
+    pub timestamp_ms: i64,
+    /// "INFO" | "WARN" | "ERROR"
+    pub level: String,
+    /// Varsa task UUID
+    pub task_id: Option<String>,
+    /// Türkçe kısa açıklama
+    pub message: String,
+    /// "TaskStarted" | "TaskFailed" | ...
+    pub event_type: String,
+}
+
+// ── Agent tipleri (FRB bridge) ────────────────────────────────
+
+#[frb(dart_metadata = ("freezed"))]
+pub struct AgentStartResponse {
+    pub execution_id: String,
+    pub agent_id: String,
+    pub status: String,
+}
+
+#[frb(dart_metadata = ("freezed"))]
+pub struct AgentStatusResponse {
+    pub execution_id: String,
+    pub agent_id: String,
+    pub objective: String,
+    pub status: String,
+    pub error: Option<String>,
+    /// Unix ms
+    pub started_at: i64,
+    pub finished_at: Option<i64>,
+    /// V10 Sprint 5: status "pending_approval" ise dolu — respond_to_approval()'a geçilir.
+    pub pending_approval_id: Option<String>,
+}
+
+/// V10 Sprint 6: tek bir denetim olayı — "Denetim Kayıtları" ekranı
+/// bunu listeler. `summary`, hızlı okunabilir tek satır; `details_json`,
+/// AuditEventKind'ın tam (kayıp bilgisiz) JSON temsili — ayrıntı
+/// görünümü isteyen bir UI için.
+pub struct AuditEventResponse {
+    pub id: String,
+    pub agent_id: String,
+    pub execution_id: String,
+    /// "governor_decision" | "tool_invoked" | "execution_paused" |
+    /// "execution_resumed" | "approval_denied" | "execution_completed" |
+    /// "execution_failed"
+    pub kind_label: String,
+    pub summary: String,
+    pub details_json: String,
+    /// Olayın zincir hash'i (SHA-256 hex); eski kayıtlarda boş.
+    pub hash: String,
+    /// Unix ms
+    pub created_at: i64,
+}
+
+/// Dışarıda saklanan bir çıpanın (eski zincir başı) denetim zincirindeki durumu.
+pub struct AuditAnchorResponse {
+    /// "invalid" | "found" | "not_found". `not_found` iki nedenden olabilir ve
+    /// ayırt edilemez: çıpa pencerenin dışına çıkacak kadar eski, ya da kayıtlar
+    /// silinmiş/değiştirilmiş.
+    pub state: String,
+    /// found ise penceredeki sırası (0 tabanlı).
+    pub position: Option<u32>,
+    /// found ise çıpadan sonra eklenen olay sayısı.
+    pub events_after: u32,
+    /// found ise tüm zincir tutarlı mı.
+    pub chain_ok: bool,
+    /// not_found ise penceredeki olay sayısı.
+    pub window_events: u32,
+    /// not_found ise penceredeki en eski olayın zamanı (Unix ms).
+    pub oldest_created_at: Option<i64>,
+}
+
+/// Denetim hash zincirinin bütünlük özeti (bellekteki pencere üzerinde).
+pub struct AuditChainStatusResponse {
+    pub ok: bool,
+    /// Zincir bağı doğrulanan olay sayısı.
+    pub verified: u32,
+    /// Zincirden önceki hash'siz (eski) kayıt sayısı; doğrulanamaz.
+    pub legacy: u32,
+    /// Bozulma varsa ilk bozuk olayın kimliği.
+    pub broken_event_id: Option<String>,
+    /// Bozulma varsa penceredeki sırası (0 tabanlı).
+    pub broken_index: Option<u32>,
+    /// Son olayın hash'i (dışarıda çıpa olarak saklanabilir); olay yoksa boş.
+    pub head_hash: String,
+}
+
+/// V10 Sprint 5: SecurityGovernor'ın RequiresApproval dediği, kullanıcı
+/// onayı bekleyen bir tool çağrısı. "Bekleyen Onaylar" ekranı bunu listeler.
+pub struct PendingApprovalResponse {
+    pub id: String,
+    pub execution_id: String,
+    pub agent_id: String,
+    pub objective: String,
+    pub tool_name: String,
+    pub arguments: Vec<String>,
+    pub reason: String,
+    /// Aracın bildirdiği sabit risk ("low" | "medium" | "high"); bilinmiyorsa boş.
+    pub risk: String,
+    /// Unix ms
+    pub created_at: i64,
+}
+
+// ── Workflow tipleri (FRB bridge) ─────────────────────────────────────────────
+
+#[frb(dart_metadata = ("freezed"))]
+pub struct WorkflowStartResponse {
+    pub workflow_id: String,
+    pub name: String,
+    pub status: String,
+}
+
+#[frb(dart_metadata = ("freezed"))]
+pub struct WorkflowStatusResponse {
+    pub workflow_id: String,
+    pub name: String,
+    pub status: String,
+    pub error: Option<String>,
+    /// Unix ms
+    pub started_at: i64,
+    pub finished_at: Option<i64>,
+}
+
+// ── Cluster tipleri (FRB bridge) ──────────────────────────────
+
+#[frb(dart_metadata = ("freezed"))]
+pub struct ClusterNodeResponse {
+    pub node_id: String,
+    pub address: String,
+    pub healthy: bool,
+    pub capabilities: Vec<String>,
+    pub cpu_percent: f32,
+    pub memory_mb: u64,
+    pub active_executions: u64,
+}
+
+#[frb(dart_metadata = ("freezed"))]
+pub struct ClusterStatusResponse {
+    pub health: String,
+    pub total: u64,
+    pub healthy: u64,
+    pub has_quorum: bool,
+    pub leader: Option<String>,
+    pub nodes: Vec<ClusterNodeResponse>,
+}
+
+#[frb(dart_metadata = ("freezed"))]
+pub struct NodeRegistrationResponse {
+    pub node_id: String,
+    pub address: String,
+    pub status: String,
+}
+
+/// Kullanıcı terminali: komut ÇALIŞTIRILMADAN önce politika kararı.
+/// `verdict`: "allow" | "ask" | "deny". `argv`: ayrıştırılmış komut
+/// (arayüz, onay kutusunda tam olarak ne çalışacağını gösterir).
+pub struct TerminalCheckResponse {
+    pub verdict: String,
+    /// ask/deny için gerekçe; allow için boş.
+    pub reason: String,
+    pub argv: Vec<String>,
+}
+
+/// Çalışma ortamının yetenekleri: arayüz buna göre eylemleri açar/kapatır.
+/// `terminal_mode`: "process" (gerçek süreç + PTY) | "embedded" (yalnızca
+/// uygulama içi komutlar; iOS / Android mağaza sürümü).
+pub struct EnvironmentCapabilitiesResponse {
+    pub terminal_mode: String,
+    pub spawns_process: bool,
+    pub pty: bool,
+    pub builtin_commands: Vec<String>,
+    /// "cli" | "libgit2"
+    pub git_backend: String,
+    pub git_worktrees: bool,
+}
+
+/// `terminal_surface()` içindeki tek bir yerleşik komut.
+pub struct TerminalBuiltinInfoResponse {
+    pub name: String,
+    pub summary: String,
+}
+
+/// Terminalin bildirimsel yüzeyi (aetheros-terminal `TerminalSurface`).
+/// Arayüz menüyü yalnızca buna göre kurar:
+/// - `allow_interactive` → "Shell aç" (yalnız masaüstü; onay ister)
+/// - `allow_execute`     → "Komut çalıştır" (tek satır, argv politikası)
+/// - `builtins`          → mobilde gösterilecek komut listesi (git, ls, …)
+pub struct TerminalSurfaceResponse {
+    pub allow_interactive: bool,
+    pub allow_execute: bool,
+    pub builtins: Vec<TerminalBuiltinInfoResponse>,
+}
+
+/// Kullanıcı terminali: çalıştırma sonucu.
+pub struct TerminalRunResponse {
+    /// Komut 0 koduyla bitti mi?
+    pub success: bool,
+    /// Başarıda stdout; başarısızlıkta çıkış kodu + stderr.
+    pub output: String,
+    /// Çıktı 20 000 karaktere kırpıldı mı?
+    pub truncated: bool,
+}
+
+// ── Dosyalar ekranı (workspace) ─────────────────────────────
+
+/// Workspace'te bir klasör satırı ya da dosya satırı.
+#[derive(Debug)]
+pub struct WorkspaceItem {
+    /// Workspace köküne göre yol ("belge/a.txt").
+    pub path: String,
+    pub name: String,
+    pub is_dir: bool,
+    /// Bayt (klasör için 0).
+    pub size: i64,
+    pub hidden: bool,
+}
+
+/// Açılan metin dosyası. `version`, kaydederken çakışma denetimi içindir.
+#[derive(Debug)]
+pub struct WorkspaceFileResponse {
+    pub path: String,
+    pub content: String,
+    pub size: i64,
+    /// Opak sürüm bilgisi (değişince değişir) — `workspace_write_text`e geri ver.
+    pub version: String,
+    pub readonly: bool,
+}
+
+// ── Workbench: arama / Git / izleme ─────────────────────────
+
+/// Arama sonucu: bir satırda eşleşme.
+#[derive(Debug)]
+pub struct WorkspaceSearchHit {
+    pub path: String,
+    /// 1 tabanlı satır.
+    pub line: u32,
+    pub column: u32,
+    pub preview: String,
+}
+
+/// Dosya izleme olayı. `kind`: created | modified | removed | renamed.
+#[derive(Debug)]
+pub struct WorkspaceWatchHit {
+    pub kind: String,
+    pub path: String,
+    pub old_path: Option<String>,
+}
+
+/// Git durum satırı. `kind`: added | modified | deleted | renamed |
+/// untracked | conflict | ignored.
+#[derive(Debug)]
+pub struct GitStatusEntryDto {
+    pub path: String,
+    pub kind: String,
+    pub staged: bool,
+    pub worktree: bool,
+}
+
+#[derive(Debug)]
+pub struct GitStatusResponse {
+    pub branch: Option<String>,
+    pub ahead: u32,
+    pub behind: u32,
+    pub is_git_repo: bool,
+    pub entries: Vec<GitStatusEntryDto>,
+}
+
+#[derive(Debug)]
+pub struct GitDiffHunkDto {
+    pub header: String,
+    pub lines: Vec<String>,
+}
+
+#[derive(Debug)]
+pub struct GitDiffFileDto {
+    pub path: String,
+    pub old_path: Option<String>,
+    pub status: String,
+    pub hunks: Vec<GitDiffHunkDto>,
+}
+
+#[derive(Debug)]
+pub struct GitDiffResponse {
+    pub staged: bool,
+    pub files: Vec<GitDiffFileDto>,
+}
+
+/// Agent'ın yaptığı bir dosya değişikliği (değişiklik günlüğü kaydı).
+///
+/// `kind`: created | modified | deleted | renamed. `before`/`after` içerik
+/// sınırı aşıldıysa `None` ve `clipped = true` olur (diff/geri alma yok).
+#[derive(Debug)]
+pub struct AgentChangeDto {
+    pub seq: u64,
+    pub ts_ms: u64,
+    pub tool: String,
+    pub path: String,
+    pub kind: String,
+    /// `renamed` için eski yol.
+    pub from_path: Option<String>,
+    pub before: Option<String>,
+    pub after: Option<String>,
+    pub clipped: bool,
+    pub reverted: bool,
+    /// Şu an güvenle geri alınabilir mi (içerik elde, daha önce geri alınmamış)?
+    pub revertible: bool,
+}
+
+/// Hedefin gönderilmeden önceki sezgisel niyet özeti (Faz 3f). Yalnızca
+/// bilgilendirme: yetki vermez, hiçbir şeyi engellemez.
+#[derive(Debug)]
+pub struct IntentPreviewDto {
+    /// Niyet türü (ör. Chore, Fix).
+    pub kind: String,
+    /// düşük | orta | yüksek | kritik
+    pub risk: String,
+    pub goals: Vec<String>,
+    pub constraints: Vec<String>,
+    /// Belirsizlik varsa kullanıcıya sorulabilecek netleştirici soru.
+    pub question: Option<String>,
+}
+
+/// "Problems" paneli satırı (Faz 5). Satır/sütun 1 tabanlıdır (editör gibi).
+#[derive(Debug)]
+pub struct ProblemDto {
+    pub path: String,
+    pub line: u32,
+    pub column: u32,
+    pub end_line: u32,
+    pub end_column: u32,
+    /// error | warning | info | hint
+    pub severity: String,
+    pub message: String,
+    pub source: Option<String>,
+    pub code: Option<String>,
+}
+
+/// `.yoza/lsp.json` içindeki bir sunucu tanımı (başlatmadan önce onay ekranında gösterilir).
+#[derive(Debug)]
+pub struct LspConfigDto {
+    pub name: String,
+    /// Çalıştırılacak tam komut satırı (komut + argümanlar).
+    pub command_line: String,
+    pub languages: Vec<String>,
+}
+
+/// Bir dil sunucusunun başlatma sonucu.
+#[derive(Debug)]
+pub struct LspStartDto {
+    pub name: String,
+    pub ok: bool,
+    /// Başarıda diller, hatada açıklama.
+    pub detail: String,
+}
+
+/// Dil sunucusundan gelen konum (1 tabanlı satır/sütun).
+#[derive(Debug)]
+pub struct LspLocationDto {
+    pub path: String,
+    pub line: u32,
+    pub column: u32,
+    pub end_line: u32,
+    pub end_column: u32,
+}
+
+/// Tamamlama önerisi.
+#[derive(Debug)]
+pub struct LspCompletionDto {
+    pub label: String,
+    pub detail: Option<String>,
+    pub insert_text: Option<String>,
+}

@@ -1,0 +1,67 @@
+name: 🧹 Artifact temizliği
+
+# GitHub Actions artifact depolama kotası (özel depoda sınırlı) dolarsa TÜM
+# derleme zinciri durur: FRB Codegen artifact yükleyemez, sonraki job'lar hiç
+# çalışmaz. Bu iş eski artifact'ları siler; elle ya da haftalık çalışır.
+#
+# Elle: Actions → "🧹 Artifact temizliği" → Run workflow
+#   keep_days = 0  → en yeni APK dışındaki HER ŞEY silinir (acil durum)
+#
+# Not: kota görünümü silmeden sonra birkaç saat gecikmeyle güncellenebilir.
+
+on:
+  workflow_dispatch:
+    inputs:
+      keep_days:
+        description: 'Bu günden eski artifact silinir (0 = en yeni APK hariç hepsi)'
+        required: false
+        default: '3'
+  schedule:
+    - cron: '0 4 * * 0'   # her Pazar 04:00 UTC
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  prune:
+    name: 🗑️ Eski artifact'ları sil
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: 🗑️ Sil
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          KEEP_DAYS: ${{ github.event.inputs.keep_days || '3' }}
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          [[ "$KEEP_DAYS" =~ ^[0-9]+$ ]] || { echo "keep_days sayı olmalı: $KEEP_DAYS"; exit 1; }
+          if [ "$KEEP_DAYS" -eq 0 ]; then
+            cutoff=$(date -u -d "+1 day" +%Y-%m-%dT%H:%M:%SZ)   # şimdiki anlar dahil hepsi
+          else
+            cutoff=$(date -u -d "-${KEEP_DAYS} days" +%Y-%m-%dT%H:%M:%SZ)
+          fi
+          echo "Kesim zamanı: $cutoff (keep_days=$KEEP_DAYS)"
+
+          list=$(mktemp)
+          gh api --paginate "repos/$REPO/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | [.id, .name, .created_at, .size_in_bytes] | @tsv' > "$list"
+          echo "Toplam artifact: $(wc -l < "$list")"
+
+          # En yeni APK artifact'ı her zaman korunur (indirilebilir son derleme).
+          keep_id=$(grep -P '\taetheros-apk-' "$list" | sort -t$'\t' -k3,3r | head -1 | cut -f1 || true)
+          echo "Korunan en yeni APK artifact id: ${keep_id:-yok}"
+
+          deleted=0; bytes=0
+          while IFS=$'\t' read -r id name created size; do
+            [ -n "$id" ] || continue
+            [ "$id" = "${keep_id:-}" ] && continue
+            if [[ "$created" < "$cutoff" ]]; then
+              gh api -X DELETE "repos/$REPO/actions/artifacts/$id" --silent < /dev/null
+              deleted=$((deleted + 1)); bytes=$((bytes + size))
+              echo "  silindi: $name ($created)"
+            fi
+          done < "$list"
+          echo "✅ Silinen: $deleted artifact, ~$((bytes / 1048576)) MB"

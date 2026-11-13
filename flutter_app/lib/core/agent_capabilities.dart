@@ -1,0 +1,134 @@
+// ============================================================
+// flutter_app/lib/core/agent_capabilities.dart
+//
+// B11: Agent başlatılırken seçilebilen yetkiler. `id` değerleri Rust
+// tarafındaki `bridge::api::parse_capability` ile BİREBİR aynı olmalı;
+// bilinmeyen bir id `start_agent`'ı hata ile reddettirir.
+// ============================================================
+
+class CapabilityOption {
+  /// Rust'a giden ad (ör. "terminal_execution").
+  final String id;
+  final String label;
+  final String description;
+
+  /// true ise seçildiğinde kullanıcıya ayrıca uyarı gösterilir.
+  final bool sensitive;
+
+  const CapabilityOption({
+    required this.id,
+    required this.label,
+    required this.description,
+    this.sensitive = false,
+  });
+}
+
+/// Tam katalog — Rust `parse_capability` ile birebir (11 yetki).
+const List<CapabilityOption> kAgentCapabilities = [
+  CapabilityOption(
+    id: 'terminal_execution',
+    label: 'Terminal',
+    description:
+        'Cihazda komut çalıştırır. Güvenli okuma komutları (ör. git status) '
+        'onaysız çalışır; diğerleri Bekleyen Onaylar\'a düşer. sh/python gibi '
+        'yorumlayıcılar her zaman reddedilir.',
+    sensitive: true,
+  ),
+  CapabilityOption(
+    id: 'workspace_read',
+    label: 'Dosya okuma',
+    description:
+        'Çalışma alanındaki dosyaları okur, listeler ve arar; git durumunu '
+        'görür. Alan dışına çıkamaz. .git içeriğini okumak ayrıca onay ister.',
+  ),
+  CapabilityOption(
+    id: 'workspace_write',
+    label: 'Dosya yazma',
+    description:
+        'Çalışma alanında dosya/klasör oluşturur, dosya yazar ve düzenler. '
+        'Alan dışına ve .git içine yazamaz.',
+    sensitive: true,
+  ),
+  CapabilityOption(
+    id: 'workspace_mutate',
+    label: 'Dosya silme/taşıma',
+    description:
+        'Çalışma alanında dosya ve klasörleri yeniden adlandırır veya SİLER. '
+        'Her işlem Bekleyen Onaylar\'a düşer.',
+    sensitive: true,
+  ),
+  CapabilityOption(
+    id: 'wasm_execution',
+    label: 'WASM',
+    description: 'Kayıtlı WASM modüllerini / script\'leri çalıştırır.',
+  ),
+  CapabilityOption(
+    id: 'task_execution',
+    label: 'Görev kuyruğu',
+    description:
+        'WASM modülü kaydeder, görev gönderir, durumunu sorgular, iptal eder '
+        'veya yeniden gönderir. Yalnızca agent kökenli görevleri görür; '
+        'kayıt, gönderme ve yeniden gönderme Bekleyen Onaylar\'a düşer.',
+  ),
+  CapabilityOption(
+    id: 'log_read',
+    label: 'Log okuma',
+    description:
+        'Sistem loglarını ve agent\'ın kendi görevlerinin loglarını okur.',
+  ),
+  CapabilityOption(
+    id: 'github_access',
+    label: 'GitHub',
+    description:
+        'GitHub Actions\'ta workflow ve çalıştırma durumunu, başarısız adım '
+        'loglarını okur; workflow tetikler (tetikleme Bekleyen Onaylar\'a '
+        'düşer). Önce Ayarlar → GitHub bağlantısı gerekir.',
+    sensitive: true,
+  ),
+  CapabilityOption(
+    id: 'workflow_execution',
+    label: 'Workflow',
+    description: 'Workflow başlatabilir.',
+  ),
+  CapabilityOption(
+    id: 'remote_execution',
+    label: 'Uzak düğüm',
+    description: 'Cluster\'daki diğer düğümlerde iş çalıştırabilir.',
+    sensitive: true,
+  ),
+  CapabilityOption(
+    id: 'ai_reasoning',
+    label: 'AI akıl yürütme',
+    description: 'AI sağlayıcısını çağırabilen araçlara izin verir.',
+  ),
+];
+
+/// Seçili id'lerin kataloğa göre sıralı ve yalnız GEÇERLİ olanlarını döner.
+List<String> normalizeCapabilities(Iterable<String> ids) {
+  final wanted = ids.toSet();
+  return [
+    for (final c in kAgentCapabilities)
+      if (wanted.contains(c.id)) c.id,
+  ];
+}
+
+/// "Yetki yok" / "Terminal, WASM".
+String capabilitySummary(Iterable<String> ids) {
+  final labels = [
+    for (final c in kAgentCapabilities)
+      if (ids.contains(c.id)) c.label,
+  ];
+  return labels.isEmpty ? 'Yetki yok' : labels.join(', ');
+}
+
+const String kTerminalCapabilityId = 'terminal_execution';
+
+/// Workbench agent paneli varsayılanları — katalogdaki tüm güvenli +
+/// agent için zorunlu yetkiler (AI + workspace + terminal + kayıtlı WASM araçları).
+const List<String> kDefaultWorkbenchCapabilities = [
+  'workspace_read',
+  'workspace_write',
+  'terminal_execution',
+  'wasm_execution',
+  'ai_reasoning',
+];

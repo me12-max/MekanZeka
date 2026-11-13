@@ -1,0 +1,107 @@
+// flutter_app/android/app/build.gradle
+//
+// AetherOS Android build konfigürasyonu.
+// Rust .so dosyasını jniLibs'den yükler.
+//
+// Flutter 3.47 + AGP 9.1.0 + Java 17 + Kotlin 2.4.0
+//
+// Rust .so şu komutla üretilir (scripts/build_android.sh):
+//   cargo ndk -t arm64-v8a -t armeabi-v7a \
+//             -o ../flutter_app/android/app/src/main/jniLibs \
+//             build --release \
+//             --no-default-features --features backend-wasmi
+
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace "com.aetheros.app"
+
+    // Flutter 3.47 defaults: compileSdk/targetSdk API 36
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    defaultConfig {
+        applicationId "com.aetheros.app"
+        // sentry_flutter 10 en az API 26 ister (Flutter 3.47 varsayılanı 24).
+        minSdk = Math.max(flutter.minSdkVersion, 26)
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+
+        // Rust .so yükleyici
+        // ndk.abiFilters KALDIRILDI — flutter --split-per-abi ile çakışıyor.
+        // Flutter, splits.abi üzerinden ABI yönetimini kendisi yapar.
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                // Eksik alan sessizce null imza üretmesin: açık hata ver.
+                ['keyAlias', 'keyPassword', 'storeFile', 'storePassword'].each {
+                    if (!keystoreProperties[it]) {
+                        throw new GradleException("android/key.properties: '${it}' eksik")
+                    }
+                }
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                // app/ dizinine göre çözülür (örn. upload-keystore.jks)
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            // CI/local: key.properties + KEYSTORE_* secrets; yoksa debug (dev only).
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            } else if (project.hasProperty('requireReleaseSigning')) {
+                // Üretim build'i: gerçek keystore yoksa derlemeyi durdur.
+                //   flutter build apk --release -PrequireReleaseSigning
+                throw new GradleException(
+                    "Release imzası yok: android/key.properties bulunamadı.")
+            } else {
+                signingConfig signingConfigs.debug
+            }
+            // Rust release zaten strip=true ile derleniyor
+            // Burada ek küçültme gerekmez
+        }
+    }
+
+    // Rust tarafından üretilen .so dosyaları buraya kopyalanır:
+    // android/app/src/main/jniLibs/
+    //   arm64-v8a/   → libaetheros.so
+    //   armeabi-v7a/ → libaetheros.so
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ["src/main/jniLibs"]
+        }
+    }
+}
+
+flutter {
+    source "../.."
+}
+
+dependencies {
+    // kotlin-stdlib AGP 9 + kotlin-android plugin tarafından otomatik eklenir.
+}

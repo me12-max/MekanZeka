@@ -1,0 +1,145 @@
+name: 🌉 FRB Codegen (manuel)
+
+# Termux'ta Dart/Flutter olmadığı için codegen burada çalışır.
+# Çıktı `frb-codegen` branch'ine commit'lenir; Termux'ta:
+#   git fetch origin frb-codegen && git checkout frb-codegen   (veya merge)
+# Notlar:
+#  - Codegen bu codebase'de uzun sürebilir (30+ dk); timeout 120 dk.
+#  - Üretilen: src/frb_generated.rs + flutter_app/lib/src/rust/**
+#  - Eski elle yazılmış stub (api/bridge_api.dart) barrel ile DEĞİŞTİRİLİR.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: '3.47.8'
+  RUST_VERSION: '1.99.1'
+  FRB_VERSION: '2.12.0'
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  codegen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+      # cargo-expand makro açılımı için nightly ister.
+      - run: rustup toolchain install nightly --profile minimal
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Araç önbelleği
+        id: tools
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/bin/flutter_rust_bridge_codegen
+            ~/.cargo/bin/cargo-expand
+          key: frb-tools-${{ env.FRB_VERSION }}-${{ runner.os }}
+
+      - name: Araçları kur
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          cargo install cargo-expand --locked
+          cargo install flutter_rust_bridge_codegen --version ${{ env.FRB_VERSION }} --locked
+
+      - name: flutter pub get
+        working-directory: flutter_app
+        run: flutter pub get
+
+      - name: Codegen (build_runner KAPALI — ayrı adımda çalışır)
+        working-directory: flutter_app
+        timeout-minutes: 25
+        run: |
+          # FRB'nin içinden başlattığı build_runner önceki koşuda 2 saat takıldı.
+          grep -q '^build_runner:' flutter_rust_bridge.yaml || echo 'build_runner: false' >> flutter_rust_bridge.yaml
+          flutter_rust_bridge_codegen generate < /dev/null
+
+      - name: bridge_api.dart barrel (stub'ın yerine)
+        working-directory: flutter_app/lib/src/rust
+        run: |
+          set -euo pipefail
+          test -d bridge/api || { echo "❌ bridge/api üretilmedi"; exit 1; }
+          {
+            echo "// GENERATED barrel — elle düzenlemeyin (frb_codegen.yml)."
+            echo "// ignore_for_file: directives_ordering"
+            for f in $(ls bridge/api/*.dart | grep -v '\.\(freezed\|g\)\.dart$' | sort); do
+              echo "export '../$f';"
+            done
+          } > api/bridge_api.dart
+          cat api/bridge_api.dart
+
+      - name: freezed / build_runner / analyzer yükselt (Dart 3.13 uyumu)
+        working-directory: flutter_app
+        timeout-minutes: 10
+        run: |
+          # Eski analyzer (3.9 dil sürümü) Dart 3.13'ü çözemiyor ve build_runner çöküp
+          # asılı kalıyor. pub, uyumlu en yeni sürümleri çözsün.
+          flutter pub upgrade --major-versions --unlock-transitive \
+            freezed freezed_annotation build_runner
+          grep -nE '^\s+(freezed|freezed_annotation|build_runner):' pubspec.yaml
+          grep -nE '^  analyzer:' -A6 pubspec.lock | grep -E 'analyzer:|version'
+
+      - name: build_runner (freezed) — süreli, stdin kapalı
+        working-directory: flutter_app
+        timeout-minutes: 30
+        run: |
+          dart run build_runner build --delete-conflicting-outputs < /dev/null
+
+      - name: freezed uyumluluk düzeltmesi (Dart 3.13)
+        working-directory: flutter_app/lib/src/rust
+        run: |
+          # freezed 2.x, yönlendirmeli factory parametrelerine `final` yazar;
+          # Dart 3.13 bunu "Can't have modifier 'final' here" ile reddediyor.
+          python3 - <<'PY'
+          import re, pathlib
+          for f in pathlib.Path('.').rglob('*.freezed.dart'):
+              t = f.read_text()
+              t = re.sub(r'const factory _\w+\(.*?\) = _\$\w+;',
+                         lambda m: re.sub(r'\b(required )?final ', lambda k: k.group(1) or '', m.group(0)),
+                         t, flags=re.S)
+              f.write_text(t)
+          PY
+
+      - name: Üretilen fonksiyon sayısı (sağlama)
+        run: |
+          echo "Rust pub fn:   $(grep -rhoE 'pub (async )?fn [a-z_0-9]+' src/bridge/api/*.rs | wc -l)"
+          echo "Dart wire fn:  $(grep -oE 'crateBridgeApi[A-Za-z0-9]+' flutter_app/lib/src/rust/frb_generated.dart | sort -u | wc -l)"
+
+      - name: Analyze (bilgi amaçlı)
+        working-directory: flutter_app
+        continue-on-error: true
+        run: flutter analyze lib --no-fatal-infos --no-fatal-warnings
+
+      - name: Üretilen dosyaları artifact olarak sakla
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: frb-codegen-output
+          path: |
+            src/frb_generated.rs
+            flutter_app/lib/src/rust/
+            flutter_app/pubspec.yaml
+            flutter_app/pubspec.lock
+          retention-days: 7
+
+      - name: Branch'e commit
+        run: |
+          git config user.name "frb-codegen"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -B frb-codegen
+          git add src/frb_generated.rs flutter_app/lib/src/rust flutter_app/pubspec.yaml flutter_app/pubspec.lock flutter_app/flutter_rust_bridge.yaml
+          git commit -m "bridge: FRB codegen $(date +%F)" || echo "değişiklik yok"
+          git push --force origin frb-codegen

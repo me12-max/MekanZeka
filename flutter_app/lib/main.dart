@@ -1,0 +1,264 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+
+import 'src/rust/frb_generated.dart';
+import 'src/rust/api/aetheros.dart' as aether;
+import 'features/ai_providers/data/ai_provider_service.dart';
+import 'features/ai_providers/presentation/ai_settings_screen.dart';
+import 'features/github/data/github_service.dart';
+import 'ui/design/aether_theme.dart';
+import 'application/application.dart';
+import 'state/app_state.dart';
+import 'application/providers.dart';
+import 'ui/shell/aether_workbench.dart';
+import 'ui/shell/accessibility_scope.dart';
+import 'application/service_scope.dart';
+import 'l10n/app_localizations.dart';
+import 'core/app_log.dart';
+import 'core/logging/sentry_bootstrap.dart';
+
+/// Production home is always [AetherWorkbench].
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Structured logging + Flutter/platform error hooks (console + memory buffer).
+  AppLog.install();
+  AppLog.setTag('app', 'aetheros');
+  AppLog.setTag('mode', kReleaseMode ? 'release' : 'debug');
+
+  // Optional: flutter run/build --dart-define=SENTRY_DSN=https://...
+  await bootstrapSentry();
+
+  String? initError;
+  AetherApplication? app;
+
+  try {
+    // 1. FRB bridge — DO NOT REMOVE
+    await RustLib.init();
+
+    // 2. DB path
+    final docDir = await getApplicationDocumentsDirectory();
+    final dbPath = '${docDir.path}/aetheros.db';
+
+    // 3. Rust runtime — DO NOT REMOVE
+    // Android süreci activity kapansa da canlı kalabilir; Rust statik durumu
+    // da öyle. Dart tarafı yeniden başlarken runtime zaten hazırsa tekrar
+    // başlatma ("Runtime zaten başlatılmış" hatasını önler).
+    if (!await aether.isRuntimeReady()) {
+      await aether.initializeRuntime(
+        dbPath: dbPath,
+        workerCount: 2,
+      );
+    }
+
+    // 4. Rehydrate AI providers into Rust router — DO NOT REMOVE
+    await AiProviderService.rehydrateFromStorage();
+
+    // 4b. GitHub bağlantısı (token yalnız Rust belleğinde yaşar) — hata açılışı engellemez
+    await GithubService.rehydrate();
+
+    // 5. Application composition (Workbench state/commands/services)
+    app = AetherApplication();
+    AppLog.breadcrumb('workspace.init');
+    await app.initializeWorkspace();
+    AppLog.breadcrumb('workspace.restoreLayout');
+    await app.restoreLayout();
+    AppLog.breadcrumb('agent.restoreSessions');
+    await app.restoreAgentSessions();
+  } catch (e, stack) {
+    initError = '$e\n\n$stack';
+    AppLog.error('AetherOS init failed', e, stack);
+  }
+
+  final errorMessage = initError;
+  final application = app;
+  runApp(
+    ProviderScope(
+      overrides: [
+        if (application != null)
+          applicationProvider.overrideWithValue(application),
+      ],
+      child: errorMessage != null
+          ? _ErrorApp(error: errorMessage)
+          : AetherOSApp(application: app),
+    ),
+  );
+}
+
+class AetherOSApp extends StatefulWidget {
+  const AetherOSApp({super.key, this.application});
+
+  final AetherApplication? application;
+
+  @override
+  State<AetherOSApp> createState() => _AetherOSAppState();
+}
+
+class _AetherOSAppState extends State<AetherOSApp> {
+  static ThemeMode _resolveThemeMode(String? mode) {
+    switch (mode) {
+      case 'dark':
+        return ThemeMode.dark;
+      case 'system':
+        return ThemeMode.system;
+      case 'light':
+      default:
+        return ThemeMode.light;
+    }
+  }
+
+  final _navigatorKey = GlobalKey<NavigatorState>();
+  final _messengerKey = GlobalKey<ScaffoldMessengerState>();
+
+  @override
+  void initState() {
+    super.initState();
+    widget.application?.addListener(_onAppState);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showStartupNotices());
+  }
+
+  /// Açılışta yüklenemeyen AI sağlayıcıları sessizce kalmasın.
+  void _showStartupNotices() {
+    if (!mounted || AiProviderService.lastRehydrateErrors.isEmpty) return;
+    final count = AiProviderService.lastRehydrateErrors.length;
+    final messengerCtx = _messengerKey.currentContext;
+    final l10n = messengerCtx != null
+        ? Localizations.of<AppLocalizations>(messengerCtx, AppLocalizations)
+        : null;
+    _messengerKey.currentState?.showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 10),
+        content: Text(
+          l10n?.aiProvidersLoadFailed(count) ??
+              '$count AI provider(s) could not be loaded.',
+        ),
+        action: SnackBarAction(
+          label: l10n?.goToSettings ?? 'Settings',
+          onPressed: () => _navigatorKey.currentState?.push(
+            MaterialPageRoute<void>(builder: (_) => const AiSettingsScreen()),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant AetherOSApp oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.application != widget.application) {
+      oldWidget.application?.removeListener(_onAppState);
+      widget.application?.addListener(_onAppState);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.application?.removeListener(_onAppState);
+    super.dispose();
+  }
+
+  void _onAppState(AppState _) {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = widget.application;
+    final mode = _resolveThemeMode(app?.state.workbench.themeMode);
+    return _materialApp(mode, app);
+  }
+
+  Widget _materialApp(ThemeMode themeMode, AetherApplication? application) {
+    return MaterialApp(
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      navigatorKey: _navigatorKey,
+      scaffoldMessengerKey: _messengerKey,
+      debugShowCheckedModeBanner: false,
+      theme: buildAetherTheme(brightness: Brightness.light),
+      darkTheme: buildAetherTheme(brightness: Brightness.dark),
+      themeMode: themeMode,
+      // Default product locale until a Settings language picker is added.
+      locale: const Locale('tr'),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      builder: (context, child) {
+        Widget tree = AccessibilityHost(child: child ?? const SizedBox.shrink());
+        if (application != null) {
+          tree = ServiceScope(services: application.services, child: tree);
+        }
+        return tree;
+      },
+      home: application != null
+          ? AetherWorkbench(app: application)
+          : const _ErrorApp(error: 'AetherApplication failed to start.'),
+    );
+  }
+}
+
+class _ErrorApp extends StatelessWidget {
+  final String error;
+  const _ErrorApp({required this.error});
+
+  @override
+  Widget build(BuildContext context) {
+    final firstLine = error.split('\n').first.trim();
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: buildAetherTheme(brightness: Brightness.light),
+      home: Scaffold(
+        backgroundColor: AetherLightSurfaces.canvas,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'AetherOS başlatılamadı',
+                    style: TextStyle(
+                      color: AetherColorPrimitives.lightDanger,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    firstLine.isEmpty
+                        ? 'Beklenmeyen bir hata oluştu.'
+                        : firstLine,
+                    style: const TextStyle(
+                      color: AetherColorPrimitives.lightTextPrimary,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    title: const Text(
+                      'Teknik ayrıntı',
+                      style: TextStyle(fontSize: 13),
+                    ),
+                    children: [
+                      SelectableText(
+                        error,
+                        style: const TextStyle(
+                          color: AetherColorPrimitives.lightTextSecondary,
+                          fontSize: 11,
+                          fontFamily: 'monospace',
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

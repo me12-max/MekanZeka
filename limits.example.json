@@ -1,0 +1,12 @@
+{
+  "max_sessions": 32,
+  "max_ptys": 4,
+  "pty_max_runtime_secs": 3600,
+  "pty_max_output_bytes": 8388608,
+  "pty_max_cpu_secs": 600,
+  "pty_max_address_space_mib": 16384,
+  "exec_timeout_secs": 60,
+  "exec_max_output_bytes": 2097152,
+  "exec_max_cpu_secs": 30,
+  "exec_max_address_space_mib": 8192
+}

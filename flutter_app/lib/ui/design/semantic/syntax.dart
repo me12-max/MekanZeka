@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+
+/// Kod editörü sözdizimi renkleri (highlight.js token adları).
+///
+/// Ham renkler yalnızca `ui/design/` altında durabilir (bkz. architecture_test).
+abstract final class AetherSyntax {
+
+  static const Map<String, TextStyle> dark = {
+    'root': TextStyle(color: Color(0xFFE6E6E6)),
+    'comment': TextStyle(color: Color(0xFF6A737D), fontStyle: FontStyle.italic),
+    'quote': TextStyle(color: Color(0xFF6A737D), fontStyle: FontStyle.italic),
+    'keyword': TextStyle(color: Color(0xFFC678DD)),
+    'selector-tag': TextStyle(color: Color(0xFFC678DD)),
+    'addition': TextStyle(color: Color(0xFF98C379)),
+    'number': TextStyle(color: Color(0xFFD19A66)),
+    'string': TextStyle(color: Color(0xFF98C379)),
+    'meta meta-string': TextStyle(color: Color(0xFF98C379)),
+    'literal': TextStyle(color: Color(0xFF56B6C2)),
+    'doctag': TextStyle(color: Color(0xFFE06C75)),
+    'regexp': TextStyle(color: Color(0xFFE06C75)),
+    'title': TextStyle(color: Color(0xFF61AFEF)),
+    'section': TextStyle(color: Color(0xFF61AFEF)),
+    'name': TextStyle(color: Color(0xFFE06C75)),
+    'selector-id': TextStyle(color: Color(0xFF61AFEF)),
+    'selector-class': TextStyle(color: Color(0xFFD19A66)),
+    'attribute': TextStyle(color: Color(0xFFD19A66)),
+    'attr': TextStyle(color: Color(0xFFD19A66)),
+    'variable': TextStyle(color: Color(0xFFE06C75)),
+    'template-variable': TextStyle(color: Color(0xFFE06C75)),
+    'type': TextStyle(color: Color(0xFFE5C07B)),
+    'built_in': TextStyle(color: Color(0xFFE5C07B)),
+    'builtin-name': TextStyle(color: Color(0xFFE5C07B)),
+    'params': TextStyle(color: Color(0xFFE6E6E6)),
+    'meta': TextStyle(color: Color(0xFF61AFEF)),
+    'symbol': TextStyle(color: Color(0xFF56B6C2)),
+    'bullet': TextStyle(color: Color(0xFF56B6C2)),
+    'link': TextStyle(color: Color(0xFF61AFEF)),
+    'deletion': TextStyle(color: Color(0xFFE06C75)),
+  };
+
+  static const Map<String, TextStyle> light = {
+    'root': TextStyle(color: Color(0xFF24292E)),
+    'comment': TextStyle(color: Color(0xFF6A737D), fontStyle: FontStyle.italic),
+    'quote': TextStyle(color: Color(0xFF6A737D), fontStyle: FontStyle.italic),
+    'keyword': TextStyle(color: Color(0xFFD73A49)),
+    'selector-tag': TextStyle(color: Color(0xFFD73A49)),
+    'addition': TextStyle(color: Color(0xFF22863A)),
+    'number': TextStyle(color: Color(0xFF005CC5)),
+    'string': TextStyle(color: Color(0xFF032F62)),
+    'meta meta-string': TextStyle(color: Color(0xFF032F62)),
+    'literal': TextStyle(color: Color(0xFF005CC5)),
+    'doctag': TextStyle(color: Color(0xFFD73A49)),
+    'regexp': TextStyle(color: Color(0xFFD73A49)),
+    'title': TextStyle(color: Color(0xFF6F42C1)),
+    'section': TextStyle(color: Color(0xFF6F42C1)),
+    'name': TextStyle(color: Color(0xFF22863A)),
+    'selector-id': TextStyle(color: Color(0xFF6F42C1)),
+    'selector-class': TextStyle(color: Color(0xFF6F42C1)),
+    'attribute': TextStyle(color: Color(0xFF005CC5)),
+    'attr': TextStyle(color: Color(0xFF005CC5)),
+    'variable': TextStyle(color: Color(0xFFE36209)),
+    'template-variable': TextStyle(color: Color(0xFFE36209)),
+    'type': TextStyle(color: Color(0xFF6F42C1)),
+    'built_in': TextStyle(color: Color(0xFF6F42C1)),
+    'builtin-name': TextStyle(color: Color(0xFF6F42C1)),
+    'params': TextStyle(color: Color(0xFF24292E)),
+    'meta': TextStyle(color: Color(0xFF005CC5)),
+    'symbol': TextStyle(color: Color(0xFF005CC5)),
+    'bullet': TextStyle(color: Color(0xFF005CC5)),
+    'link': TextStyle(color: Color(0xFF032F62)),
+    'deletion': TextStyle(color: Color(0xFFB31D28)),
+  };
+}

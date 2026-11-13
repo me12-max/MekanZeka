@@ -1,0 +1,12 @@
+target/
+aetheros.db/
+test.db/
+.ai/
+
+# Çalışma artıkları (pakete/repoya girmesin)
+*.log
+server.log
+stress-reports/
+flutter_app/android/local.properties
+*.orig
+*.rej

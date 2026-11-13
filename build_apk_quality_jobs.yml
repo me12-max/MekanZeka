@@ -1,0 +1,89 @@
+# ═══════════════════════════════════════════════════════════
+# DROP-IN: replace the existing `quality:` job in build_apk.yml
+# with the two jobs below (`analyze` + `quality-test`).
+#
+# Also change build-apk needs from:
+#   needs: build-rust
+# to:
+#   needs: [build-rust, analyze]
+#
+# Effect:
+#   - Analyzer error ≠ 0  → APK job does NOT run (hard gate)
+#   - Tests / coverage     → soft (continue-on-error), does not block APK
+# ═══════════════════════════════════════════════════════════
+
+  # ─────────────────────────────────────────────────────────
+  # JOB: Analyzer gate — error = 0 (APK'yı bloklar)
+  # ─────────────────────────────────────────────────────────
+  analyze:
+    name: 🔍 Analyze (error=0)
+    runs-on: ubuntu-latest
+    needs: codegen
+    timeout-minutes: 20
+    # continue-on-error YOK — hata = kırmızı + APK iptal
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v5
+
+      - name: 📥 FRB artifact
+        uses: actions/download-artifact@v5
+        with:
+          name: frb-generated
+          path: .
+
+      - name: 🐦 Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: 📦 pub get
+        working-directory: flutter_app
+        run: flutter pub get
+
+      - name: 🔍 Analyzer gate (error = 0)
+        working-directory: flutter_app
+        run: bash tool/check_analyze.sh lib
+
+      - name: 📏 God-file size guard
+        working-directory: flutter_app
+        run: bash tool/check_file_sizes.sh
+
+  # ─────────────────────────────────────────────────────────
+  # JOB: Test + coverage — soft gate (APK'yı bloklamaz)
+  # ─────────────────────────────────────────────────────────
+  quality-test:
+    name: 🧪 Test & Coverage
+    runs-on: ubuntu-latest
+    needs: codegen
+    timeout-minutes: 30
+    continue-on-error: true
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v5
+
+      - name: 📥 FRB artifact
+        uses: actions/download-artifact@v5
+        with:
+          name: frb-generated
+          path: .
+
+      - name: 🐦 Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: 📦 pub get
+        working-directory: flutter_app
+        run: flutter pub get
+
+      - name: 🧪 flutter test + coverage (floor 8%)
+        working-directory: flutter_app
+        run: |
+          flutter test --coverage
+          MIN_COVERAGE_PCT=8 bash tool/check_coverage.sh

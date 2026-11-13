@@ -1,0 +1,30 @@
+# Değişiklik günlüğü
+
+Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürüm numaraları `Cargo.toml` ile aynıdır.
+`aetheros-terminal` kendi günlüğünü tutar: [`aetheros-terminal/CHANGELOG.md`](aetheros-terminal/CHANGELOG.md).
+Doğrulama notu: "doğrulandı" yalnız komutun çıktısı görülmüşse yazılır.
+
+## [Yayımlanmamış] — Rust dondurma adayı
+
+### Eklendi
+- Agent araçları bağlandı: `cluster_status`, `remote_execute_task` (`agents/tools/remote_tool.rs`) ve `workflow_start`, `workflow_status`, `workflow_list` (`workflows/agent_tool.rs`); `bridge/api/task.rs::append_task_tools` içinde kayıtlı. `remote_execute_task` `AETHEROS_CLUSTER_TOKEN` yoksa reddeder (fail-closed) ve her çağrıda onay ister.
+- FRB köprüsü: `terminal_shell_open`, `terminal_shell_run`, `terminal_shell_close` (Dart tarafı Actions codegen #5 ile üretildi).
+- Belgeler: `docs/MIMARI.md`, `docs/GITHUB.md`, `docs/GELISTIRME_VE_CI.md`, `docs/PERFORMANS.md`, `docs/SURUM_DONDURMA.md`; `scripts/freeze_check.sh`.
+
+### Değişti
+- `WorkflowEntry` / `WorkflowRegistry` tek tanıma indirildi (`workflows::agent_tool`); `bridge::agent` yeniden dışa açar (katman kuralı: `workflows`, `bridge`'i import edemez).
+- `HttpTransport::send_to` `pub(crate)`; `remote_tool` karar mantığı saf fonksiyona çıkarıldı (testlerde `std::env::set_var` kullanılmaz; edition 2024'te `unsafe`).
+- `bench.yml`: `actions/cache@v5`, `actions/upload-artifact@v5` (Node 20 uyarısı).
+
+### Düzeltildi
+- `aetheros-terminal/CHANGELOG.md`: 0.8.9 girdisi doğru sıraya taşındı. (0.9.1 girdisi hiç yazılmamış.)
+- Kullanılmayan ölü dosya kopyaları temizlendi (`path.confinement.rs`, `*.orig`).
+
+### Güvenlik
+- Yol hapsi: workspace yazma yolu fd-göreli + `O_NOFOLLOW` (TOCTOU Faz 1–3, bkz. `docs/TOCTOU_TASARIM.md`).
+- `wasmtime` `default-features = false`: `zstd` zincirindeki advisory'ler bağımlılık ağacından çıktı; `deny.toml` `ignore = []`.
+
+### Doğrulama (2026-11-02/03)
+- Termux: `cargo test` 626 geçti, `cargo clippy --all-targets -D warnings` temiz (modül bağlamadan önce); bağlama sonrası `cargo check` + `cargo fmt` temiz.
+- Actions: FRB codegen #5 başarılı; bench ilk çalışması başarılı (taban çizgisi kaydedildi).
+- **Bekleyen:** bağlama sonrası `cargo test`/`clippy`, `ci.yml` tam yeşil, `flutter analyze/test`, uçtan uca GitHub akışı.
