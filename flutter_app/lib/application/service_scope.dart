@@ -21,6 +21,16 @@ class ServiceScope extends InheritedWidget {
     return scope!.services;
   }
 
+  /// Abonelik kaydetmeden okur. `initState` gibi `dependOn…` çağrısının
+  /// yasak olduğu yerlerde (debug'da "called before initState() completed"
+  /// hatası verir; release'te kontrol kalktığı için fark edilmez) kullanın.
+  /// Servis kümesi uygulama ömrü boyunca değişmediğinden abonelik gerekmez.
+  static ServiceLocator read(BuildContext context) {
+    final scope = context.getInheritedWidgetOfExactType<ServiceScope>();
+    assert(scope != null, 'ServiceScope not found — wrap app with ServiceScope');
+    return scope!.services;
+  }
+
   static ServiceLocator? maybeOf(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<ServiceScope>()?.services;
   }
