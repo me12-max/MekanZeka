@@ -50,10 +50,10 @@ class _ActiveModelSelector extends StatelessWidget {
                 try {
                   await AiProviderService.setActive(v);
                   onChanged();
-                } catch (e) {
+                } catch (e, st) {
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                    content: Text(context.l10n.activeModelChangeFailed('$e')),
+                    content: Text(context.l10n.activeModelChangeFailed(reportError(e, st, where: 'Aktif model değiştirme', l10n: context.l10n))),
                     backgroundColor: (Theme.of(context).brightness == Brightness.light ? AetherLightStatus.danger : AetherStatus.danger),
                   ));
                 }

@@ -1,3 +1,4 @@
+import '../core/app_log.dart';
 import '../editor/editor_controller.dart';
 import 'application.dart';
 import 'services/lsp_models.dart';
@@ -21,7 +22,8 @@ extension AetherLspNavigation on AetherApplication {
           .lspHover(path, p.c.document.content, p.line + 1, p.column + 1);
       final t = text?.trim();
       return t == null || t.isEmpty ? null : t;
-    } catch (_) {
+    } catch (e, st) {
+      AppLog.fine('LSP hover alınamadı', e, st);
       return null;
     }
   }
@@ -33,7 +35,8 @@ extension AetherLspNavigation on AetherApplication {
     try {
       return await services.workspace.lspDefinition(
           path, p.c.document.content, p.line + 1, p.column + 1);
-    } catch (_) {
+    } catch (e, st) {
+      AppLog.fine('LSP tanıma-git alınamadı', e, st);
       return const [];
     }
   }

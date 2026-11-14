@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../application/services/workspace_service.dart';
+import '../../../core/app_error.dart';
 import '../../../state/app_state.dart';
 import '../../design/aether_theme.dart';
 import '../../../l10n/app_localizations.dart';
@@ -66,12 +67,12 @@ class _SearchViewState extends State<SearchView> {
         _searching = false;
         _error = null;
       });
-    } catch (e) {
+    } catch (e, st) {
       if (!mounted || gen != _searchGen) return;
       setState(() {
         _hits = [];
         _searching = false;
-        _error = e.toString();
+        _error = reportError(e, st, where: 'Arama', l10n: context.l10n);
       });
     }
   }

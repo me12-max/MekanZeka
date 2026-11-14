@@ -186,7 +186,8 @@ class _ComposerState extends State<_Composer> {
       IntentPreview? p;
       try {
         p = await widget.previewIntent(text);
-      } catch (_) {
+      } catch (e, st) {
+        AppLog.fine('Niyet önizlemesi alınamadı', e, st);
         p = null;
       }
       // Eski/iptal edilmiş yanıtı yok say.

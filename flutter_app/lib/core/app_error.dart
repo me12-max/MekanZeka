@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../l10n/app_localizations.dart';
+import 'app_log.dart';
 
 sealed class AetherAppException implements Exception {
   final String message;
@@ -46,4 +47,19 @@ String userFacingError(Object error, [AppLocalizations? l10n]) {
             'Android bu tür işlemleri kısıtlıyor olabilir.';
   }
   return raw.length > 240 ? '${raw.substring(0, 237)}...' : raw;
+}
+
+/// [userFacingError] + günlüğe kayıt. Kullanıcıya kısa bir metin gösterilirken
+/// ayrıntı (istisna + yığın) `AppLog`'a (dolayısıyla Sentry'ye) gider; böylece
+/// ekranda görünen hata sahada da izlenebilir.
+///
+/// [where] hatanın hangi işlemde oluştuğunu söyler (ör. 'Hızlı aç').
+String reportError(
+  Object error,
+  StackTrace? stack, {
+  required String where,
+  AppLocalizations? l10n,
+}) {
+  AppLog.warn('$where başarısız', error, stack);
+  return userFacingError(error, l10n);
 }

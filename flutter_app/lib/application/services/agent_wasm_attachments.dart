@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'agent_service.dart' show AgentMessageAttachment;
 import '../../api/aetheros_api.dart';
+import '../../core/app_error.dart';
 import '../../core/app_log.dart';
 import '../../core/wasm_inspect.dart';
 
@@ -119,7 +120,7 @@ class AgentWasmRegistrar {
       );
     } catch (e, st) {
       AppLog.warn('WASM eki araç olarak kaydedilemedi: ${attachment.name}', e, st);
-      return WasmAttachmentResult.failed(attachment.name, e.toString());
+      return WasmAttachmentResult.failed(attachment.name, userFacingError(e));
     }
   }
 

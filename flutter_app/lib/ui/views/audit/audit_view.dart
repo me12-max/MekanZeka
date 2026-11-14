@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/app_error.dart';
 import '../../../src/rust/api/aetheros.dart' as rust;
 import '../../design/aether_theme.dart';
 import '../../widgets/aether_state_views.dart';

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../application/service_scope.dart';
+import '../../../core/app_error.dart';
 import '../../../core/lifecycle_poller.dart';
 import '../../../state/bulk.dart';
 import '../../../state/list_query.dart';
@@ -112,13 +113,13 @@ class _TaskListScreenState extends State<TaskListScreen> {
         _refreshing = false;
         _error = null;
       });
-    } catch (e) {
+    } catch (e, st) {
       _loadError.report(e, onRetry: _load);
       if (!mounted) return;
       setState(() {
         _loading = false;
         _refreshing = false;
-        _error = e.toString();
+        _error = reportError(e, st, where: 'Görev listesi', l10n: context.l10n);
       });
     }
   }
@@ -152,12 +153,12 @@ class _TaskListScreenState extends State<TaskListScreen> {
         ),
       );
       await _load();
-    } catch (e) {
+    } catch (e, st) {
       if (!mounted) return;
       final isLight = Theme.of(context).brightness == Brightness.light;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(context.l10n.retryFailed('$e')),
+          content: Text(context.l10n.retryFailed(reportError(e, st, where: 'Görev yeniden deneme', l10n: context.l10n))),
           backgroundColor:
               isLight ? AetherLightStatus.danger : AetherStatus.danger,
         ),
@@ -199,12 +200,12 @@ class _TaskListScreenState extends State<TaskListScreen> {
         ),
       );
       await _load();
-    } catch (e) {
+    } catch (e, st) {
       if (!mounted) return;
       final isLight = Theme.of(context).brightness == Brightness.light;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(context.l10n.cancelFailed('$e')),
+          content: Text(context.l10n.cancelFailed(reportError(e, st, where: 'Görev iptali', l10n: context.l10n))),
           backgroundColor:
               isLight ? AetherLightStatus.danger : AetherStatus.danger,
         ),

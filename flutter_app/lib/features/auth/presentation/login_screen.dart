@@ -1,7 +1,7 @@
 // ============================================================
 // AetherOS — Login / SSO screen
 //
-// Google + GitHub + Guest. Theme tokens only (no raw Color(0x)).
+// Google + GitHub + Guest. Theme tokens only (no raw hex Color literals).
 // ============================================================
 
 import 'package:flutter/material.dart';

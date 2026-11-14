@@ -25,6 +25,7 @@ import 'package:aetheros_app/src/rust/api/aetheros.dart'
 import '../../../application/service_scope.dart';
 import '../../../application/services/terminal_service.dart';
 import '../../../core/app_error.dart';
+import '../../../core/app_log.dart';
 import '../../../ui/design/aether_theme.dart';
 import '../../../ui/widgets/terminal_confirm_dialog.dart';
 import '../domain/terminal_format.dart';
@@ -91,10 +92,11 @@ class _TerminalScreenState extends State<TerminalScreen> {
 
   Future<void> _loadEnvironment() async {
     try {
-      final env = await ServiceScope.read(context).terminal.environmentCapabilities();
+      final env = await ServiceScope.of(context).terminal.environmentCapabilities();
       if (!mounted) return;
       setState(() => _env = env);
-    } catch (_) {
+    } catch (e, st) {
+      AppLog.fine('Terminal yetenekleri alınamadı', e, st);
       // Yetenek bilgisi yalnızca bilgilendirme amaçlı; alınamazsa sessizce geç.
     }
   }

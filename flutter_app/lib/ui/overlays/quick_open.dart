@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../application/services/workspace_service.dart';
+import '../../core/app_error.dart';
 import '../../l10n/app_localizations.dart';
 import '../design/aether_theme.dart';
 
@@ -59,12 +60,12 @@ class _QuickOpenState extends State<QuickOpen> {
         _selected = 0;
         _loading = false;
       });
-    } catch (e) {
+    } catch (e, st) {
       if (!mounted || gen != _gen) return;
       setState(() {
         _results = [];
         _loading = false;
-        _error = e.toString();
+        _error = reportError(e, st, where: 'Hızlı aç', l10n: context.l10n);
       });
     }
   }

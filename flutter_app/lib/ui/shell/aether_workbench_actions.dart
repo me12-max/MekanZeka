@@ -210,7 +210,8 @@ mixin _WorkbenchActions on State<AetherWorkbench> {
             )
             .catchError((_) {}),
       );
-    } catch (_) {
+    } catch (e, st) {
+      AppLog.fine('LSP oturumu açılamadı', e, st);
       // Oturum açılamadı: sessizce vazgeç (Problems listesi etkilenmez).
     }
   }

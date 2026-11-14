@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../agent/agent_models.dart';
 import '../../application/service_scope.dart';
 import '../../application/services/line_diff.dart';
+import '../../core/app_log.dart';
 import '../../editor/editor_controller.dart';
 import '../../editor/editor_session.dart';
 import '../../l10n/app_localizations.dart';
@@ -392,7 +393,8 @@ class _EditorSurfaceState extends State<_EditorSurface> {
         _record = rec;
         _marks = marks;
       });
-    } catch (_) {
+    } catch (e, st) {
+      AppLog.fine('Değişiklik günlüğü okunamadı (işaretsiz devam)', e, st);
       // Günlük okunamadı: işaretsiz devam (editör etkilenmez).
     }
   }

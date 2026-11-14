@@ -646,7 +646,8 @@ class FrbAgentService implements AgentService {
         constraints: r.constraints,
         question: r.question,
       );
-    } catch (_) {
+    } catch (e, st) {
+      AppLog.fine('Niyet önizlemesi alınamadı (hedef olduğu gibi gider)', e, st);
       return null; // fail-open: ipucu alınamazsa hedef olduğu gibi gider
     }
   }

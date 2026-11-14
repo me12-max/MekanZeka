@@ -169,11 +169,11 @@ class _RuntimeInfoCardState extends State<_RuntimeInfoCard> {
         _loading = false;
         _error = null;
       });
-    } catch (e) {
+    } catch (e, st) {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = e.toString();
+        _error = reportError(e, st, where: 'Ayarlar', l10n: context.l10n);
       });
     }
   }

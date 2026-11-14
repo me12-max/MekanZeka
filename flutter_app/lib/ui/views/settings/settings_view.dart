@@ -5,11 +5,11 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 
 import '../../../application/service_scope.dart';
+import '../../../core/app_error.dart';
 import '../../../editor/editor_capabilities.dart';
 import '../../../features/ai_providers/presentation/ai_settings_screen.dart';
 import '../../../features/github/presentation/github_settings_screen.dart';
 import '../../../features/settings/presentation/backup_screen.dart';
-import '../../../features/settings/presentation/account_section.dart';
 import '../../../navigation/navigation_item.dart';
 import '../../../src/rust/api/aetheros.dart' as rust;
 import '../../../state/app_state.dart';
@@ -337,9 +337,6 @@ class SettingsView extends StatelessWidget {
           );
         }),
 
-        // ── Hesap / oturum ───────────────────────────────────────────────
-        const AccountSection(),
-
         // ── AI / Model ───────────────────────────────────────────────────
         _SectionHeader(label: context.l10n.sectionAiModel),
         _LinkCard(
@@ -424,4 +421,3 @@ class SettingsView extends StatelessWidget {
     );
   }
 }
-

@@ -12,6 +12,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../../core/app_error.dart';
 import '../../ai_providers/data/ai_provider_service.dart';
 import '../../ai_providers/presentation/ai_settings_screen.dart';
 import 'agent_screen.dart' show AgentScreen;
@@ -149,12 +150,12 @@ class _AiChatScreenState extends State<AiChatScreen> {
         _messages.add(ChatMessage(
             role: MessageRole.model, text: reply, timestamp: DateTime.now()));
       });
-    } catch (e) {
+    } catch (e, st) {
       if (mounted) {
         setState(() {
           _messages.add(ChatMessage(
               role: MessageRole.model,
-              text: context.l10n.connectionError('$e'),
+              text: context.l10n.connectionError(reportError(e, st, where: 'AI sohbeti', l10n: context.l10n)),
               timestamp: DateTime.now()));
         });
       }

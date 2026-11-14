@@ -2,6 +2,7 @@ export '../editor/editor_document.dart' show SaveResult, SaveConflict, SaveResul
 
 import 'dart:async';
 
+import '../core/app_error.dart';
 import '../editor/editor_document.dart' show SaveResult;
 
 import '../commands/built_in_commands.dart';
@@ -395,8 +396,8 @@ class AetherApplication {
     lspConfigError = null;
     try {
       return await services.workspace.lspConfigPreview();
-    } catch (e) {
-      lspConfigError = '$e';
+    } catch (e, st) {
+      lspConfigError = reportError(e, st, where: 'LSP yapılandırması');
       return const [];
     }
   }
@@ -416,9 +417,9 @@ class AetherApplication {
         }
       }
       return r;
-    } catch (e) {
+    } catch (e, st) {
       _lspActive = false;
-      return [LspStartResult(name: 'lsp', ok: false, detail: '$e')];
+      return [LspStartResult(name: 'lsp', ok: false, detail: reportError(e, st, where: 'LSP başlatma'))];
     }
   }
 

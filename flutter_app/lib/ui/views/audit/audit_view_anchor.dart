@@ -102,9 +102,9 @@ class _AnchorDialogState extends State<_AnchorDialog> {
       final r = await widget.verify(_ctrl.text);
       if (!mounted) return;
       setState(() => _result = describeAnchor(r, context.l10n));
-    } catch (e) {
+    } catch (e, st) {
       if (!mounted) return;
-      setState(() => _error = '$e');
+      setState(() => _error = reportError(e, st, where: 'Çıpa doğrulama', l10n: context.l10n));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

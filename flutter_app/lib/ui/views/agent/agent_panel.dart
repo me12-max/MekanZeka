@@ -15,6 +15,8 @@ import '../../../application/service_scope.dart';
 import '../../../application/services/agent_service.dart';
 import '../../../application/services/diff_stats.dart';
 import '../../../application/services/line_diff.dart';
+import '../../../core/app_error.dart';
+import '../../../core/app_log.dart';
 import '../../../state/agent_state.dart';
 import '../../../state/app_state.dart';
 import '../../design/aether_theme.dart';

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../application/services/git_service.dart';
+import '../../../core/app_error.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../src/rust/api/aetheros.dart' as rust;
 import '../../design/aether_theme.dart';
@@ -54,10 +55,10 @@ class _DiffViewState extends State<DiffView> {
         _diff = d;
         _loading = false;
       });
-    } catch (e) {
+    } catch (e, st) {
       if (!mounted) return;
       setState(() {
-        _error = e.toString();
+        _error = reportError(e, st, where: 'Fark görünümü', l10n: context.l10n);
         _loading = false;
       });
     }

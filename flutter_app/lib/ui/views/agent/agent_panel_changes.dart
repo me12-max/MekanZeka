@@ -154,7 +154,8 @@ class _ChangeDiffInlineState extends State<_ChangeDiffInline> {
       try {
         final records = await services.agent.changeRecords(path: widget.path);
         rec = records.isEmpty ? null : records.first;
-      } catch (_) {
+      } catch (e, st) {
+        AppLog.fine('Değişiklik günlüğü okunamadı (git farkına düşülür)', e, st);
         rec = null; // günlük okunamadı → git'e düş
       }
       DiffExcerpt? excerpt;
@@ -178,10 +179,10 @@ class _ChangeDiffInlineState extends State<_ChangeDiffInline> {
         _note = note;
         _loading = false;
       });
-    } catch (e) {
+    } catch (e, st) {
       if (!mounted) return;
       setState(() {
-        _error = context.l10n.diffFailed('$e');
+        _error = context.l10n.diffFailed(reportError(e, st, where: 'Değişiklik farkı', l10n: context.l10n));
         _loading = false;
       });
     }
@@ -227,8 +228,8 @@ class _ChangeDiffInlineState extends State<_ChangeDiffInline> {
       messenger?.showSnackBar(
         SnackBar(content: Text(doneText)),
       );
-    } catch (e) {
-      messenger?.showSnackBar(SnackBar(content: Text('$e')));
+    } catch (e, st) {
+      messenger?.showSnackBar(SnackBar(content: Text(reportError(e, st, where: 'Değişiklik geri alma'))));
     }
     if (!mounted) return;
     setState(() {

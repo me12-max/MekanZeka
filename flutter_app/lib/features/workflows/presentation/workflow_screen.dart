@@ -144,10 +144,10 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
         backgroundColor: AetherStatus.warning,
       ));
       _load();
-    } catch (e) {
+    } catch (e, st) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(context.l10n.restartFailed('$e')),
+        content: Text(context.l10n.restartFailed(reportError(e, st, where: 'Workflow yeniden başlatma', l10n: context.l10n))),
         backgroundColor: Theme.of(context).brightness == Brightness.light ? AetherLightStatus.danger : AetherStatus.danger,
       ));
     }

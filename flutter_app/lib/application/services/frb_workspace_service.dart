@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../api/aetheros_api.dart';
+import '../../core/app_error.dart';
 import '../../editor/editor_document.dart';
 import '../../state/problems_state.dart';
 import '../../state/workspace_state.dart';
@@ -56,8 +57,8 @@ class FrbWorkspaceService implements WorkspaceService {
         rootName: root.replaceAll(r'\', '/').split('/').last,
       ));
       await refresh();
-    } catch (e) {
-      _emit(_state.copyWith(error: e.toString(), isLoading: false));
+    } catch (e, st) {
+      _emit(_state.copyWith(error: reportError(e, st, where: 'Çalışma alanı açma'), isLoading: false));
     }
   }
 
@@ -76,8 +77,8 @@ class FrbWorkspaceService implements WorkspaceService {
         isLoading: false,
         clearError: true,
       ));
-    } catch (e) {
-      _emit(_state.copyWith(isLoading: false, error: e.toString()));
+    } catch (e, st) {
+      _emit(_state.copyWith(isLoading: false, error: reportError(e, st, where: 'Çalışma alanı yenileme')));
     }
   }
 
@@ -380,7 +381,8 @@ class FrbWorkspaceService implements WorkspaceService {
   Future<List<ProblemItem>> problems(String path) async {
     try {
       return _mapProblems(await AetherApi.workspaceProblems(path));
-    } catch (_) {
+    } catch (e, st) {
+      AppLog.fine('Sorunlar alınamadı', e, st);
       return const []; // denetim yardımcıdır; hata editörü etkilemez
     }
   }
@@ -435,7 +437,8 @@ class FrbWorkspaceService implements WorkspaceService {
   Future<List<ProblemItem>> problemsForText(String path, String content) async {
     try {
       return _mapProblems(await AetherApi.workspaceProblemsText(path, content));
-    } catch (_) {
+    } catch (e, st) {
+      AppLog.fine('Metin sorunları alınamadı', e, st);
       return const [];
     }
   }
