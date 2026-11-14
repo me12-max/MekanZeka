@@ -20,7 +20,7 @@ class _AgentDetailSheetState extends State<_AgentDetailSheet> {
 
   Future<void> _loadEvents() async {
     try {
-      final ev = await ServiceScope.of(context).agent.listAuditEvents(widget.agent.executionId);
+      final ev = await ServiceScope.read(context).agent.listAuditEvents(widget.agent.executionId);
       ev.sort((a, b) => a.createdAt.compareTo(b.createdAt));
       if (!mounted) return;
       setState(() {

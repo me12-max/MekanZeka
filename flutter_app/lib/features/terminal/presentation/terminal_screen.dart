@@ -91,7 +91,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
 
   Future<void> _loadEnvironment() async {
     try {
-      final env = await ServiceScope.of(context).terminal.environmentCapabilities();
+      final env = await ServiceScope.read(context).terminal.environmentCapabilities();
       if (!mounted) return;
       setState(() => _env = env);
     } catch (_) {

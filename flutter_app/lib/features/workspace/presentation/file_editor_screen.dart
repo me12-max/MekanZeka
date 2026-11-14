@@ -99,7 +99,7 @@ class _FileEditorScreenState extends State<FileEditorScreen> {
   Future<void> _load() async {
     try {
       final f =
-          await ServiceScope.of(context).workspace.readTextFile(widget.path);
+          await ServiceScope.read(context).workspace.readTextFile(widget.path);
       if (!mounted) return;
       final doc = EditorDocument(
         path: widget.path,
