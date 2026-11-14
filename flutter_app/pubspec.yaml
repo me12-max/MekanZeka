@@ -32,6 +32,10 @@ dependencies:
   http: ^1.3.0
   archive: ^4.0.2
 
+  # Auth / SSO (Google + GitHub OAuth PKCE)
+  google_sign_in: ^6.2.2
+  flutter_appauth: ^8.0.1
+
   # Workbench code editor — native Flutter, Monaco-class features
   re_editor: ^0.10.0
   re_highlight: ^0.0.3

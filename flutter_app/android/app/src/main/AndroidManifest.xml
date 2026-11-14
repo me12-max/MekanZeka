@@ -34,6 +34,22 @@
             android:name="flutterEmbedding"
             android:value="2"/>
 
+        <!-- GitHub / OIDC redirect (flutter_appauth) -->
+        <!-- Redirect URI: com.aetheros.app://oauth/callback -->
+        <activity
+            android:name="net.openid.appauth.RedirectUriReceiverActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="com.aetheros.app"
+                    android:host="oauth"
+                    android:path="/callback"/>
+            </intent-filter>
+        </activity>
+
     </application>
 
 </manifest>

@@ -3,10 +3,14 @@
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../application/service_scope.dart';
 import '../../../editor/editor_capabilities.dart';
 import '../../../features/ai_providers/presentation/ai_settings_screen.dart';
+import '../../../features/auth/domain/auth_state.dart';
+import '../../../features/auth/domain/auth_user.dart';
+import '../../../features/auth/presentation/auth_providers.dart';
 import '../../../features/github/presentation/github_settings_screen.dart';
 import '../../../features/settings/presentation/backup_screen.dart';
 import '../../../navigation/navigation_item.dart';
@@ -336,6 +340,9 @@ class SettingsView extends StatelessWidget {
           );
         }),
 
+        // ── Hesap / oturum ───────────────────────────────────────────────
+        const _AccountSection(),
+
         // ── AI / Model ───────────────────────────────────────────────────
         _SectionHeader(label: context.l10n.sectionAiModel),
         _LinkCard(
@@ -417,6 +424,152 @@ class SettingsView extends StatelessWidget {
         ],
         const SizedBox(height: AetherSpacing.xl),
       ],
+    );
+  }
+}
+
+/// Hesap özeti + çıkış. Riverpod ile [authControllerProvider] dinler.
+class _AccountSection extends ConsumerWidget {
+  const _AccountSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final auth = ref.watch(authControllerProvider);
+    final t = AetherThemeTokens.of(context);
+    final user = auth.user;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionHeader(label: 'Hesap'),
+        Container(
+          margin: const EdgeInsets.only(bottom: AetherSpacing.md),
+          padding: const EdgeInsets.all(AetherSpacing.md),
+          decoration: BoxDecoration(
+            color: t.panel,
+            borderRadius: AetherRadius.cardR,
+            border: Border.all(color: t.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  _UserAvatar(user: user, size: 40),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          user?.label ?? 'Oturum yok',
+                          style: AetherTypography.uiBody.copyWith(
+                            color: t.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          _subtitleFor(auth),
+                          style: AetherTypography.uiCaption
+                              .copyWith(color: t.textTertiary),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              if (auth.isAuthenticated) ...[
+                const SizedBox(height: 12),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: auth.isBusy
+                        ? null
+                        : () async {
+                            final ok = await showDialog<bool>(
+                              context: context,
+                              builder: (ctx) => AlertDialog(
+                                title: const Text('Çıkış yap'),
+                                content: const Text(
+                                  'Oturum kapatılacak. Yerel çalışma alanı silinmez.',
+                                ),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () =>
+                                        Navigator.of(ctx).pop(false),
+                                    child: const Text('Vazgeç'),
+                                  ),
+                                  FilledButton(
+                                    onPressed: () =>
+                                        Navigator.of(ctx).pop(true),
+                                    child: const Text('Çıkış yap'),
+                                  ),
+                                ],
+                              ),
+                            );
+                            if (ok == true) {
+                              await ref
+                                  .read(authControllerProvider.notifier)
+                                  .signOut();
+                            }
+                          },
+                    icon: const Icon(Icons.logout, size: 18),
+                    label: const Text('Çıkış yap'),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  String _subtitleFor(AuthState auth) {
+    final user = auth.user;
+    if (user == null) return 'Giriş yapılmadı';
+    switch (user.provider) {
+      case AuthProvider.google:
+        return user.email ?? 'Google hesabı';
+      case AuthProvider.github:
+        return user.email ?? 'GitHub hesabı';
+      case AuthProvider.guest:
+        return 'Misafir modu — kimlik kaydedilmez';
+    }
+  }
+}
+
+class _UserAvatar extends StatelessWidget {
+  const _UserAvatar({required this.user, this.size = 32});
+
+  final AuthUser? user;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AetherThemeTokens.of(context);
+    final photo = user?.photoUrl;
+    if (photo != null && photo.isNotEmpty) {
+      return CircleAvatar(
+        radius: size / 2,
+        backgroundImage: NetworkImage(photo),
+        backgroundColor: t.chrome,
+      );
+    }
+    final raw = user?.label.trim() ?? '';
+    final letter = raw.isNotEmpty ? raw[0].toUpperCase() : '?';
+    return CircleAvatar(
+      radius: size / 2,
+      backgroundColor: t.accentMuted,
+      child: Text(
+        letter,
+        style: TextStyle(
+          color: t.accent,
+          fontWeight: FontWeight.w700,
+          fontSize: size * 0.4,
+        ),
+      ),
     );
   }
 }

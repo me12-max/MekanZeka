@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/auth/domain/auth_user.dart';
+import '../../features/auth/presentation/auth_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../../navigation/navigation_item.dart';
 import '../../state/app_state.dart';
@@ -9,7 +12,7 @@ import 'responsive.dart';
 
 /// Activity bar — vertical icon rail (explorer, search, scm, …).
 /// Surfaces and accents resolve from [AetherThemeTokens] so light/dark stay in sync.
-class AetherActivityBar extends StatelessWidget {
+class AetherActivityBar extends ConsumerWidget {
   const AetherActivityBar({
     super.key,
     required this.state,
@@ -22,10 +25,12 @@ class AetherActivityBar extends StatelessWidget {
   final double width;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = AetherThemeTokens.of(context);
     final items = state.navigation.items;
     final activeId = state.navigation.activeId;
+    final auth = ref.watch(authControllerProvider);
+    final user = auth.user;
 
     return Container(
       width: width,
@@ -62,6 +67,21 @@ class AetherActivityBar extends StatelessWidget {
               },
             ),
           const Spacer(),
+          if (user != null)
+            _AccountChip(
+              user: user,
+              selected: activeId == BuiltInActivities.settings,
+              onTap: () {
+                onStateUpdate((s) => s.copyWith(
+                      navigation: s.navigation.copyWith(
+                        activeId: BuiltInActivities.settings,
+                      ),
+                      workbench: s.workbench.copyWith(
+                        primarySidebarVisible: true,
+                      ),
+                    ));
+              },
+            ),
           _ActivityButton(
             item: NavigationItem(
               id: BuiltInActivities.settings,
@@ -81,6 +101,69 @@ class AetherActivityBar extends StatelessWidget {
             },
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _AccountChip extends StatelessWidget {
+  const _AccountChip({
+    required this.user,
+    required this.onTap,
+    this.selected = false,
+  });
+
+  final AuthUser user;
+  final VoidCallback onTap;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AetherThemeTokens.of(context);
+    final photo = user.photoUrl;
+    final raw = user.label.trim();
+    final letter = raw.isNotEmpty ? raw[0].toUpperCase() : '?';
+
+    return Semantics(
+      button: true,
+      label: user.label,
+      child: Tooltip(
+        message: user.label,
+        child: InkWell(
+          onTap: onTap,
+          hoverColor: t.hover.withOpacity(0.5),
+          child: Container(
+            width: 48,
+            height: 48,
+            alignment: Alignment.center,
+            decoration: selected
+                ? BoxDecoration(
+                    color: t.accentMuted,
+                    border: Border(
+                      left: BorderSide(color: t.accent, width: 2),
+                    ),
+                  )
+                : null,
+            child: photo != null && photo.isNotEmpty
+                ? CircleAvatar(
+                    radius: 12,
+                    backgroundImage: NetworkImage(photo),
+                    backgroundColor: t.chrome,
+                  )
+                : CircleAvatar(
+                    radius: 12,
+                    backgroundColor: t.accentMuted,
+                    child: Text(
+                      letter,
+                      style: TextStyle(
+                        color: t.accent,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ),
+          ),
+        ),
       ),
     );
   }

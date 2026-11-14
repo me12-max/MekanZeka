@@ -7,6 +7,9 @@ import 'src/rust/frb_generated.dart';
 import 'src/rust/api/aetheros.dart' as aether;
 import 'features/ai_providers/data/ai_provider_service.dart';
 import 'features/ai_providers/presentation/ai_settings_screen.dart';
+import 'features/auth/domain/auth_state.dart';
+import 'features/auth/presentation/auth_providers.dart';
+import 'features/auth/presentation/login_screen.dart';
 import 'features/github/data/github_service.dart';
 import 'ui/design/aether_theme.dart';
 import 'application/application.dart';
@@ -192,9 +195,38 @@ class _AetherOSAppState extends State<AetherOSApp> {
         return tree;
       },
       home: application != null
-          ? AetherWorkbench(app: application)
+          ? _AuthGate(application: application)
           : const _ErrorApp(error: 'AetherApplication failed to start.'),
     );
+  }
+}
+
+/// Session restore → LoginScreen or Workbench.
+class _AuthGate extends ConsumerWidget {
+  const _AuthGate({required this.application});
+
+  final AetherApplication application;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final auth = ref.watch(authControllerProvider);
+
+    switch (auth.status) {
+      case AuthStatus.unknown:
+        return const Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 28,
+              height: 28,
+              child: CircularProgressIndicator(strokeWidth: 2.4),
+            ),
+          ),
+        );
+      case AuthStatus.unauthenticated:
+        return const LoginScreen();
+      case AuthStatus.authenticated:
+        return AetherWorkbench(app: application);
+    }
   }
 }
 

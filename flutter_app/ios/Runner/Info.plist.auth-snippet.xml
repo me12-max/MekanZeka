@@ -1,0 +1,14 @@
+<!-- AetherOS Auth — iOS URL scheme for GitHub / AppAuth redirect -->
+<!-- Merge into ios/Runner/Info.plist when the iOS target is added. -->
+<!-- Redirect URI: com.aetheros.app://oauth/callback -->
+<key>CFBundleURLTypes</key>
+<array>
+  <dict>
+    <key>CFBundleURLName</key>
+    <string>com.aetheros.app.oauth</string>
+    <key>CFBundleURLSchemes</key>
+    <array>
+      <string>com.aetheros.app</string>
+    </array>
+  </dict>
+</array>
