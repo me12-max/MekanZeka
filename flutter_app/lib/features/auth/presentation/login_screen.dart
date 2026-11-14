@@ -1,7 +1,7 @@
 // ============================================================
 // AetherOS — Login / SSO screen
 //
-// Google + GitHub + Guest. Matches the neutral workbench aesthetic.
+// Google + GitHub + Guest. Theme tokens only (no raw Color(0x)).
 // ============================================================
 
 import 'package:flutter/material.dart';
@@ -18,27 +18,11 @@ class LoginScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authControllerProvider);
     final busy = auth.isBusy;
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
-    final canvas = isDark
-        ? AetherColorPrimitives.neutral0
-        : AetherColorPrimitives.lightCanvas;
-    final surface = isDark
-        ? AetherColorPrimitives.neutral150
-        : AetherColorPrimitives.lightPanel;
-    final textPrimary = isDark
-        ? AetherColorPrimitives.neutral950
-        : AetherColorPrimitives.neutral100;
-    final textSecondary = isDark
-        ? AetherColorPrimitives.neutral800
-        : AetherColorPrimitives.neutral600;
-    final border = isDark
-        ? AetherColorPrimitives.neutral300
-        : const Color(0xFFD8DFEA);
+    final t = AetherThemeTokens.of(context);
+    final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: canvas,
+      backgroundColor: t.canvas,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -50,65 +34,56 @@ class LoginScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 24),
-                  // Mark
                   Icon(
                     Icons.auto_awesome,
                     size: 40,
-                    color: isDark
-                        ? AetherColorPrimitives.neutral900
-                        : const Color(0xFF6B5CE7),
+                    color: t.accent,
                   ),
                   const SizedBox(height: 16),
                   Text(
                     'AetherOS',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: AetherTypography.uiSubtitle.copyWith(
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.5,
-                      color: textPrimary,
+                      color: t.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Denetlenebilir AI kodlama agent’ı',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: textSecondary,
+                    style: AetherTypography.uiBody.copyWith(
+                      color: t.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 40),
-
-                  // Card
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: surface,
+                      color: t.panel,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: border),
+                      border: Border.all(color: t.border),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
                           'Devam etmek için giriş yap',
-                          style: TextStyle(
-                            fontSize: 15,
+                          style: AetherTypography.uiBody.copyWith(
                             fontWeight: FontWeight.w600,
-                            color: textPrimary,
+                            color: t.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 6),
                         Text(
                           'Hesabın yalnızca bu cihazda tutulur. Sunucu yok.',
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            color: textSecondary,
+                          style: AetherTypography.uiCaption.copyWith(
+                            color: t.textSecondary,
                           ),
                         ),
                         const SizedBox(height: 20),
-
                         _ProviderButton(
                           label: 'Google ile devam et',
                           icon: Icons.g_mobiledata_rounded,
@@ -131,19 +106,18 @@ class LoginScreen extends ConsumerWidget {
                         const SizedBox(height: 16),
                         Row(
                           children: [
-                            Expanded(child: Divider(color: border)),
+                            Expanded(child: Divider(color: t.border)),
                             Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 12),
                               child: Text(
                                 'veya',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: textSecondary,
+                                style: AetherTypography.uiCaption.copyWith(
+                                  color: t.textSecondary,
                                 ),
                               ),
                             ),
-                            Expanded(child: Divider(color: border)),
+                            Expanded(child: Divider(color: t.border)),
                           ],
                         ),
                         const SizedBox(height: 16),
@@ -154,8 +128,8 @@ class LoginScreen extends ConsumerWidget {
                                   .read(authControllerProvider.notifier)
                                   .continueAsGuest(),
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: textPrimary,
-                            side: BorderSide(color: border),
+                            foregroundColor: t.textPrimary,
+                            side: BorderSide(color: t.border),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
@@ -166,29 +140,22 @@ class LoginScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
-
                   if (auth.errorMessage != null) ...[
                     const SizedBox(height: 16),
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: isDark
-                            ? const Color(0x33FF4D4F)
-                            : const Color(0x14FF4D4F),
+                        color: scheme.errorContainer.withValues(alpha: 0.35),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
                         auth.errorMessage!,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: isDark
-                              ? const Color(0xFFFF8A8A)
-                              : const Color(0xFFB42318),
+                        style: AetherTypography.uiCaption.copyWith(
+                          color: scheme.error,
                         ),
                       ),
                     ),
                   ],
-
                   if (busy) ...[
                     const SizedBox(height: 24),
                     const Center(
@@ -199,14 +166,12 @@ class LoginScreen extends ConsumerWidget {
                       ),
                     ),
                   ],
-
                   const SizedBox(height: 32),
                   Text(
                     'Misafir modunda tüm özellikler çalışır; kimlik kaydedilmez.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      color: textSecondary,
+                    style: AetherTypography.uiCaption.copyWith(
+                      color: t.textTertiary,
                     ),
                   ),
                 ],

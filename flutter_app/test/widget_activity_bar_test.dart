@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:aetheros_app/l10n/app_localizations.dart';
@@ -32,21 +33,22 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('tr'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        
-        home: Scaffold(
-          body: Row(
-            children: [
-              AetherActivityBar(
-                state: state,
-                onStateUpdate: (fn) {
-                  state = fn(state);
-                },
-              ),
-            ],
+      ProviderScope(
+        child: MaterialApp(
+          locale: const Locale('tr'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Row(
+              children: [
+                AetherActivityBar(
+                  state: state,
+                  onStateUpdate: (fn) {
+                    state = fn(state);
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -89,24 +91,25 @@ void main() {
     );
     late StateSetter rebuild;
     await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('tr'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        
-        home: Scaffold(
-          body: StatefulBuilder(
-            builder: (context, setState) {
-              rebuild = setState;
-              return Row(
-                children: [
-                  AetherActivityBar(
-                    state: state,
-                    onStateUpdate: (fn) => rebuild(() => state = fn(state)),
-                  ),
-                ],
-              );
-            },
+      ProviderScope(
+        child: MaterialApp(
+          locale: const Locale('tr'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (context, setState) {
+                rebuild = setState;
+                return Row(
+                  children: [
+                    AetherActivityBar(
+                      state: state,
+                      onStateUpdate: (fn) => rebuild(() => state = fn(state)),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
