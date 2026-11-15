@@ -362,6 +362,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get commitMessageHint => 'Commit message';
   @override
+  String get confirmCommandTitle => 'Confirm command';
+  @override
   String get connectionFailed => 'Connection failed';
   @override
   String get connectionOk => 'Connection successful';
@@ -977,6 +979,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get terminalHelpText => 'This is a COMMAND line, not natural language: ls, touch notes.txt.\nFor plain-language instructions use the Agent screen (or Chat → Do it with the agent).\nThere is no shell: &&, ;, | and > are treated as plain arguments.\nRisky commands ask for approval; forbidden ones do not run.\nEvery run is written to the Audit Logs.';
   @override
   String get terminalNoOutput => '(no output — command may have succeeded silently)';
+  @override
+  String get terminalNotApproved => 'Not run (not approved).';
+  @override
+  String get terminalShellCloseEntry => 'close shell';
+  @override
+  String get terminalShellCloseTooltip => 'Close shell';
+  @override
+  String get terminalShellOpenEntry => 'open shell';
+  @override
+  String get terminalShellReason => 'Unlike single-line command mode, the shell stays open for the whole session and commands still go through the policy engine. Every run is written to the Audit Logs. Open it?';
+  @override
+  String get terminalStatusCancelled => 'cancelled';
+  @override
+  String get terminalStatusDenied => 'denied';
+  @override
+  String get terminalStatusDone => 'done';
+  @override
+  String get terminalStatusError => 'error';
+  @override
+  String get terminalStatusFailed => 'failed';
+  @override
+  String get terminalStatusRunning => 'running…';
   @override
   String get terminalTitle => 'Terminal';
   @override

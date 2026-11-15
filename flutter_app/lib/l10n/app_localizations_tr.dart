@@ -362,6 +362,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get commitMessageHint => 'Commit mesajı';
   @override
+  String get confirmCommandTitle => 'Komutu onayla';
+  @override
   String get connectionFailed => 'Bağlantı başarısız';
   @override
   String get connectionOk => 'Bağlantı başarılı';
@@ -977,6 +979,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get terminalHelpText => 'Bu bir KOMUT satırı, doğal dil değil: ls, touch notlar.txt.\nTürkçe talimat için Agent ekranını (ya da Chat → Agent ile yap) kullan.\nShell yok: &&, ;, | ve > düz argüman sayılır.\nRiskli komutlar onay ister, yasaklılar çalışmaz.\nHer çalıştırma Denetim Kayıtları\'na yazılır.';
   @override
   String get terminalNoOutput => '(çıktı yok — komut sessizce başarılı olabilir)';
+  @override
+  String get terminalNotApproved => 'Çalıştırılmadı (onaylanmadı).';
+  @override
+  String get terminalShellCloseEntry => 'shell kapat';
+  @override
+  String get terminalShellCloseTooltip => 'Shell kapat';
+  @override
+  String get terminalShellOpenEntry => 'shell aç';
+  @override
+  String get terminalShellReason => 'Shell, tek satır komut kipinin aksine oturum boyunca açık kalır ve komutlar yine politika motorundan geçer. Her çalıştırma Denetim Kayıtları\'na yazılır. Açılsın mı?';
+  @override
+  String get terminalStatusCancelled => 'iptal';
+  @override
+  String get terminalStatusDenied => 'yasak';
+  @override
+  String get terminalStatusDone => 'tamam';
+  @override
+  String get terminalStatusError => 'hata';
+  @override
+  String get terminalStatusFailed => 'başarısız';
+  @override
+  String get terminalStatusRunning => 'çalışıyor…';
   @override
   String get terminalTitle => 'Terminal';
   @override

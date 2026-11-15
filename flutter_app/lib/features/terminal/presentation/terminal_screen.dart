@@ -108,9 +108,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
       context,
       argv: const [],
       title: context.l10n.openInteractiveShell,
-      reason: 'Shell, tek satır komut kipinin aksine oturum boyunca açık kalır '
-          've komutlar yine politika motorundan geçer. Her çalıştırma '
-          'Denetim Kayıtları\'na yazılır. Açılsın mı?',
+      reason: context.l10n.terminalShellReason,
       confirmLabel: context.l10n.openShell,
       cancelLabel: context.l10n.dialogDismiss,
       isDestructive: false,
@@ -129,7 +127,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
       setState(() => _shellId = id);
     } catch (e) {
       if (!mounted) return;
-      final entry = _Entry('shell aç')
+      final entry = _Entry(context.l10n.terminalShellOpenEntry)
         ..status = _Status.error
         ..output = userFacingError(e, context.l10n);
       setState(() => _entries.add(entry));
@@ -149,7 +147,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
       await ServiceScope.of(context).terminal.shellClose(id);
     } catch (e) {
       if (!mounted) return;
-      final entry = _Entry('shell kapat')
+      final entry = _Entry(context.l10n.terminalShellCloseEntry)
         ..status = _Status.error
         ..output = userFacingError(e, context.l10n);
       setState(() => _entries.add(entry));
@@ -197,6 +195,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
 
     try {
       final chk = await ServiceScope.of(context).terminal.check(line);
+      if (!mounted) return;
       switch (parseVerdict(chk.verdict)) {
         case TerminalVerdict.deny:
           entry.status = _Status.denied;
@@ -205,7 +204,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
           final ok = await _confirm(chk.argv, chk.reason);
           if (ok != true) {
             entry.status = _Status.cancelled;
-            entry.output = 'Çalıştırılmadı (onaylanmadı).';
+            entry.output = l10n.terminalNotApproved;
           } else {
             await _run(entry, line, confirmed: true);
           }
@@ -232,8 +231,17 @@ class _TerminalScreenState extends State<TerminalScreen> {
     entry.truncated = r.truncated;
   }
 
-  Future<bool?> _confirm(List<String> argv, String reason) =>
-      showTerminalConfirmDialog(context, argv: argv, reason: reason);
+  Future<bool?> _confirm(List<String> argv, String reason) {
+    final l10n = context.l10n;
+    return showTerminalConfirmDialog(
+      context,
+      argv: argv,
+      reason: reason,
+      title: l10n.confirmCommandTitle,
+      confirmLabel: l10n.runAction,
+      cancelLabel: l10n.dialogDismiss,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -270,7 +278,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
                           size: 10, color: AetherStatus.success),
                       label: Text(context.l10n.shellOpen),
                       deleteIcon: const Icon(Icons.close, size: 16),
-                      deleteButtonTooltipMessage: 'Shell kapat',
+                      deleteButtonTooltipMessage: context.l10n.terminalShellCloseTooltip,
                       onDeleted: (_busy || _shellBusy) ? null : _closeShell,
                       visualDensity: VisualDensity.compact,
                     ),

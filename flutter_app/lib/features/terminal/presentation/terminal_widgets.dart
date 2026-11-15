@@ -43,26 +43,27 @@ class _EntryView extends StatelessWidget {
   final void Function(String command) onReuse;
   const _EntryView({required this.entry, required this.onReuse});
 
-  (String, Color) get _badge {
+  (String, Color) _badge(BuildContext context) {
+    final l10n = context.l10n;
     switch (entry.status) {
       case _Status.running:
-        return ('çalışıyor…', AetherAdaptive.secondary);
+        return (l10n.terminalStatusRunning, AetherAdaptive.secondary);
       case _Status.done:
-        return ('tamam', AetherStatus.success);
+        return (l10n.terminalStatusDone, AetherStatus.success);
       case _Status.failed:
-        return ('başarısız', AetherStatus.danger);
+        return (l10n.terminalStatusFailed, AetherStatus.danger);
       case _Status.denied:
-        return ('yasak', AetherStatus.danger);
+        return (l10n.terminalStatusDenied, AetherStatus.danger);
       case _Status.cancelled:
-        return ('iptal', AetherStatus.warning);
+        return (l10n.terminalStatusCancelled, AetherStatus.warning);
       case _Status.error:
-        return ('hata', AetherStatus.danger);
+        return (l10n.terminalStatusError, AetherStatus.danger);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final (label, color) = _badge;
+    final (label, color) = _badge(context);
     final out = limitLines(entry.output);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),

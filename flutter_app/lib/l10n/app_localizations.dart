@@ -212,6 +212,7 @@ abstract class AppLocalizations {
   String get commit;
   String get commitMessage;
   String get commitMessageHint;
+  String get confirmCommandTitle;
   String get connectionFailed;
   String get connectionOk;
   String get constraints;
@@ -520,6 +521,17 @@ abstract class AppLocalizations {
   String get terminalConfirmTitle;
   String get terminalHelpText;
   String get terminalNoOutput;
+  String get terminalNotApproved;
+  String get terminalShellCloseEntry;
+  String get terminalShellCloseTooltip;
+  String get terminalShellOpenEntry;
+  String get terminalShellReason;
+  String get terminalStatusCancelled;
+  String get terminalStatusDenied;
+  String get terminalStatusDone;
+  String get terminalStatusError;
+  String get terminalStatusFailed;
+  String get terminalStatusRunning;
   String get terminalTitle;
   String get test;
   String get theme;
