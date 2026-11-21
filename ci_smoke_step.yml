@@ -1,4 +1,0 @@
-      # Add under quality-test (or analyze) job in build_apk.yml:
-      - name: 🔥 Critical path smoke
-        working-directory: flutter_app
-        run: bash tool/run_smoke.sh

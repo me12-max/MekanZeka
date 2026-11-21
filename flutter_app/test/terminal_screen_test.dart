@@ -140,6 +140,14 @@ Future<void> _pumpTerminal(WidgetTester tester, _FakeTerminal terminal) async {
   await tester.pump(const Duration(milliseconds: 50));
 }
 
+/// Komut çalışırken gönder düğmesinde sonsuz dönen bir ilerleme göstergesi
+/// vardır; onay penceresi açıkken `pumpAndSettle` hiç yerleşmez (zaman aşımı).
+/// Pencerenin açılması için sabit süreli pump kullanılır.
+Future<void> _pumpDialog(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
 Future<void> _submitLine(WidgetTester tester, String line) async {
   await tester.enterText(find.byType(TextField), line);
   await tester.tap(find.byTooltip(AppLocalizationsTr().runAction));
@@ -250,7 +258,7 @@ void main() {
 
       await tester.enterText(find.byType(TextField), 'touch a.txt');
       await tester.tap(find.byTooltip(tr.runAction));
-      await tester.pumpAndSettle();
+      await _pumpDialog(tester);
 
       expect(find.text(tr.confirmCommandTitle), findsOneWidget);
       expect(find.text('Dosya oluşturur'), findsOneWidget);
@@ -273,7 +281,7 @@ void main() {
 
       await tester.enterText(find.byType(TextField), 'rm a');
       await tester.tap(find.byTooltip(tr.runAction));
-      await tester.pumpAndSettle();
+      await _pumpDialog(tester);
       await tester.tap(find.text(tr.dialogDismiss));
       await tester.pumpAndSettle();
 

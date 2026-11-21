@@ -92,7 +92,9 @@ class _TerminalScreenState extends State<TerminalScreen> {
 
   Future<void> _loadEnvironment() async {
     try {
-      final env = await ServiceScope.of(context).terminal.environmentCapabilities();
+      // initState'ten çağrılır: abonelikli `of` burada debug'da assert atar ve
+      // aşağıdaki catch tarafından sessizce yutulurdu (_env hep null kalırdı).
+      final env = await ServiceScope.read(context).terminal.environmentCapabilities();
       if (!mounted) return;
       setState(() => _env = env);
     } catch (e, st) {
