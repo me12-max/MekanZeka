@@ -47,6 +47,12 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
 
+        // flutter_appauth (GitHub OAuth): kütüphane manifesti ${appAuthRedirectScheme}
+        // ister; yoksa manifest birleştirme hatası verir. Değer, GitHub OAuth App
+        // callback şemasıyla (com.mekanzeka.app://oauth/callback) aynı olmalı.
+        // `+=`: Flutter eklentisinin koyduğu diğer placeholder'ları ezmez.
+        manifestPlaceholders += [appAuthRedirectScheme: "com.mekanzeka.app"]
+
         // Rust .so yükleyici
         // ndk.abiFilters KALDIRILDI — flutter --split-per-abi ile çakışıyor.
         // Flutter, splits.abi üzerinden ABI yönetimini kendisi yapar.
