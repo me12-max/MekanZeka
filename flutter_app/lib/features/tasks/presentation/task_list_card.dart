@@ -15,19 +15,19 @@ class _TaskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final style = _statusStyle(context, task.state);
 
     return Material(
       color: t.panel,
-      borderRadius: AetherRadius.cardR,
+      borderRadius: MekanRadius.cardR,
       child: InkWell(
         onTap: onTap,
-        borderRadius: AetherRadius.cardR,
+        borderRadius: MekanRadius.cardR,
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            borderRadius: AetherRadius.cardR,
+            borderRadius: MekanRadius.cardR,
             border: Border.all(color: t.border),
           ),
           child: Row(
@@ -46,7 +46,7 @@ class _TaskCard extends StatelessWidget {
                             task.taskId.length >= 8
                                 ? task.taskId.substring(0, 8).toUpperCase()
                                 : task.taskId,
-                            style: AetherTypography.uiLabel.copyWith(
+                            style: MekanTypography.uiLabel.copyWith(
                               color: t.textPrimary,
                               fontWeight: FontWeight.w600,
                             ),
@@ -61,7 +61,7 @@ class _TaskCard extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       context.l10n.attemptAgo(task.attempts, _ago(task.updatedAt)),
-                      style: AetherTypography.uiCaption.copyWith(
+                      style: MekanTypography.uiCaption.copyWith(
                         color: t.textTertiary,
                       ),
                     ),
@@ -72,7 +72,7 @@ class _TaskCard extends StatelessWidget {
                         task.errorMessage!,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: AetherTypography.uiCaption.copyWith(
+                        style: MekanTypography.uiCaption.copyWith(
                           color: style.color,
                         ),
                       ),
@@ -126,11 +126,11 @@ class _StatusVisual {
 
 _StatusVisual _statusStyle(BuildContext context, String state) {
   final isLight = Theme.of(context).brightness == Brightness.light;
-  final t = AetherThemeTokens.of(context);
-  final success = isLight ? AetherLightStatus.success : AetherStatus.success;
-  final danger = isLight ? AetherLightStatus.danger : AetherStatus.danger;
-  final warning = isLight ? AetherLightStatus.warning : AetherStatus.warning;
-  final info = isLight ? AetherLightStatus.info : AetherStatus.info;
+  final t = MekanThemeTokens.of(context);
+  final success = isLight ? MekanLightStatus.success : MekanStatus.success;
+  final danger = isLight ? MekanLightStatus.danger : MekanStatus.danger;
+  final warning = isLight ? MekanLightStatus.warning : MekanStatus.warning;
+  final info = isLight ? MekanLightStatus.info : MekanStatus.info;
 
   return switch (state) {
     'Completed' => _StatusVisual(success, Icons.check_circle_outline, 'Tamamlandı'),
@@ -167,7 +167,7 @@ class _StatusBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: AetherTypography.uiMicro.copyWith(
+        style: MekanTypography.uiMicro.copyWith(
           color: color,
           fontWeight: FontWeight.w600,
         ),

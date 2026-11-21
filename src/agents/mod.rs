@@ -1,4 +1,4 @@
-//! # AetherOS Agents — kurumsal agent çalışma zamanı
+//! # MekanZeka Agents — kurumsal agent çalışma zamanı
 //!
 //! ## Klasör yapısı
 //! ```text

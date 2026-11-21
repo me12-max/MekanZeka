@@ -15,7 +15,7 @@
 // Öncelik: Deny > Allow > Ask. Bilinmeyen her şey Ask'tır (fail-safe).
 //
 // Politika VERİDİR: yerleşik varsayılan aşağıda; isteğe bağlı olarak
-// `AETHEROS_COMMAND_POLICY` ortam değişkeniyle bir JSON dosyası
+// `MEKANZEKA_COMMAND_POLICY` ortam değişkeniyle bir JSON dosyası
 // gösterilebilir (varsayılanı TAMAMEN yerine geçer). Dosya okunamaz /
 // geçersizse yerleşik varsayılan kullanılır ve uyarı loglanır.
 //
@@ -36,7 +36,7 @@ use tracing::warn;
 pub use crate::types::agent_tool::CallVerdict;
 
 /// Politika dosyasını gösteren ortam değişkeni.
-pub const POLICY_ENV: &str = "AETHEROS_COMMAND_POLICY";
+pub const POLICY_ENV: &str = "MEKANZEKA_COMMAND_POLICY";
 
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(default)]
@@ -211,7 +211,7 @@ impl CommandPolicy {
         serde_json::from_str(s).map_err(|e| format!("komut politikası JSON'u geçersiz: {e}"))
     }
 
-    /// `AETHEROS_COMMAND_POLICY` varsa o dosyayı, yoksa/bozuksa yerleşik
+    /// `MEKANZEKA_COMMAND_POLICY` varsa o dosyayı, yoksa/bozuksa yerleşik
     /// varsayılanı döndürür. Hata ASLA politikayı gevşetmez: bozuk dosya
     /// → varsayılan (sıkı) politika.
     pub fn load() -> Self {

@@ -1,8 +1,8 @@
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 
 /// Task submission, listing, and log access.
 ///
-/// UI must not call [AetherApi] for tasks; use this boundary instead.
+/// UI must not call [MekanApi] for tasks; use this boundary instead.
 abstract class TaskService {
   /// Submit a new task. Returns the task id.
   Future<String> submit({

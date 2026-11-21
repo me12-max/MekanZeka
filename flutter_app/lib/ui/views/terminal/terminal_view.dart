@@ -6,7 +6,7 @@ import '../../../application/services/frb_terminal_service.dart';
 import '../../../application/services/terminal_service.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../state/app_state.dart';
-import '../../design/aether_theme.dart';
+import '../../design/mekan_theme.dart';
 import '../../widgets/terminal_confirm_dialog.dart';
 
 class TerminalView extends StatefulWidget {
@@ -99,28 +99,28 @@ class _TerminalViewState extends State<TerminalView> {
         Expanded(
           child: SingleChildScrollView(
             controller: _scroll,
-            padding: const EdgeInsets.all(AetherSpacing.sm),
+            padding: const EdgeInsets.all(MekanSpacing.sm),
             child: SelectableText(
               _log.toString(),
-              style: AetherTypography.terminal.copyWith(
-                color: AetherThemeTokens.of(context).textPrimary,
+              style: MekanTypography.terminal.copyWith(
+                color: MekanThemeTokens.of(context).textPrimary,
               ),
             ),
           ),
         ),
         Container(
-          decoration: BoxDecoration(border: Border(top: BorderSide(color: AetherThemeTokens.of(context).border))),
-          padding: const EdgeInsets.symmetric(horizontal: AetherSpacing.sm),
+          decoration: BoxDecoration(border: Border(top: BorderSide(color: MekanThemeTokens.of(context).border))),
+          padding: const EdgeInsets.symmetric(horizontal: MekanSpacing.sm),
           child: TextField(
             controller: _input,
-            style: AetherTypography.terminal.copyWith(
-              color: AetherThemeTokens.of(context).textPrimary,
+            style: MekanTypography.terminal.copyWith(
+              color: MekanThemeTokens.of(context).textPrimary,
             ),
             decoration: InputDecoration(
               border: InputBorder.none,
               hintText: context.l10n.enterCommandHint,
-              hintStyle: AetherTypography.terminal.copyWith(
-                color: AetherThemeTokens.of(context).textTertiary,
+              hintStyle: MekanTypography.terminal.copyWith(
+                color: MekanThemeTokens.of(context).textTertiary,
               ),
               isDense: true,
             ),

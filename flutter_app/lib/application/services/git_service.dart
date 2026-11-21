@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 import '../../state/git_state.dart';
 
 abstract class GitService {

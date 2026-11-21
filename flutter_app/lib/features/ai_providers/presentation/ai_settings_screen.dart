@@ -13,11 +13,11 @@ import 'package:flutter/material.dart';
 import '../data/ai_provider_service.dart';
 import '../data/ai_model.dart';
 import '../../../core/app_error.dart';
-import '../../../ui/design/aether_theme.dart';
+import '../../../ui/design/mekan_theme.dart';
 
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 import '../../../l10n/app_localizations.dart';
-// Colors resolve via AetherThemeTokens / brightness (light default).
+// Colors resolve via MekanThemeTokens / brightness (light default).
 
 part 'ai_settings_active_model.dart';
 part 'ai_settings_provider_card.dart';
@@ -54,7 +54,7 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
   @override
   Widget build(BuildContext context) {
 
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Scaffold(
       backgroundColor: t.canvas,
       appBar: AppBar(
@@ -63,11 +63,11 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
         elevation: 0,
         title: Text(
           context.l10n.aiSettingsTitle,
-          style: AetherTypography.uiSubtitle.copyWith(color: t.textPrimary),
+          style: MekanTypography.uiSubtitle.copyWith(color: t.textPrimary),
         ),
       ),
       body: _loading
-          ? const AetherLoadingView()
+          ? const MekanLoadingView()
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
@@ -78,19 +78,19 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: (Theme.of(context).brightness == Brightness.light
-                              ? AetherLightStatus.warning
-                              : AetherStatus.warning)
+                              ? MekanLightStatus.warning
+                              : MekanStatus.warning)
                           .withOpacity(0.15),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
                         color: Theme.of(context).brightness == Brightness.light
-                            ? AetherLightStatus.warning
-                            : AetherStatus.warning,
+                            ? MekanLightStatus.warning
+                            : MekanStatus.warning,
                       ),
                     ),
                     child: Text(
                       context.l10n.aiProvidersPartialLoadFailed(AiProviderService.lastRehydrateErrors.take(3).join('\n')),
-                      style: AetherTypography.uiCaption.copyWith(
+                      style: MekanTypography.uiCaption.copyWith(
                         color: t.textPrimary,
                       ),
                     ),
@@ -98,7 +98,7 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
                 ],
                 Text(
                   context.l10n.aiSettingsIntro,
-                  style: AetherTypography.uiCaption.copyWith(
+                  style: MekanTypography.uiCaption.copyWith(
                     color: t.textSecondary,
                     height: 1.5,
                   ),

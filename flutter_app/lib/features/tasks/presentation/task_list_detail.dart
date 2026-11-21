@@ -13,7 +13,7 @@ class _TaskDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final style = _statusStyle(context, task.state);
     final created =
         DateTime.fromMillisecondsSinceEpoch(task.createdAt).toLocal();
@@ -50,7 +50,7 @@ class _TaskDetailSheet extends StatelessWidget {
                 Expanded(
                   child: Text(
                     context.l10n.taskDetail,
-                    style: AetherTypography.uiTitle.copyWith(
+                    style: MekanTypography.uiTitle.copyWith(
                       color: t.textPrimary,
                     ),
                   ),
@@ -151,10 +151,10 @@ class _DetailRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
     final danger =
-        isLight ? AetherLightStatus.danger : AetherStatus.danger;
+        isLight ? MekanLightStatus.danger : MekanStatus.danger;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
@@ -165,13 +165,13 @@ class _DetailRow extends StatelessWidget {
             width: 100,
             child: Text(
               label,
-              style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+              style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
             ),
           ),
           Expanded(
             child: Text(
               value,
-              style: AetherTypography.uiBody.copyWith(
+              style: MekanTypography.uiBody.copyWith(
                 color: error ? danger : t.textPrimary,
                 fontFamily: mono ? 'monospace' : null,
               ),

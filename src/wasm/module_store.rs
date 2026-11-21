@@ -107,9 +107,9 @@ impl ModuleStore {
         Self {
             modules: DashMap::new(),
             total_bytes: AtomicUsize::new(0),
-            max_module_bytes: env_limit("AETHEROS_MAX_MODULE_SIZE_BYTES", 64 * 1024 * 1024),
-            max_modules: env_limit("AETHEROS_MAX_MODULE_COUNT", 256),
-            max_total_bytes: env_limit("AETHEROS_MAX_MODULE_TOTAL_BYTES", 512 * 1024 * 1024),
+            max_module_bytes: env_limit("MEKANZEKA_MAX_MODULE_SIZE_BYTES", 64 * 1024 * 1024),
+            max_modules: env_limit("MEKANZEKA_MAX_MODULE_COUNT", 256),
+            max_total_bytes: env_limit("MEKANZEKA_MAX_MODULE_TOTAL_BYTES", 512 * 1024 * 1024),
             disk: None,
         }
     }
@@ -128,9 +128,9 @@ impl ModuleStore {
         let store = Self {
             modules: DashMap::new(),
             total_bytes: AtomicUsize::new(0),
-            max_module_bytes: env_limit("AETHEROS_MAX_MODULE_SIZE_BYTES", 64 * 1024 * 1024),
-            max_modules: env_limit("AETHEROS_MAX_MODULE_COUNT", 256),
-            max_total_bytes: env_limit("AETHEROS_MAX_MODULE_TOTAL_BYTES", 512 * 1024 * 1024),
+            max_module_bytes: env_limit("MEKANZEKA_MAX_MODULE_SIZE_BYTES", 64 * 1024 * 1024),
+            max_modules: env_limit("MEKANZEKA_MAX_MODULE_COUNT", 256),
+            max_total_bytes: env_limit("MEKANZEKA_MAX_MODULE_TOTAL_BYTES", 512 * 1024 * 1024),
             disk: Some(ModuleDisk { tree, engine }),
         };
         store.load_from_disk()?;

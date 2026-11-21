@@ -51,7 +51,7 @@ const _watTemplates = [
 )'''),
   _Template('Bellek Kullanımı', r'''(module
   (memory (export "memory") 1)
-  (data (i32.const 0) "AetherOS\00")
+  (data (i32.const 0) "MekanZeka\00")
 
   (func $run (export "run") (result i32)
     ;; Belleğin 0. byte'ını oku ("A" = 65)

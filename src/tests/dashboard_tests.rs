@@ -212,7 +212,7 @@ async fn metrics_collector_multiple_events() {
 fn dashboard_html_contains_key_elements() {
     use crate::api::dashboard::DASHBOARD_HTML;
 
-    assert!(DASHBOARD_HTML.contains("AetherOS"));
+    assert!(DASHBOARD_HTML.contains("MekanZeka"));
     assert!(DASHBOARD_HTML.contains("/ws"));
     assert!(DASHBOARD_HTML.contains("m-total"));
 }

@@ -1,4 +1,4 @@
-/// AetherOS Application State — Workbench Chrome Layout
+/// MekanZeka Application State — Workbench Chrome Layout
 ///
 /// Owns chrome visibility, sizes, and appearance preferences (theme).
 /// Active activity lives in [NavigationState] — single source of truth.

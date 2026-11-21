@@ -872,7 +872,7 @@ class TerminalRunResponse {
           truncated == other.truncated;
 }
 
-/// Terminalin bildirimsel yüzeyi (aetheros-terminal `TerminalSurface`).
+/// Terminalin bildirimsel yüzeyi (mekanzeka-terminal `TerminalSurface`).
 /// Arayüz menüyü yalnızca buna göre kurar:
 /// - `allow_interactive` → "Shell aç" (yalnız masaüstü; onay ister)
 /// - `allow_execute`     → "Komut çalıştır" (tek satır, argv politikası)

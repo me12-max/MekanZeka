@@ -163,7 +163,7 @@ pub async fn log_collector(bus: EventBus, buffer: LogBuffer) {
     // Runtime başlangıç log'u
     buffer.push(LogEntry::system(
         "INFO",
-        "AetherOS runtime başlatıldı".into(),
+        "MekanZeka runtime başlatıldı".into(),
         "RuntimeStarted",
     ));
 

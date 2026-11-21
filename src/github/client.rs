@@ -35,7 +35,7 @@ pub(super) fn api() -> String {
 pub(super) fn http() -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
         .timeout(Duration::from_secs(25))
-        .user_agent("aetheros-agent")
+        .user_agent("mekanzeka-agent")
         .build()
         .map_err(|e| format!("HTTP istemcisi kurulamadı: {e}"))
 }

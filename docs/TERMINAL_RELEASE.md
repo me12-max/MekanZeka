@@ -1,10 +1,10 @@
-# aetheros-terminal 0.9.5 (0.9.4 tabanlı) + Yeniaet entegrasyonu — tek release notu
+# mekanzeka-terminal 0.9.5 (0.9.4 tabanlı) + Yeniaet entegrasyonu — tek release notu
 
 Crate ve host adaptörü **birlikte** sürümlenir. Bu belge ikisinin tek kaynağıdır.
 
 | Bileşen | Sürüm | Not |
 |---|---|---|
-| `aetheros-terminal` (crate) | 0.9.5 (0.9.4 + PTY rlimit) | `Cargo.toml` = README başlığı = `lib.rs` başlığı = CHANGELOG üst girdisi (`tests/version_sync.rs` zorlar) |
+| `mekanzeka-terminal` (crate) | 0.9.5 (0.9.4 + PTY rlimit) | `Cargo.toml` = README başlığı = `lib.rs` başlığı = CHANGELOG üst girdisi (`tests/version_sync.rs` zorlar) |
 | Host adaptörleri | 0.9.4 paketinden, 0.9.5 ile uyumlu | `agents/tools/terminal_tool.rs`, `agents/tools/user_terminal.rs` |
 | FRB köprüsü | **yeniden üretilmeli** | `scripts/generate_bridge.sh` (yeni uçlar aşağıda) |
 
@@ -16,7 +16,7 @@ Yapılanlar: söz dizimi denetimi (`rustfmt`), host ↔ crate API uyumunun stati
 `flutter analyze/test`, FRB kod üretimi. **Kabul öncesi** Termux/CI'da:
 
 ```bash
-cargo test -p aetheros-terminal && cargo clippy -p aetheros-terminal --all-targets -- -D warnings
+cargo test -p mekanzeka-terminal && cargo clippy -p mekanzeka-terminal --all-targets -- -D warnings
 cargo test --lib terminal && cargo clippy --all-targets -- -D warnings
 bash scripts/generate_bridge.sh          # yeni köprü uçları için
 cd flutter_app && flutter analyze && flutter test
@@ -62,7 +62,7 @@ cd flutter_app && flutter analyze && flutter test
 
 ```text
 Yeniaet/
-  aetheros-terminal/                    ← 0.9.5 crate (tests/version_sync.rs dahil)
+  mekanzeka-terminal/                    ← 0.9.5 crate (tests/version_sync.rs dahil)
   src/agents/tools/terminal_tool.rs     ← 0.9.4 paketinden adaptör
   src/agents/tools/user_terminal.rs     ← 0.9.4 paketinden adaptör + limit audit
   src/bridge/api/terminal.rs, src/bridge/types.rs, src/bridge/api/helpers.rs

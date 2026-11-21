@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/navigation/navigation_item.dart';
-import 'package:aetheros_app/navigation/navigation_state.dart';
-import 'package:aetheros_app/state/app_state.dart';
-import 'package:aetheros_app/ui/design/foundation/icons.dart';
-import 'package:aetheros_app/ui/shell/activity_bar.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/navigation/navigation_item.dart';
+import 'package:mekanzeka_app/navigation/navigation_state.dart';
+import 'package:mekanzeka_app/state/app_state.dart';
+import 'package:mekanzeka_app/ui/design/foundation/icons.dart';
+import 'package:mekanzeka_app/ui/shell/activity_bar.dart';
 
 void main() {
   testWidgets('Activity Bar selects explorer and shows settings', (tester) async {
@@ -15,13 +15,13 @@ void main() {
       const NavigationItem(
         id: BuiltInActivities.explorer,
         title: 'Explorer',
-        icon: AetherIcons.files,
+        icon: MekanIcons.files,
         order: 10,
       ),
       const NavigationItem(
         id: BuiltInActivities.search,
         title: 'Search',
-        icon: AetherIcons.search,
+        icon: MekanIcons.search,
         order: 20,
       ),
     ];
@@ -41,7 +41,7 @@ void main() {
           home: Scaffold(
             body: Row(
               children: [
-                AetherActivityBar(
+                MekanActivityBar(
                   state: state,
                   onStateUpdate: (fn) {
                     state = fn(state);
@@ -54,11 +54,11 @@ void main() {
       ),
     );
 
-    expect(find.byIcon(AetherIcons.files), findsOneWidget);
-    expect(find.byIcon(AetherIcons.search), findsOneWidget);
-    expect(find.byIcon(AetherIcons.settings), findsOneWidget);
+    expect(find.byIcon(MekanIcons.files), findsOneWidget);
+    expect(find.byIcon(MekanIcons.search), findsOneWidget);
+    expect(find.byIcon(MekanIcons.settings), findsOneWidget);
 
-    await tester.tap(find.byIcon(AetherIcons.search));
+    await tester.tap(find.byIcon(MekanIcons.search));
     await tester.pump();
     expect(state.navigation.activeId, BuiltInActivities.search);
     expect(state.workbench.primarySidebarVisible, isTrue);
@@ -73,13 +73,13 @@ void main() {
       NavigationItem(
         id: BuiltInActivities.explorer,
         title: 'Explorer',
-        icon: AetherIcons.files,
+        icon: MekanIcons.files,
         order: 10,
       ),
       NavigationItem(
         id: BuiltInActivities.agent,
         title: 'Agent',
-        icon: AetherIcons.agent,
+        icon: MekanIcons.agent,
         order: 50,
       ),
     ];
@@ -102,7 +102,7 @@ void main() {
                 rebuild = setState;
                 return Row(
                   children: [
-                    AetherActivityBar(
+                    MekanActivityBar(
                       state: state,
                       onStateUpdate: (fn) => rebuild(() => state = fn(state)),
                     ),
@@ -115,21 +115,21 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byIcon(AetherIcons.agent));
+    await tester.tap(find.byIcon(MekanIcons.agent));
     await tester.pump();
     expect(state.workbench.secondarySidebarVisible, isTrue);
     // Agent'a basmak gezinme durumunu değiştirmez.
     expect(state.navigation.activeId, BuiltInActivities.explorer);
 
-    await tester.tap(find.byIcon(AetherIcons.files));
+    await tester.tap(find.byIcon(MekanIcons.files));
     await tester.pump();
     expect(state.workbench.primarySidebarVisible, isTrue);
     expect(state.workbench.secondarySidebarVisible, isFalse,
         reason: 'tablette ikisi sığmaz');
 
-    await tester.tap(find.byIcon(AetherIcons.agent));
+    await tester.tap(find.byIcon(MekanIcons.agent));
     await tester.pump();
-    await tester.tap(find.byIcon(AetherIcons.agent));
+    await tester.tap(find.byIcon(MekanIcons.agent));
     await tester.pump();
     expect(state.workbench.secondarySidebarVisible, isFalse);
   });

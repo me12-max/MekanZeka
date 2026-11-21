@@ -19,14 +19,14 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:aetheros_app/src/rust/api/aetheros.dart'
+import 'package:mekanzeka_app/src/rust/api/mekanzeka.dart'
     show EnvironmentCapabilities;
 
 import '../../../application/service_scope.dart';
 import '../../../application/services/terminal_service.dart';
 import '../../../core/app_error.dart';
 import '../../../core/app_log.dart';
-import '../../../ui/design/aether_theme.dart';
+import '../../../ui/design/mekan_theme.dart';
 import '../../../ui/widgets/terminal_confirm_dialog.dart';
 import '../domain/terminal_format.dart';
 import '../../../l10n/app_localizations.dart';
@@ -249,7 +249,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      backgroundColor: AetherThemeTokens.of(context).canvas,
+      backgroundColor: MekanThemeTokens.of(context).canvas,
       appBar: AppBar(
         title: Text(context.l10n.terminalTitle),
         actions: [
@@ -257,7 +257,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
             Tooltip(
               message: context.l10n.builtinOnlyInfo,
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: AetherSpacing.sm),
+                padding: EdgeInsets.symmetric(horizontal: MekanSpacing.sm),
                 child: Chip(
                   avatar: Icon(Icons.shield_outlined, size: 16),
                   label: Text(context.l10n.builtinMode),
@@ -274,10 +274,10 @@ class _TerminalScreenState extends State<TerminalScreen> {
                   )
                 : Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: AetherSpacing.sm),
+                        horizontal: MekanSpacing.sm),
                     child: InputChip(
                       avatar: const Icon(Icons.circle,
-                          size: 10, color: AetherStatus.success),
+                          size: 10, color: MekanStatus.success),
                       label: Text(context.l10n.shellOpen),
                       deleteIcon: const Icon(Icons.close, size: 16),
                       deleteButtonTooltipMessage: context.l10n.terminalShellCloseTooltip,
@@ -300,7 +300,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
               ? _Hint(env: _env)
               : ListView.builder(
                   controller: _scroll,
-                  padding: const EdgeInsets.all(AetherSpacing.lg),
+                  padding: const EdgeInsets.all(MekanSpacing.lg),
                   itemCount: _entries.length,
                   itemBuilder: (_, i) => _EntryView(
                     entry: _entries[i],
@@ -315,12 +315,12 @@ class _TerminalScreenState extends State<TerminalScreen> {
         ),
         Padding(
           padding: EdgeInsets.symmetric(
-              horizontal: AetherSpacing.lg, vertical: 2),
+              horizontal: MekanSpacing.lg, vertical: 2),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
               context.l10n.realCommandLineHint,
-              style: TextStyle(color: AetherAdaptive.tertiary, fontSize: 11),
+              style: TextStyle(color: MekanAdaptive.tertiary, fontSize: 11),
             ),
           ),
         ),
@@ -328,7 +328,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
           height: 40,
           child: ListView(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: AetherSpacing.lg),
+            padding: const EdgeInsets.symmetric(horizontal: MekanSpacing.lg),
             children: [
               for (final c in kQuickCommands)
                 Padding(
@@ -346,7 +346,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
           top: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(
-                AetherSpacing.lg, 4, AetherSpacing.lg, AetherSpacing.md),
+                MekanSpacing.lg, 4, MekanSpacing.lg, MekanSpacing.md),
             child: Row(children: [
               Expanded(
                 child: TextField(
@@ -364,13 +364,13 @@ class _TerminalScreenState extends State<TerminalScreen> {
                   decoration: InputDecoration(
                     prefixText: '\$ ',
                     prefixStyle: const TextStyle(
-                        color: AetherAccent.primary,
+                        color: MekanAccent.primary,
                         fontFamily: 'monospace'),
                     hintText: context.l10n.commandHint,
                     hintStyle: const TextStyle(
-                        color: AetherAdaptive.tertiary, fontSize: 13),
+                        color: MekanAdaptive.tertiary, fontSize: 13),
                     filled: true,
-                    fillColor: AetherAdaptive.wash,
+                    fillColor: MekanAdaptive.wash,
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide.none),

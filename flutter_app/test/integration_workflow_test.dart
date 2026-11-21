@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/application/application.dart';
-import 'package:aetheros_app/application/services/stub_workspace_service.dart';
-import 'package:aetheros_app/application/services/git_service.dart';
-import 'package:aetheros_app/application/services/agent_service.dart';
-import 'package:aetheros_app/application/services/terminal_service.dart';
+import 'package:mekanzeka_app/application/application.dart';
+import 'package:mekanzeka_app/application/services/stub_workspace_service.dart';
+import 'package:mekanzeka_app/application/services/git_service.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart';
+import 'package:mekanzeka_app/application/services/terminal_service.dart';
 
 /// Integration-style test without FRB / Rust.
 ///
@@ -11,7 +11,7 @@ import 'package:aetheros_app/application/services/terminal_service.dart';
 /// This verifies Application orchestration: open → edit → save → dirty clear.
 void main() {
   test('Explorer→Editor→Save orchestration with stub workspace', () async {
-    final app = AetherApplication(
+    final app = MekanApplication(
       workspace: StubWorkspaceService(),
       git: StubGitService(),
       agent: StubAgentService(),

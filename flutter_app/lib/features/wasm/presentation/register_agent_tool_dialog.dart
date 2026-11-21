@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../../ui/design/aether_theme.dart';
+import '../../../ui/design/mekan_theme.dart';
 
 typedef AgentToolChoice = ({String name, String entrypoint});
 
@@ -57,7 +57,7 @@ class _RegisterAgentToolDialogState extends State<_RegisterAgentToolDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return AlertDialog(
       backgroundColor: t.panel,
       title: Text(context.l10n.wasmRegisterAgentTool),
@@ -68,9 +68,9 @@ class _RegisterAgentToolDialogState extends State<_RegisterAgentToolDialog> {
           children: [
             Text(
               context.l10n.registerToolInfo,
-              style: AetherTypography.uiCaption.copyWith(color: t.textSecondary),
+              style: MekanTypography.uiCaption.copyWith(color: t.textSecondary),
             ),
-            const SizedBox(height: AetherSpacing.md),
+            const SizedBox(height: MekanSpacing.md),
             TextField(
               controller: _name,
               onChanged: (_) => setState(() {}),
@@ -82,14 +82,14 @@ class _RegisterAgentToolDialogState extends State<_RegisterAgentToolDialog> {
                     : 'Geçersiz ad',
               ),
             ),
-            const SizedBox(height: AetherSpacing.sm),
+            const SizedBox(height: MekanSpacing.sm),
             TextField(
               controller: _entry,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(labelText: context.l10n.entryPoint),
             ),
             if (widget.exports.isNotEmpty) ...[
-              const SizedBox(height: AetherSpacing.sm),
+              const SizedBox(height: MekanSpacing.sm),
               Wrap(
                 spacing: 6,
                 children: [

@@ -11,7 +11,7 @@ import 'workspace_state.dart';
 /// Root application state — single serializable snapshot for persistence.
 ///
 /// Domain slices owned by services (workspace/git/agent/terminal) are
-/// mirrored here by [AetherApplication] so UI has one read model.
+/// mirrored here by [MekanApplication] so UI has one read model.
 class AppState {
   const AppState({
     this.workbench = const WorkbenchLayoutState(),

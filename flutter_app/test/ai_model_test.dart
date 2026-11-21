@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/features/ai_providers/data/ai_model.dart';
+import 'package:mekanzeka_app/features/ai_providers/data/ai_model.dart';
 
 void main() {
   test('model identity is provider plus id', () {

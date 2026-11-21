@@ -2,8 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/ui/design/aether_theme.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/ui/design/mekan_theme.dart';
 
 void main() {
   testWidgets('git added color uses lightSuccess under light theme', (tester) async {
@@ -24,13 +24,13 @@ void main() {
         home: Builder(
           builder: (context) {
             expect(Theme.of(context).brightness, Brightness.light);
-            color = AetherGit.colorOfFor(context, AetherGitChange.added);
+            color = MekanGit.colorOfFor(context, MekanGitChange.added);
             return const SizedBox();
           },
         ),
       ),
     );
-    expect(color, AetherGit.addedLight);
+    expect(color, MekanGit.addedLight);
   });
 
   testWidgets('git added color uses green400 under dark theme', (tester) async {
@@ -51,13 +51,13 @@ void main() {
         home: Builder(
           builder: (context) {
             expect(Theme.of(context).brightness, Brightness.dark);
-            color = AetherGit.colorOfFor(context, AetherGitChange.added);
+            color = MekanGit.colorOfFor(context, MekanGitChange.added);
             return const SizedBox();
           },
         ),
       ),
     );
-    expect(color, AetherGit.added);
+    expect(color, MekanGit.added);
   });
 
   testWidgets('diff line color marks added and deleted (light)', (tester) async {
@@ -77,12 +77,12 @@ void main() {
         home: Builder(
           builder: (context) {
             expect(
-              AetherGit.diffLineColor(context, '+foo'),
-              AetherGit.addedLight,
+              MekanGit.diffLineColor(context, '+foo'),
+              MekanGit.addedLight,
             );
             expect(
-              AetherGit.diffLineColor(context, '-bar'),
-              AetherGit.deletedLight,
+              MekanGit.diffLineColor(context, '-bar'),
+              MekanGit.deletedLight,
             );
             return const SizedBox();
           },

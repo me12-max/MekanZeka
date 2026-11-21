@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'agent_service.dart' show AgentMessageAttachment;
-import '../../api/aetheros_api.dart';
+import '../../api/mekanzeka_api.dart';
 import '../../core/app_error.dart';
 import '../../core/app_log.dart';
 import '../../core/wasm_inspect.dart';
@@ -63,7 +63,7 @@ class AgentWasmRegistrar {
   static Future<List<int>> _defaultRead(String path) => File(path).readAsBytes();
 
   static Future<String> _defaultUpload(List<int> bytes) async =>
-      (await AetherApi.uploadWasmModule(bytes: bytes)).hash;
+      (await MekanApi.uploadWasmModule(bytes: bytes)).hash;
 
   static Future<void> _defaultRegister({
     required String name,
@@ -71,7 +71,7 @@ class AgentWasmRegistrar {
     required String entrypoint,
     required int timeoutMs,
   }) {
-    return AetherApi.registerAgentScript(
+    return MekanApi.registerAgentScript(
       name: name,
       wasmModuleHashHex: hash,
       entrypoint: entrypoint,

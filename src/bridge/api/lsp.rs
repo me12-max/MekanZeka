@@ -4,12 +4,12 @@
 // Dil sunucusu kaydı (Faz 5c). `.yoza/lsp.json` depodan gelebilir ve komut
 // çalıştırır; bu yüzden hiçbir sunucu otomatik başlamaz: arayüz önce
 // `lsp_config_preview` ile komutları gösterip kullanıcıdan onay alır, sonra
-// `lsp_start` çağırır. Mantık `aetheros_workspace::Workspace` içindedir.
+// `lsp_start` çağırır. Mantık `mekanzeka_workspace::Workspace` içindedir.
 // ============================================================
 
 use std::sync::Arc;
 
-use aetheros_workspace::{LSP_CONFIG_PATH, Workspace, parse_lsp_config};
+use mekanzeka_workspace::{LSP_CONFIG_PATH, Workspace, parse_lsp_config};
 
 use crate::bridge::api::error::require_runtime;
 use crate::bridge::files::friendly_error;

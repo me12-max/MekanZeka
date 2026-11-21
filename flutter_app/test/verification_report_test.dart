@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/agent/verification.dart';
+import 'package:mekanzeka_app/agent/verification.dart';
 
 void main() {
   test('allPassed requires every check passed', () {

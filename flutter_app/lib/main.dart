@@ -4,39 +4,39 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'src/rust/frb_generated.dart';
-import 'src/rust/api/aetheros.dart' as aether;
+import 'src/rust/api/mekanzeka.dart' as mekan;
 import 'features/ai_providers/data/ai_provider_service.dart';
 import 'features/ai_providers/presentation/ai_settings_screen.dart';
 import 'features/auth/domain/auth_state.dart';
 import 'features/auth/presentation/auth_providers.dart';
 import 'features/auth/presentation/login_screen.dart';
 import 'features/github/data/github_service.dart';
-import 'ui/design/aether_theme.dart';
+import 'ui/design/mekan_theme.dart';
 import 'application/application.dart';
 import 'state/app_state.dart';
 import 'application/providers.dart';
-import 'ui/shell/aether_workbench.dart';
+import 'ui/shell/mekan_workbench.dart';
 import 'ui/shell/accessibility_scope.dart';
 import 'application/service_scope.dart';
 import 'l10n/app_localizations.dart';
 import 'core/app_log.dart';
 import 'core/logging/sentry_bootstrap.dart';
 
-/// Production home is always [AetherWorkbench].
+/// Production home is always [MekanWorkbench].
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Structured logging + Flutter/platform error hooks (console + memory buffer).
   AppLog.install();
-  AppLog.setTag('app', 'aetheros');
+  AppLog.setTag('app', 'mekanzeka');
   AppLog.setTag('mode', kReleaseMode ? 'release' : 'debug');
 
   // Optional: flutter run/build --dart-define=SENTRY_DSN=https://...
   await bootstrapSentry();
 
   String? initError;
-  AetherApplication? app;
+  MekanApplication? app;
 
   try {
     // 1. FRB bridge — DO NOT REMOVE
@@ -44,14 +44,14 @@ Future<void> main() async {
 
     // 2. DB path
     final docDir = await getApplicationDocumentsDirectory();
-    final dbPath = '${docDir.path}/aetheros.db';
+    final dbPath = '${docDir.path}/mekanzeka.db';
 
     // 3. Rust runtime — DO NOT REMOVE
     // Android süreci activity kapansa da canlı kalabilir; Rust statik durumu
     // da öyle. Dart tarafı yeniden başlarken runtime zaten hazırsa tekrar
     // başlatma ("Runtime zaten başlatılmış" hatasını önler).
-    if (!await aether.isRuntimeReady()) {
-      await aether.initializeRuntime(
+    if (!await mekan.isRuntimeReady()) {
+      await mekan.initializeRuntime(
         dbPath: dbPath,
         workerCount: 2,
       );
@@ -64,7 +64,7 @@ Future<void> main() async {
     await GithubService.rehydrate();
 
     // 5. Application composition (Workbench state/commands/services)
-    app = AetherApplication();
+    app = MekanApplication();
     AppLog.breadcrumb('workspace.init');
     await app.initializeWorkspace();
     AppLog.breadcrumb('workspace.restoreLayout');
@@ -73,7 +73,7 @@ Future<void> main() async {
     await app.restoreAgentSessions();
   } catch (e, stack) {
     initError = '$e\n\n$stack';
-    AppLog.error('AetherOS init failed', e, stack);
+    AppLog.error('MekanZeka init failed', e, stack);
   }
 
   final errorMessage = initError;
@@ -86,21 +86,21 @@ Future<void> main() async {
       ],
       child: errorMessage != null
           ? _ErrorApp(error: errorMessage)
-          : AetherOSApp(application: app),
+          : MekanZekaApp(application: app),
     ),
   );
 }
 
-class AetherOSApp extends StatefulWidget {
-  const AetherOSApp({super.key, this.application});
+class MekanZekaApp extends StatefulWidget {
+  const MekanZekaApp({super.key, this.application});
 
-  final AetherApplication? application;
+  final MekanApplication? application;
 
   @override
-  State<AetherOSApp> createState() => _AetherOSAppState();
+  State<MekanZekaApp> createState() => _MekanZekaAppState();
 }
 
-class _AetherOSAppState extends State<AetherOSApp> {
+class _MekanZekaAppState extends State<MekanZekaApp> {
   static ThemeMode _resolveThemeMode(String? mode) {
     switch (mode) {
       case 'dark':
@@ -149,7 +149,7 @@ class _AetherOSAppState extends State<AetherOSApp> {
   }
 
   @override
-  void didUpdateWidget(covariant AetherOSApp oldWidget) {
+  void didUpdateWidget(covariant MekanZekaApp oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.application != widget.application) {
       oldWidget.application?.removeListener(_onAppState);
@@ -174,14 +174,14 @@ class _AetherOSAppState extends State<AetherOSApp> {
     return _materialApp(mode, app);
   }
 
-  Widget _materialApp(ThemeMode themeMode, AetherApplication? application) {
+  Widget _materialApp(ThemeMode themeMode, MekanApplication? application) {
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       navigatorKey: _navigatorKey,
       scaffoldMessengerKey: _messengerKey,
       debugShowCheckedModeBanner: false,
-      theme: buildAetherTheme(brightness: Brightness.light),
-      darkTheme: buildAetherTheme(brightness: Brightness.dark),
+      theme: buildMekanTheme(brightness: Brightness.light),
+      darkTheme: buildMekanTheme(brightness: Brightness.dark),
       themeMode: themeMode,
       // Default product locale until a Settings language picker is added.
       locale: const Locale('tr'),
@@ -196,7 +196,7 @@ class _AetherOSAppState extends State<AetherOSApp> {
       },
       home: application != null
           ? _AuthGate(application: application)
-          : const _ErrorApp(error: 'AetherApplication failed to start.'),
+          : const _ErrorApp(error: 'MekanApplication failed to start.'),
     );
   }
 }
@@ -205,7 +205,7 @@ class _AetherOSAppState extends State<AetherOSApp> {
 class _AuthGate extends ConsumerWidget {
   const _AuthGate({required this.application});
 
-  final AetherApplication application;
+  final MekanApplication application;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -225,7 +225,7 @@ class _AuthGate extends ConsumerWidget {
       case AuthStatus.unauthenticated:
         return const LoginScreen();
       case AuthStatus.authenticated:
-        return AetherWorkbench(app: application);
+        return MekanWorkbench(app: application);
     }
   }
 }
@@ -239,9 +239,9 @@ class _ErrorApp extends StatelessWidget {
     final firstLine = error.split('\n').first.trim();
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: buildAetherTheme(brightness: Brightness.light),
+      theme: buildMekanTheme(brightness: Brightness.light),
       home: Scaffold(
-        backgroundColor: AetherLightSurfaces.canvas,
+        backgroundColor: MekanLightSurfaces.canvas,
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -250,9 +250,9 @@ class _ErrorApp extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'AetherOS başlatılamadı',
+                    'MekanZeka başlatılamadı',
                     style: TextStyle(
-                      color: AetherColorPrimitives.lightDanger,
+                      color: MekanColorPrimitives.lightDanger,
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                     ),
@@ -263,7 +263,7 @@ class _ErrorApp extends StatelessWidget {
                         ? 'Beklenmeyen bir hata oluştu.'
                         : firstLine,
                     style: const TextStyle(
-                      color: AetherColorPrimitives.lightTextPrimary,
+                      color: MekanColorPrimitives.lightTextPrimary,
                       fontSize: 14,
                     ),
                   ),
@@ -278,7 +278,7 @@ class _ErrorApp extends StatelessWidget {
                       SelectableText(
                         error,
                         style: const TextStyle(
-                          color: AetherColorPrimitives.lightTextSecondary,
+                          color: MekanColorPrimitives.lightTextSecondary,
                           fontSize: 11,
                           fontFamily: 'monospace',
                         ),

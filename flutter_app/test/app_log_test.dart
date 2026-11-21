@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/core/app_log.dart';
+import 'package:mekanzeka_app/core/app_log.dart';
 
 void main() {
   late MemoryLogSink memory;

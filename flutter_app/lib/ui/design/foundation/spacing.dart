@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// AetherOS Foundation — Spacing Scale
+/// MekanZeka Foundation — Spacing Scale
 ///
 /// 4-pt base grid. Workbench panels use tighter tokens than typical mobile apps.
-abstract final class AetherSpacing {
+abstract final class MekanSpacing {
   static const double none = 0;
   static const double xxs = 2;
   static const double xs = 4;

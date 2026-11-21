@@ -3,7 +3,7 @@ import 'package:re_editor/re_editor.dart' show CodeEditorTapRegion;
 
 import '../../commands/mobile_chords.dart';
 import '../../editor/editor_actions.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 
 /// Yazılım klavyesinin üstündeki aksesuar çubuğu (mobil editör).
 ///
@@ -14,8 +14,8 @@ import '../design/aether_theme.dart';
 ///
 /// Çubuk hiçbir şeyi kendisi çalıştırmaz; callback'lerle bildirir. Düğmeler
 /// odak almaz (aksi halde editör odağı kaybeder ve klavye kapanır).
-class AetherEditorAccessoryBar extends StatefulWidget {
-  const AetherEditorAccessoryBar({
+class MekanEditorAccessoryBar extends StatefulWidget {
+  const MekanEditorAccessoryBar({
     super.key,
     required this.onInsert,
     required this.onAction,
@@ -36,11 +36,11 @@ class AetherEditorAccessoryBar extends StatefulWidget {
   ];
 
   @override
-  State<AetherEditorAccessoryBar> createState() =>
-      _AetherEditorAccessoryBarState();
+  State<MekanEditorAccessoryBar> createState() =>
+      _MekanEditorAccessoryBarState();
 }
 
-class _AetherEditorAccessoryBarState extends State<AetherEditorAccessoryBar> {
+class _MekanEditorAccessoryBarState extends State<MekanEditorAccessoryBar> {
   MobileModifier? _armed;
 
   void _toggle(MobileModifier m) =>
@@ -53,7 +53,7 @@ class _AetherEditorAccessoryBarState extends State<AetherEditorAccessoryBar> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final armed = _armed;
 
     Widget divider() => Container(
@@ -78,7 +78,7 @@ class _AetherEditorAccessoryBarState extends State<AetherEditorAccessoryBar> {
             'End', 'Line end', () => widget.onAction(EditorAction.lineEnd)),
         _Key.icon(Icons.undo, 'Undo', () => widget.onAction(EditorAction.undo)),
         _Key.icon(Icons.redo, 'Redo', () => widget.onAction(EditorAction.redo)),
-        for (final s in AetherEditorAccessoryBar.symbols)
+        for (final s in MekanEditorAccessoryBar.symbols)
           _Key.text(s, 'Insert $s', () => widget.onInsert(s), mono: true),
       ] else
         for (final c in MobileChords.of(armed))
@@ -161,7 +161,7 @@ class _Key extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final fg = selected ? t.onAccent : t.textPrimary;
     return Semantics(
       button: true,
@@ -184,7 +184,7 @@ class _Key extends StatelessWidget {
               ? Icon(icon, size: 18, color: fg)
               : Text(
                   label!,
-                  style: (mono ? AetherTypography.code : AetherTypography.uiBody)
+                  style: (mono ? MekanTypography.code : MekanTypography.uiBody)
                       .copyWith(
                     fontSize: 14,
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
@@ -206,7 +206,7 @@ class _ChordKey extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Semantics(
       button: true,
       label: '${chord.key} ${chord.label}',
@@ -228,7 +228,7 @@ class _ChordKey extends StatelessWidget {
             children: [
               Text(
                 chord.key,
-                style: AetherTypography.code.copyWith(
+                style: MekanTypography.code.copyWith(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: t.accent,
@@ -237,7 +237,7 @@ class _ChordKey extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 chord.label,
-                style: AetherTypography.uiMicro.copyWith(color: t.textSecondary),
+                style: MekanTypography.uiMicro.copyWith(color: t.textSecondary),
               ),
             ],
           ),

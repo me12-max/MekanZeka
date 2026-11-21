@@ -20,11 +20,11 @@ impl WasmiHostContext {
 }
 
 pub fn register_host_functions(linker: &mut Linker<WasmiHostContext>) -> Result<(), WasmError> {
-    // aetheros_log(ptr, len) — WASM'dan log mesajı
+    // mekanzeka_log(ptr, len) — WASM'dan log mesajı
     linker
         .func_wrap(
             "env",
-            "aetheros_log",
+            "mekanzeka_log",
             |caller: Caller<WasmiHostContext>, ptr: i32, len: i32| {
                 let mem = caller.get_export("memory").and_then(|e| e.into_memory());
                 if let Some(mem) = mem {
@@ -40,11 +40,11 @@ pub fn register_host_functions(linker: &mut Linker<WasmiHostContext>) -> Result<
             message: e.to_string(),
         })?;
 
-    // aetheros_now_ms() → i64 — UNIX timestamp ms
+    // mekanzeka_now_ms() → i64 — UNIX timestamp ms
     linker
         .func_wrap(
             "env",
-            "aetheros_now_ms",
+            "mekanzeka_now_ms",
             |_: Caller<WasmiHostContext>| -> i64 {
                 std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)

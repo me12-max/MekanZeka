@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/application/application.dart';
-import 'package:aetheros_app/application/services/agent_service.dart';
-import 'package:aetheros_app/application/services/git_service.dart';
-import 'package:aetheros_app/application/services/stub_workspace_service.dart';
-import 'package:aetheros_app/application/services/terminal_service.dart';
-import 'package:aetheros_app/editor/editor_document.dart';
+import 'package:mekanzeka_app/application/application.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart';
+import 'package:mekanzeka_app/application/services/git_service.dart';
+import 'package:mekanzeka_app/application/services/stub_workspace_service.dart';
+import 'package:mekanzeka_app/application/services/terminal_service.dart';
+import 'package:mekanzeka_app/editor/editor_document.dart';
 
 /// Kaydetme, kapı açılana kadar bekler (izleyici olayı kayıt sürerken gelir).
 class _GatedSaveWorkspace extends StubWorkspaceService {
@@ -20,7 +20,7 @@ class _GatedSaveWorkspace extends StubWorkspaceService {
   }
 }
 
-AetherApplication _app(StubWorkspaceService ws) => AetherApplication(
+MekanApplication _app(StubWorkspaceService ws) => MekanApplication(
       workspace: ws,
       git: StubGitService(),
       agent: StubAgentService(),

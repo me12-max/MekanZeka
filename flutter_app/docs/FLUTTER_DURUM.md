@@ -1,4 +1,4 @@
-# AetherOS Flutter — Durum ve Açık İşler
+# MekanZeka Flutter — Durum ve Açık İşler
 
 Son güncelleme: 2026-10-21. Önceki üç inceleme belgesinin (FLUTTER_REVIEW, FLUTTER_PRO_REVIEW,
 PROFESSIONALIZATION_CHANGELOG) birleşik ve güncel hâlidir.
@@ -12,10 +12,10 @@ PROFESSIONALIZATION_CHANGELOG) birleşik ve güncel hâlidir.
 
 | Alan | Durum |
 |---|---|
-| Rust köprü sınırı (`AetherApi` → servisler), mimari testi | Tamam |
+| Rust köprü sınırı (`MekanApi` → servisler), mimari testi | Tamam |
 | Lifecycle-aware polling (`LifecyclePoller`), arka planda yeniden kurulma hatası düzeltildi | Tamam + test |
 | Workflow retry kalıcılığı + JSON doğrulama, Script Editor save/derle ayrımı | Tamam |
-| WASM yedek/geri yükleme (`.aetheros` ZIP v2), boyut/giriş/açılmış boyut sınırları | Tamam + test |
+| WASM yedek/geri yükleme (`.mekanzeka` ZIP v2), boyut/giriş/açılmış boyut sınırları | Tamam + test |
 | AI sağlayıcıları: güvenli anahtar saklama, runtime model keşfi, açılışta hata bildirimi | Tamam + test |
 | **Görev iptali** (Rust `cancel_task` + Dart + arayüz) | Tamam + test |
 | **Terminal onay kapısı** (diyalog / tek kullanımlık `confirm`) | Tamam + test |
@@ -39,5 +39,5 @@ PROFESSIONALIZATION_CHANGELOG) birleşik ve güncel hâlidir.
 5. **Rust CI yamaları:** `build_apk.yml` derleme sırasında `memory.rs` ve `lib.rs`'i yamalıyor; kaynağa işlenmeli.
 6. **Script aracı argümanları:** `ScriptTool::invoke` argümanları yok sayar (giriş noktası argümansız çalışır);
    parametre alan WASM'lar için Rust tarafında argüman aktarımı gerekir.
-7. **Sabit ikincil renkler:** `AetherAdaptive` geçici köprüdür; ekranlar zamanla `AetherThemeTokens`'a taşınmalı.
+7. **Sabit ikincil renkler:** `MekanAdaptive` geçici köprüdür; ekranlar zamanla `MekanThemeTokens`'a taşınmalı.
 8. **Kısmen testli alanlar:** `frb_*` servisleri (köprüye bağlı), feature ekranları için widget testleri.

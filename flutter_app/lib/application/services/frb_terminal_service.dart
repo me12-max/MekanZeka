@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import '../../api/aetheros_api.dart';
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../api/mekanzeka_api.dart';
+import '../../src/rust/api/mekanzeka.dart' as rust;
 import '../../state/terminal_state.dart';
 import 'terminal_service.dart';
 
-/// Terminal backend via existing AetherApi.terminalCheck / terminalRun.
+/// Terminal backend via existing MekanApi.terminalCheck / terminalRun.
 ///
-/// Not a full PTY yet — interactive shell will use aetheros-terminal over FRB
+/// Not a full PTY yet — interactive shell will use mekanzeka-terminal over FRB
 /// when that surface is exposed. This service runs one-shot commands with the
 /// same policy engine as the agent terminal tool.
 typedef TerminalCheckFn = Future<rust.TerminalCheck> Function(String line);
@@ -32,11 +32,11 @@ class FrbTerminalService implements TerminalService {
     ShellOpenFn? shellOpenFn,
     ShellRunFn? shellRunFn,
     ShellCloseFn? shellCloseFn,
-  })  : _checkFn = checkFn ?? AetherApi.terminalCheck,
-        _runFn = runFn ?? AetherApi.terminalRun,
-        _shellOpenFn = shellOpenFn ?? AetherApi.terminalShellOpen,
-        _shellRunFn = shellRunFn ?? AetherApi.terminalShellRun,
-        _shellCloseFn = shellCloseFn ?? AetherApi.terminalShellClose;
+  })  : _checkFn = checkFn ?? MekanApi.terminalCheck,
+        _runFn = runFn ?? MekanApi.terminalRun,
+        _shellOpenFn = shellOpenFn ?? MekanApi.terminalShellOpen,
+        _shellRunFn = shellRunFn ?? MekanApi.terminalShellRun,
+        _shellCloseFn = shellCloseFn ?? MekanApi.terminalShellClose;
 
   final ShellOpenFn _shellOpenFn;
   final ShellRunFn _shellRunFn;
@@ -87,7 +87,7 @@ class FrbTerminalService implements TerminalService {
       sessions: [..._state.sessions, session],
       activeSessionId: id,
     ));
-    _push(id, 'AetherOS terminal — policy-checked commands\n\$ ');
+    _push(id, 'MekanZeka terminal — policy-checked commands\n\$ ');
     return id;
   }
 
@@ -204,18 +204,18 @@ class FrbTerminalService implements TerminalService {
 
   @override
   Future<rust.EnvironmentCapabilities> environmentCapabilities() =>
-      AetherApi.environmentCapabilities();
+      MekanApi.environmentCapabilities();
 
   @override
   Future<rust.TerminalCheck> check(String commandLine) =>
-      AetherApi.terminalCheck(commandLine);
+      MekanApi.terminalCheck(commandLine);
 
   @override
   Future<rust.TerminalRunResult> run(
     String commandLine, {
     required bool confirmed,
   }) =>
-      AetherApi.terminalRun(commandLine, confirmed: confirmed);
+      MekanApi.terminalRun(commandLine, confirmed: confirmed);
 
   /// Onay diyaloğundan SONRA çağrılır; `confirmed:false` ise Rust reddeder
   /// (hata istisna olarak yukarı çıkar, sessizce yutulmaz).

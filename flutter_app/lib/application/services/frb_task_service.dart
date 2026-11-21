@@ -1,8 +1,8 @@
-import '../../api/aetheros_api.dart';
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../api/mekanzeka_api.dart';
+import '../../src/rust/api/mekanzeka.dart' as rust;
 import 'task_service.dart';
 
-/// Production [TaskService] via [AetherApi] → FRB → Rust runtime.
+/// Production [TaskService] via [MekanApi] → FRB → Rust runtime.
 class FrbTaskService implements TaskService {
   @override
   Future<String> submit({
@@ -12,7 +12,7 @@ class FrbTaskService implements TaskService {
     int timeoutMs = 30000,
     int maxRetries = 3,
   }) {
-    return AetherApi.submitTask(
+    return MekanApi.submitTask(
       entrypoint: entrypoint,
       wasmModuleHash: wasmModuleHash,
       priority: priority,
@@ -23,30 +23,30 @@ class FrbTaskService implements TaskService {
 
   @override
   Future<rust.TaskStatusResponse> getStatus(String taskId) {
-    return AetherApi.getTaskStatus(taskId);
+    return MekanApi.getTaskStatus(taskId);
   }
 
   @override
   Future<List<rust.TaskStatusResponse>> list({int limit = 50}) {
-    return AetherApi.listTasks(limit: limit);
+    return MekanApi.listTasks(limit: limit);
   }
 
   @override
   Future<String> resubmit(String taskId) {
-    return AetherApi.resubmitTask(taskId);
+    return MekanApi.resubmitTask(taskId);
   }
 
   @override
-  Future<bool> cancel(String taskId) => AetherApi.cancelTask(taskId);
+  Future<bool> cancel(String taskId) => MekanApi.cancelTask(taskId);
 
   @override
   Future<List<rust.LogRecord>> recentLogs({int limit = 100}) {
-    return AetherApi.getRecentLogs(limit: limit);
+    return MekanApi.getRecentLogs(limit: limit);
   }
 
   @override
   Future<List<rust.LogRecord>> taskLogs(String taskId, {int limit = 50}) {
-    return AetherApi.getTaskLogs(taskId, limit: limit);
+    return MekanApi.getTaskLogs(taskId, limit: limit);
   }
 
   @override

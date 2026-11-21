@@ -301,7 +301,7 @@ fn register_wasmi_host_functions(
     linker: &mut Linker<WasmiHostContext>,
 ) -> Result<(), wasmi::Error> {
     linker.func_wrap(
-        "aether",
+        "mekan",
         "log",
         |_caller: wasmi::Caller<'_, WasmiHostContext>, level: i32, value: i32| {
             let _ = (level, value);

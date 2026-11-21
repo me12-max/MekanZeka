@@ -7,9 +7,9 @@ import 'package:flutter/painting.dart';
 /// gibi sabitlerle yazılmıştı; açık temada (varsayılan) bunlar görünmez
 /// oluyordu. Birincil metin rengi artık hiç verilmeden tema'dan miras
 /// alınır; ikincil/üçüncül metin ve çizgiler için bu sabitler kullanılır.
-/// Yeni kodda mümkün olduğunda `AetherThemeTokens.of(context)` tercih edilir.
-abstract final class AetherAdaptive {
-  AetherAdaptive._();
+/// Yeni kodda mümkün olduğunda `MekanThemeTokens.of(context)` tercih edilir.
+abstract final class MekanAdaptive {
+  MekanAdaptive._();
 
   /// İkincil metin / ikon (≈ `white70`/`white60` yerine).
   static const Color secondary = Color(0xFF737B88);

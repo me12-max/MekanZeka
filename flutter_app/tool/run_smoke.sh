@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────
-# AetherOS — critical-path smoke suite (no device / no FRB required)
+# MekanZeka — critical-path smoke suite (no device / no FRB required)
 #
 #   bash tool/run_smoke.sh
 #

@@ -2,18 +2,18 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../state/problems_state.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 
 /// Gutter noktasına dokunulan satırın sorun mesajlarını gösterir.
 void showLineProblems(BuildContext context, List<ProblemItem> items) {
   if (items.isEmpty) return;
   final isLight = Theme.of(context).brightness == Brightness.light;
-  final t = AetherThemeTokens.of(context);
+  final t = MekanThemeTokens.of(context);
   Color colorOf(ProblemSeverity s) => switch (s) {
         ProblemSeverity.error =>
-          isLight ? AetherLightStatus.danger : AetherStatus.danger,
+          isLight ? MekanLightStatus.danger : MekanStatus.danger,
         ProblemSeverity.warning =>
-          isLight ? AetherLightStatus.warning : AetherStatus.warning,
+          isLight ? MekanLightStatus.warning : MekanStatus.warning,
         _ => t.textSecondary,
       };
   showDialog<void>(
@@ -32,8 +32,8 @@ void showLineProblems(BuildContext context, List<ProblemItem> items) {
                   children: [
                     Icon(
                       p.severity == ProblemSeverity.error
-                          ? AetherIcons.error
-                          : AetherIcons.warning,
+                          ? MekanIcons.error
+                          : MekanIcons.warning,
                       size: 16,
                       color: colorOf(p.severity),
                     ),

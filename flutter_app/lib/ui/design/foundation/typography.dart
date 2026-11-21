@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 
 import 'fonts.dart';
 
-/// AetherOS Foundation — Typography Scale
+/// MekanZeka Foundation — Typography Scale
 ///
 /// Two layers:
 /// 1. Base UI scale (ui*) for chrome / panels / dialogs
 /// 2. Domain scales for workbench surfaces (editor, code, terminal, agent)
 ///
-/// Font families resolve through [AetherFonts] so Settings can override
+/// Font families resolve through [MekanFonts] so Settings can override
 /// editor/terminal fonts without touching call sites.
-abstract final class AetherTypography {
+abstract final class MekanTypography {
   // ═══════════════════════════════════════════════════════════════════════════
   // UI SCALE
   // ═══════════════════════════════════════════════════════════════════════════
@@ -20,7 +20,7 @@ abstract final class AetherTypography {
     height: 36 / 28,
     fontWeight: FontWeight.w600,
     letterSpacing: -0.25,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle uiTitle = TextStyle(
@@ -28,7 +28,7 @@ abstract final class AetherTypography {
     height: 24 / 18,
     fontWeight: FontWeight.w600,
     letterSpacing: 0.0,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle uiSubtitle = TextStyle(
@@ -36,7 +36,7 @@ abstract final class AetherTypography {
     height: 20 / 14,
     fontWeight: FontWeight.w600,
     letterSpacing: 0.1,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle uiBody = TextStyle(
@@ -44,7 +44,7 @@ abstract final class AetherTypography {
     height: 20 / 13,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.15,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle uiBodyStrong = TextStyle(
@@ -52,7 +52,7 @@ abstract final class AetherTypography {
     height: 20 / 13,
     fontWeight: FontWeight.w600,
     letterSpacing: 0.15,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle uiCaption = TextStyle(
@@ -60,7 +60,7 @@ abstract final class AetherTypography {
     height: 16 / 12,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.2,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle uiLabel = TextStyle(
@@ -68,7 +68,7 @@ abstract final class AetherTypography {
     height: 16 / 11,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.3,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle uiMicro = TextStyle(
@@ -76,7 +76,7 @@ abstract final class AetherTypography {
     height: 14 / 10,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.4,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -88,8 +88,8 @@ abstract final class AetherTypography {
     height: 20 / 13,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.0,
-    fontFamily: AetherFonts.code,
-    fontFamilyFallback: AetherFonts.monoFallback,
+    fontFamily: MekanFonts.code,
+    fontFamilyFallback: MekanFonts.monoFallback,
   );
 
   static const TextStyle codeSmall = TextStyle(
@@ -97,8 +97,8 @@ abstract final class AetherTypography {
     height: 18 / 12,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.0,
-    fontFamily: AetherFonts.code,
-    fontFamilyFallback: AetherFonts.monoFallback,
+    fontFamily: MekanFonts.code,
+    fontFamilyFallback: MekanFonts.monoFallback,
   );
 
   static const TextStyle codeDense = TextStyle(
@@ -106,8 +106,8 @@ abstract final class AetherTypography {
     height: 16 / 11,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.0,
-    fontFamily: AetherFonts.code,
-    fontFamilyFallback: AetherFonts.monoFallback,
+    fontFamily: MekanFonts.code,
+    fontFamilyFallback: MekanFonts.monoFallback,
   );
 
   static const TextStyle fileName = TextStyle(
@@ -115,7 +115,7 @@ abstract final class AetherTypography {
     height: 18 / 13,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.0,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle filePath = TextStyle(
@@ -123,7 +123,7 @@ abstract final class AetherTypography {
     height: 16 / 12,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.0,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -135,8 +135,8 @@ abstract final class AetherTypography {
     height: 18 / 13,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.0,
-    fontFamily: AetherFonts.terminal,
-    fontFamilyFallback: AetherFonts.monoFallback,
+    fontFamily: MekanFonts.terminal,
+    fontFamilyFallback: MekanFonts.monoFallback,
   );
 
   static const TextStyle terminalDense = TextStyle(
@@ -144,8 +144,8 @@ abstract final class AetherTypography {
     height: 16 / 12,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.0,
-    fontFamily: AetherFonts.terminal,
-    fontFamilyFallback: AetherFonts.monoFallback,
+    fontFamily: MekanFonts.terminal,
+    fontFamilyFallback: MekanFonts.monoFallback,
   );
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -157,7 +157,7 @@ abstract final class AetherTypography {
     height: 20 / 14,
     fontWeight: FontWeight.w600,
     letterSpacing: 0.0,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle agentMessage = TextStyle(
@@ -165,7 +165,7 @@ abstract final class AetherTypography {
     height: 20 / 13,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.1,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle agentTool = TextStyle(
@@ -173,8 +173,8 @@ abstract final class AetherTypography {
     height: 16 / 12,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.0,
-    fontFamily: AetherFonts.code,
-    fontFamilyFallback: AetherFonts.monoFallback,
+    fontFamily: MekanFonts.code,
+    fontFamilyFallback: MekanFonts.monoFallback,
   );
 
   static const TextStyle agentStatus = TextStyle(
@@ -182,7 +182,7 @@ abstract final class AetherTypography {
     height: 16 / 11,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.3,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -194,7 +194,7 @@ abstract final class AetherTypography {
     height: 18 / 13,
     fontWeight: FontWeight.w600,
     letterSpacing: 0.0,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle taskMetadata = TextStyle(
@@ -202,7 +202,7 @@ abstract final class AetherTypography {
     height: 16 / 11,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.2,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle metadata = TextStyle(
@@ -210,7 +210,7 @@ abstract final class AetherTypography {
     height: 16 / 11,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.2,
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle numeric = TextStyle(
@@ -219,7 +219,7 @@ abstract final class AetherTypography {
     fontWeight: FontWeight.w600,
     letterSpacing: -0.3,
     fontFeatures: [FontFeature.tabularFigures()],
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   static const TextStyle numericLarge = TextStyle(
@@ -228,7 +228,7 @@ abstract final class AetherTypography {
     fontWeight: FontWeight.w600,
     letterSpacing: -0.5,
     fontFeatures: [FontFeature.tabularFigures()],
-    fontFamilyFallback: AetherFonts.uiFallback,
+    fontFamilyFallback: MekanFonts.uiFallback,
   );
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -240,8 +240,8 @@ abstract final class AetherTypography {
     height: 18 / 12,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.0,
-    fontFamily: AetherFonts.code,
-    fontFamilyFallback: AetherFonts.monoFallback,
+    fontFamily: MekanFonts.code,
+    fontFamilyFallback: MekanFonts.monoFallback,
   );
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -269,13 +269,13 @@ abstract final class AetherTypography {
   /// Override mono families at runtime (Settings → Editor Font).
   static TextStyle codeWith({String? fontFamily, double? fontSize}) =>
       code.copyWith(
-        fontFamily: fontFamily ?? AetherFonts.code,
+        fontFamily: fontFamily ?? MekanFonts.code,
         fontSize: fontSize,
       );
 
   static TextStyle terminalWith({String? fontFamily, double? fontSize}) =>
       terminal.copyWith(
-        fontFamily: fontFamily ?? AetherFonts.terminal,
+        fontFamily: fontFamily ?? MekanFonts.terminal,
         fontSize: fontSize,
       );
 }

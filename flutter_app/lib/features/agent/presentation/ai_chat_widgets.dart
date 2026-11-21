@@ -8,13 +8,13 @@ class _ApiKeyWarning extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: double.infinity,
     padding: const EdgeInsets.all(12),
-    color: AetherStatus.warning.withOpacity(0.08),
+    color: MekanStatus.warning.withOpacity(0.08),
     child: Row(children: [
-      const Icon(Icons.warning_amber, color: AetherStatus.warning, size: 18),
+      const Icon(Icons.warning_amber, color: MekanStatus.warning, size: 18),
       const SizedBox(width: 8),
       Expanded(child: Text(
         context.l10n.noActiveAiModel,
-        style: TextStyle(color: AetherStatus.warning, fontSize: 12),
+        style: TextStyle(color: MekanStatus.warning, fontSize: 12),
       )),
       TextButton(
         onPressed: onSetup,
@@ -22,7 +22,7 @@ class _ApiKeyWarning extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8)),
         child: Text(context.l10n.setUp,
             style: TextStyle(
-                color: AetherStatus.warning,
+                color: MekanStatus.warning,
                 fontWeight: FontWeight.bold, fontSize: 12)),
       ),
     ]),
@@ -39,7 +39,7 @@ class _EmptyChat extends StatelessWidget {
     ('💡', 'WASM modülü nedir, nasıl çalışır?'),
     ('📝', 'Basit bir toplama fonksiyonu için WAT kodu yaz'),
     ('⚙️', 'İki adımlı bir workflow JSON örneği üret'),
-    ('🔧', 'AetherOS task önceliklerini açıkla'),
+    ('🔧', 'MekanZeka task önceliklerini açıkla'),
   ];
 
   @override
@@ -51,12 +51,12 @@ class _EmptyChat extends StatelessWidget {
           width: 64, height: 64,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-                colors: [AetherAccent.primary, AetherColorPrimitives.blue400],
+                colors: [MekanAccent.primary, MekanColorPrimitives.blue400],
                 begin: Alignment.topLeft, end: Alignment.bottomRight),
             borderRadius: BorderRadius.circular(16),
           ),
           child: const Icon(Icons.auto_awesome,
-              color: AetherAccent.onAccent, size: 32),
+              color: MekanAccent.onAccent, size: 32),
         ),
         const SizedBox(height: 16),
         Text(context.l10n.aiAssistant,
@@ -65,7 +65,7 @@ class _EmptyChat extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           context.l10n.askAboutAutomation,
-          style: TextStyle(color: AetherAdaptive.tertiary, fontSize: 12),
+          style: TextStyle(color: MekanAdaptive.tertiary, fontSize: 12),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 24),
@@ -77,16 +77,16 @@ class _EmptyChat extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AetherThemeTokens.of(context).panel,
+                color: MekanThemeTokens.of(context).panel,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AetherAdaptive.faint),
+                border: Border.all(color: MekanAdaptive.faint),
               ),
               child: Row(children: [
                 Text(p.$1, style: const TextStyle(fontSize: 16)),
                 const SizedBox(width: 10),
                 Expanded(child: Text(p.$2,
                     style: const TextStyle(
-                        color: AetherAdaptive.secondary, fontSize: 12))),
+                        color: MekanAdaptive.secondary, fontSize: 12))),
               ]),
             ),
           ),
@@ -116,26 +116,26 @@ class _MessageBubble extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: _isUser
-            ? AetherAccent.primary
-            : AetherThemeTokens.of(context).panel,
+            ? MekanAccent.primary
+            : MekanThemeTokens.of(context).panel,
         borderRadius: BorderRadius.only(
           topLeft: const Radius.circular(14),
           topRight: const Radius.circular(14),
           bottomLeft: Radius.circular(_isUser ? 14 : 4),
           bottomRight: Radius.circular(_isUser ? 4 : 14),
         ),
-        border: _isUser ? null : Border.all(color: AetherAdaptive.faint),
+        border: _isUser ? null : Border.all(color: MekanAdaptive.faint),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SelectableText(message.text,
             style: TextStyle(
-                color: _isUser ? AetherAccent.onAccent : AetherAdaptive.secondary,
+                color: _isUser ? MekanAccent.onAccent : MekanAdaptive.secondary,
                 fontSize: 13, height: 1.4)),
         const SizedBox(height: 4),
         Row(mainAxisSize: MainAxisSize.min, children: [
           Text(_timeStr(message.timestamp),
               style: TextStyle(
-                  color: (_isUser ? AetherAccent.onAccent : AetherAdaptive.tertiary)
+                  color: (_isUser ? MekanAccent.onAccent : MekanAdaptive.tertiary)
                       .withOpacity(0.5),
                   fontSize: 10)),
           if (onRunAsAgent != null) ...[
@@ -143,10 +143,10 @@ class _MessageBubble extends StatelessWidget {
             InkWell(
               onTap: onRunAsAgent,
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(Icons.smart_toy_outlined, color: AetherAdaptive.secondary, size: 13),
+                Icon(Icons.smart_toy_outlined, color: MekanAdaptive.secondary, size: 13),
                 SizedBox(width: 3),
                 Text(context.l10n.doWithAgent,
-                    style: TextStyle(color: AetherAdaptive.secondary, fontSize: 10)),
+                    style: TextStyle(color: MekanAdaptive.secondary, fontSize: 10)),
               ]),
             ),
           ],
@@ -157,12 +157,12 @@ class _MessageBubble extends StatelessWidget {
                 Clipboard.setData(ClipboardData(text: message.text));
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                   content: Text(context.l10n.copied),
-                  backgroundColor: AetherAccent.primary,
+                  backgroundColor: MekanAccent.primary,
                   duration: Duration(seconds: 1),
                 ));
               },
               child: const Icon(Icons.copy,
-                  color: AetherAdaptive.tertiary, size: 12),
+                  color: MekanAdaptive.tertiary, size: 12),
             ),
           ],
         ]),
@@ -204,9 +204,9 @@ class _TypingIndicatorState extends State<_TypingIndicator>
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AetherThemeTokens.of(context).panel,
+        color: MekanThemeTokens.of(context).panel,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AetherAdaptive.faint),
+        border: Border.all(color: MekanAdaptive.faint),
       ),
       child: Row(mainAxisSize: MainAxisSize.min,
           children: List.generate(3, (i) => AnimatedBuilder(
@@ -221,7 +221,7 @@ class _TypingIndicatorState extends State<_TypingIndicator>
               child: Container(
                 width: 6, height: 6,
                 decoration: const BoxDecoration(
-                  shape: BoxShape.circle, color: AetherAccent.primary),
+                  shape: BoxShape.circle, color: MekanAccent.primary),
               ),
             ),
           );
@@ -249,8 +249,8 @@ class _InputBar extends StatelessWidget {
     padding: EdgeInsets.fromLTRB(
         12, 10, 12, 10 + MediaQuery.of(context).padding.bottom),
     decoration: BoxDecoration(
-      color: AetherThemeTokens.of(context).canvas,
-      border: Border(top: BorderSide(color: AetherAdaptive.faint)),
+      color: MekanThemeTokens.of(context).canvas,
+      border: Border(top: BorderSide(color: MekanAdaptive.faint)),
     ),
     child: Row(children: [
       Expanded(
@@ -264,9 +264,9 @@ class _InputBar extends StatelessWidget {
           onSubmitted: (_) => onSend(),
           decoration: InputDecoration(
             hintText: context.l10n.askQuestionHint,
-            hintStyle: const TextStyle(color: AetherAdaptive.tertiary),
+            hintStyle: const TextStyle(color: MekanAdaptive.tertiary),
             filled: true,
-            fillColor: AetherThemeTokens.of(context).panel,
+            fillColor: MekanThemeTokens.of(context).panel,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             border: OutlineInputBorder(
@@ -282,17 +282,17 @@ class _InputBar extends StatelessWidget {
           width: 42, height: 42,
           decoration: BoxDecoration(
             color: loading
-                ? AetherAdaptive.faint
-                : AetherAccent.primary,
+                ? MekanAdaptive.faint
+                : MekanAccent.primary,
             shape: BoxShape.circle,
           ),
           child: loading
               ? const Padding(
                   padding: EdgeInsets.all(11),
                   child: CircularProgressIndicator(
-                      strokeWidth: 2, color: AetherAdaptive.tertiary),
+                      strokeWidth: 2, color: MekanAdaptive.tertiary),
                 )
-              : const Icon(Icons.send, color: AetherAccent.onAccent, size: 18),
+              : const Icon(Icons.send, color: MekanAccent.onAccent, size: 18),
         ),
       ),
     ]),

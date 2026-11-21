@@ -27,7 +27,7 @@ pub fn init_app() {
         android_logger::init_once(
             android_logger::Config::default()
                 .with_max_level(log::LevelFilter::Debug)
-                .with_tag("AetherOS"),
+                .with_tag("MekanZeka"),
         );
     }
 
@@ -42,14 +42,14 @@ pub fn init_app() {
 
 // ── Runtime yaşam döngüsü ─────────────────────────────────
 
-/// AetherOS runtime'ı başlat.
+/// MekanZeka runtime'ı başlat.
 ///
 /// Flutter uygulaması açılırken (main() veya splash screen'de)
 /// bir kez çağrılır. İkinci çağrı hata döner.
 ///
 /// `db_path`: SQLite/sled veritabanı konumu
-///   Android: `/data/data/<package>/databases/aetheros.db`
-///   iOS:     `<documents>/aetheros.db`
+///   Android: `/data/data/<package>/databases/mekanzeka.db`
+///   iOS:     `<documents>/mekanzeka.db`
 ///
 /// `worker_count`: paralel WASM worker sayısı
 ///   Mobil için 2-4 önerilir.

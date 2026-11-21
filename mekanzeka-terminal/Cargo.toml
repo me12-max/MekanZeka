@@ -1,0 +1,25 @@
+[package]
+name = "mekanzeka-terminal"
+version = "0.9.5"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+description = "Process and terminal execution layer for MekanZeka"
+readme = "README.md"
+keywords = ["terminal", "pty", "process", "agent", "session"]
+categories = ["command-line-interface", "asynchronous"]
+
+[features]
+default = []
+tracing = ["dep:tracing"]
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "macros", "process", "io-util", "time", "sync"] }
+thiserror = "2"
+libc = "0.2"
+async-trait = "0.1"
+portable-pty = "0.9"
+tracing = { version = "0.1", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "time", "sync"] }

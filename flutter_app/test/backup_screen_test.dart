@@ -7,27 +7,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:aetheros_app/application/service_scope.dart';
-import 'package:aetheros_app/application/services/agent_service.dart';
-import 'package:aetheros_app/application/services/audit_service.dart';
-import 'package:aetheros_app/application/services/git_service.dart';
-import 'package:aetheros_app/application/services/remote_service.dart';
-import 'package:aetheros_app/application/services/service_locator.dart';
-import 'package:aetheros_app/application/services/stub_workspace_service.dart';
-import 'package:aetheros_app/application/services/task_service.dart';
-import 'package:aetheros_app/application/services/terminal_service.dart';
-import 'package:aetheros_app/application/services/wasm_service.dart';
-import 'package:aetheros_app/application/services/workflow_service.dart';
-import 'package:aetheros_app/features/settings/presentation/backup_screen.dart';
-import 'package:aetheros_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/application/service_scope.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart';
+import 'package:mekanzeka_app/application/services/audit_service.dart';
+import 'package:mekanzeka_app/application/services/git_service.dart';
+import 'package:mekanzeka_app/application/services/remote_service.dart';
+import 'package:mekanzeka_app/application/services/service_locator.dart';
+import 'package:mekanzeka_app/application/services/stub_workspace_service.dart';
+import 'package:mekanzeka_app/application/services/task_service.dart';
+import 'package:mekanzeka_app/application/services/terminal_service.dart';
+import 'package:mekanzeka_app/application/services/wasm_service.dart';
+import 'package:mekanzeka_app/application/services/workflow_service.dart';
+import 'package:mekanzeka_app/features/settings/presentation/backup_screen.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
 
-const _exportLabel = 'Yedek oluştur (.aetheros)';
+const _exportLabel = 'Yedek oluştur (.mekanzeka)';
 const _importLabel = 'Yedekten geri yükle';
 
 /// Dosya seçici / dizin sınırının sahtesi. Gerçek disk G/Ç'si yapmaz
 /// (modülsüz yedeklerde WASM dizinine hiç dokunulmaz).
 class _FakeIo extends BackupIo {
-  _FakeIo({this.picked, this.saveResult = '/sdcard/yedek.aetheros'});
+  _FakeIo({this.picked, this.saveResult = '/sdcard/yedek.mekanzeka'});
 
   PickedBackup? picked;
   String? saveResult;
@@ -149,17 +149,17 @@ void main() {
 
       expect(
         io.savedName,
-        matches(RegExp(r'^aetheros_backup_\d{8}_\d{4}\.aetheros$')),
+        matches(RegExp(r'^mekanzeka_backup_\d{8}_\d{4}\.mekanzeka$')),
       );
-      expect(io.savedTitle, 'AetherOS Yedeğini Kaydet');
+      expect(io.savedTitle, 'MekanZeka Yedeğini Kaydet');
       expect(
         find.text('Yedek kaydedildi: ${io.savedName}'),
         findsOneWidget,
       );
 
       final manifest = _readManifest(io.savedBytes!);
-      expect(manifest['aetheros_backup_version'], 2);
-      expect(manifest['format'], 'aetheros-zip');
+      expect(manifest['mekanzeka_backup_version'], 2);
+      expect(manifest['format'], 'mekanzeka-zip');
       expect(manifest['wasm_modules'], isEmpty);
       expect(manifest['script_editor'], {
         'wat': '(module)',
@@ -174,7 +174,7 @@ void main() {
     testWidgets('geçersiz hash\'li modül yedeğe alınmaz (yol kaçışı)',
         (tester) async {
       SharedPreferences.setMockInitialValues({
-        'aetheros_wasm_modules': [
+        'mekanzeka_wasm_modules': [
           jsonEncode({'hash': '../../etc/passwd', 'name': 'kotu'}),
         ],
       });
@@ -241,7 +241,7 @@ void main() {
 
     testWidgets('desteklenmeyen sürüm reddedilir', (tester) async {
       SharedPreferences.setMockInitialValues({});
-      final io = _FakeIo(picked: _jsonBackup({'aetheros_backup_version': 99}));
+      final io = _FakeIo(picked: _jsonBackup({'mekanzeka_backup_version': 99}));
       await tester.pumpWidget(_host(io));
 
       await _tapLabel(tester, _importLabel);
@@ -254,7 +254,7 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       final archive = Archive()..addFile(ArchiveFile('baska.txt', 1, [1]));
       final zip = Uint8List.fromList(ZipEncoder().encode(archive));
-      final io = _FakeIo(picked: PickedBackup('yedek.aetheros', zip));
+      final io = _FakeIo(picked: PickedBackup('yedek.mekanzeka', zip));
       await tester.pumpWidget(_host(io));
 
       await _tapLabel(tester, _importLabel);
@@ -266,7 +266,7 @@ void main() {
         (tester) async {
       SharedPreferences.setMockInitialValues({'script_editor_wat': 'eski'});
       final io = _FakeIo(
-        picked: PickedBackup('yedek.aetheros', Uint8List.fromList([1, 2, 3])),
+        picked: PickedBackup('yedek.mekanzeka', Uint8List.fromList([1, 2, 3])),
       );
       await tester.pumpWidget(_host(io));
 
@@ -283,7 +283,7 @@ void main() {
       SharedPreferences.setMockInitialValues({'script_editor_wat': 'eski'});
       final io = _FakeIo(
         picked: _jsonBackup({
-          'aetheros_backup_version': 1,
+          'mekanzeka_backup_version': 1,
           'wasm_modules': <Object>[],
           'script_editor': {'wat': '(yeni)', 'json': '{}'},
         }),
@@ -307,7 +307,7 @@ void main() {
       SharedPreferences.setMockInitialValues({'script_editor_wat': 'eski'});
       final io = _FakeIo(
         picked: _jsonBackup({
-          'aetheros_backup_version': 1,
+          'mekanzeka_backup_version': 1,
           'wasm_modules': [
             {
               'hash': 'a' * 64,
@@ -337,7 +337,7 @@ void main() {
       expect(prefs.getString('script_editor_wat'), '(module)');
       expect(prefs.getString('script_editor_json'), '{"k":1}');
 
-      final saved = prefs.getStringList('aetheros_wasm_modules')!;
+      final saved = prefs.getStringList('mekanzeka_wasm_modules')!;
       expect(saved, hasLength(1));
       final module = jsonDecode(saved.single) as Map<String, dynamic>;
       expect(module['hash'], 'a' * 64);

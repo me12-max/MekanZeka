@@ -105,9 +105,9 @@ pub fn commit(root: &Path, message: &str) -> Result<()> {
     if !identity_configured(root) {
         c.args([
             "-c",
-            "user.name=Aetheros",
+            "user.name=MekanZeka",
             "-c",
-            "user.email=aetheros@localhost",
+            "user.email=mekanzeka@localhost",
         ]);
     }
     c.args([

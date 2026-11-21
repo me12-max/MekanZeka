@@ -256,7 +256,7 @@ class _ProviderCardState extends State<_ProviderCard> {
   void _showSnack(String text, {bool isError = false}) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(text),
-      backgroundColor: isError ? (Theme.of(context).brightness == Brightness.light ? AetherLightStatus.danger : AetherStatus.danger) : (Theme.of(context).brightness == Brightness.light ? AetherLightStatus.success : AetherStatus.success),
+      backgroundColor: isError ? (Theme.of(context).brightness == Brightness.light ? MekanLightStatus.danger : MekanStatus.danger) : (Theme.of(context).brightness == Brightness.light ? MekanLightStatus.success : MekanStatus.success),
       duration: const Duration(seconds: 2),
     ));
   }
@@ -268,10 +268,10 @@ class _ProviderCardState extends State<_ProviderCard> {
 
     return Container(
       decoration: BoxDecoration(
-        color: AetherThemeTokens.of(context).panel,
+        color: MekanThemeTokens.of(context).panel,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: widget.isActive ? AetherThemeTokens.of(context).accent.withOpacity(0.5) : AetherThemeTokens.of(context).border,
+          color: widget.isActive ? MekanThemeTokens.of(context).accent.withOpacity(0.5) : MekanThemeTokens.of(context).border,
         ),
       ),
       child: Column(
@@ -287,7 +287,7 @@ class _ProviderCardState extends State<_ProviderCard> {
                     child: Row(children: [
                       Text(info.displayName,
                           style: TextStyle(
-                              color: AetherThemeTokens.of(context).textPrimary,
+                              color: MekanThemeTokens.of(context).textPrimary,
                               fontWeight: FontWeight.bold,
                               fontSize: 14)),
                       if (widget.isActive) ...[
@@ -296,25 +296,25 @@ class _ProviderCardState extends State<_ProviderCard> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                            color: AetherThemeTokens.of(context).accent.withOpacity(0.2),
+                            color: MekanThemeTokens.of(context).accent.withOpacity(0.2),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(context.l10n.active.toUpperCase(),
                               style: TextStyle(
-                                  color: AetherThemeTokens.of(context).accent,
+                                  color: MekanThemeTokens.of(context).accent,
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold)),
                         ),
                       ] else if (widget.isEnabled) ...[
                         const SizedBox(width: 8),
                         Icon(Icons.check_circle,
-                            color: (Theme.of(context).brightness == Brightness.light ? AetherLightStatus.success : AetherStatus.success), size: 14),
+                            color: (Theme.of(context).brightness == Brightness.light ? MekanLightStatus.success : MekanStatus.success), size: 14),
                       ],
                     ]),
                   ),
                   Icon(
                     _expanded ? Icons.expand_less : Icons.expand_more,
-                    color: AetherThemeTokens.of(context).textTertiary,
+                    color: MekanThemeTokens.of(context).textTertiary,
                   ),
                 ],
               ),

@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/application/application.dart';
-import 'package:aetheros_app/application/services/agent_service.dart';
-import 'package:aetheros_app/application/services/git_service.dart';
-import 'package:aetheros_app/application/services/stub_workspace_service.dart';
-import 'package:aetheros_app/application/services/terminal_service.dart';
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/state/git_state.dart';
-import 'package:aetheros_app/state/terminal_state.dart';
-import 'package:aetheros_app/state/editor_state.dart';
-import 'package:aetheros_app/ui/shell/app_state_selector.dart';
+import 'package:mekanzeka_app/application/application.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart';
+import 'package:mekanzeka_app/application/services/git_service.dart';
+import 'package:mekanzeka_app/application/services/stub_workspace_service.dart';
+import 'package:mekanzeka_app/application/services/terminal_service.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/state/git_state.dart';
+import 'package:mekanzeka_app/state/terminal_state.dart';
+import 'package:mekanzeka_app/state/editor_state.dart';
+import 'package:mekanzeka_app/ui/shell/app_state_selector.dart';
 
 /// AppStateSelector: yalnızca seçilen dilim (veya revision) değişince rebuild.
 void main() {
-  late AetherApplication app;
+  late MekanApplication app;
 
   setUp(() {
-    app = AetherApplication(
+    app = MekanApplication(
       workspace: StubWorkspaceService(),
       git: StubGitService(),
       agent: StubAgentService(),

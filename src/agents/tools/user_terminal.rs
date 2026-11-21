@@ -24,7 +24,7 @@ use uuid::Uuid;
 use crate::agents::terminal_tool::{TerminalAgentTool, TerminalFailure};
 use crate::logging::audit::{AuditEventKind, AuditLog, summarize_output};
 use crate::types::agent_tool::{AgentTool, CallVerdict};
-use aetheros_terminal::SessionId;
+use mekanzeka_terminal::SessionId;
 
 /// Kullanıcı terminalinin denetim izindeki sabit agent kimliği.
 pub const USER_TERMINAL_AGENT_ID: Uuid = Uuid::nil();
@@ -464,7 +464,7 @@ pub async fn shell_run_once(
 mod limit_audit_tests {
     use super::*;
     use crate::agents::terminal_tool::{LimitClass, limit_class};
-    use aetheros_terminal::{LimitKind, SessionState, TerminalError};
+    use mekanzeka_terminal::{LimitKind, SessionState, TerminalError};
     use std::time::Duration;
 
     fn io() -> std::io::Error {
@@ -474,7 +474,7 @@ mod limit_audit_tests {
     /// Her `TerminalError` varyantı için sınıf BİLİNÇLİ olarak sabitlenir.
     #[test]
     fn every_terminal_error_variant_has_an_explicit_class() {
-        let id = aetheros_terminal::SessionId::from(7);
+        let id = mekanzeka_terminal::SessionId::from(7);
         let cases: Vec<(TerminalError, Option<LimitClass>)> = vec![
             (
                 TerminalError::Timeout(Duration::from_secs(1)),

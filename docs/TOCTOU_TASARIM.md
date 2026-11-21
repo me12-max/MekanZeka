@@ -1,6 +1,6 @@
 # TOCTOU tasarım notu — workspace yazma yolu
 
-Kapsam: `aetheros-workspace` (agent'ın dosya araçları). Terminal alt süreçleri ayrı bir sınıf (aşağıda).
+Kapsam: `mekanzeka-workspace` (agent'ın dosya araçları). Terminal alt süreçleri ayrı bir sınıf (aşağıda).
 
 ## Mevcut durum (kodu okuyarak)
 
@@ -10,7 +10,7 @@ Doğrulama ile kullanım arasında dizin bileşeni symlink'e çevrilirse işlem 
 
 | # | Pencere | Durum |
 |---|---|---|
-| T1 | `atomic_write` tmp adı tahmin edilebilirdi (`.ad.aetheros-write-<pid>.tmp`) ve `File::create` symlink izlerdi → bırakılmış symlink ile **yarışsız** dış dosyaya yazma | **Kapatıldı (Faz 1)** |
+| T1 | `atomic_write` tmp adı tahmin edilebilirdi (`.ad.mekanzeka-write-<pid>.tmp`) ve `File::create` symlink izlerdi → bırakılmış symlink ile **yarışsız** dış dosyaya yazma | **Kapatıldı (Faz 1)** |
 | T2 | Aynı süreçte eşzamanlı yazmalar aynı tmp'yi açıp keserdi → hedef dosya yırtılması (saldırı gerekmez) | **Kapatıldı (Faz 1)** |
 | T3 | `resolve` → `create_dir_all`/tmp açma arasında üst dizin bileşeninin symlink'e çevrilmesi | Açık — Faz 2 |
 | T4 | `rename`: iki yol da ayrı doğrulanır, sonra yol-tabanlı `rename`; hedef kontrolü ile rename arasında yarış (varsa sessizce ezer) | Açık — Faz 3 |
@@ -35,7 +35,7 @@ Doğrulama ile kullanım artık **aynı fd** üzerinde olduğu için araya giren
 Bu T3–T5'in tamamını kapatır. `path_guard::resolve` yine kalır (hata mesajları, `.git` koruması, ön filtre);
 güvenlik sözleşmesi fd katmanına taşınır.
 
-Bağımlılık: `libc = "0.2"` (zaten ağaçta: `aetheros-terminal` kullanıyor; cargo-deny etkilenmez).
+Bağımlılık: `libc = "0.2"` (zaten ağaçta: `mekanzeka-terminal` kullanıyor; cargo-deny etkilenmez).
 Unix dışı (Windows): mevcut yol-tabanlı davranış + belgelenmiş sınır.
 
 ## Fazlar

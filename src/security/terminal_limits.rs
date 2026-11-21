@@ -3,7 +3,7 @@
 //
 // Terminal kaynak limitlerinin politika dosyasından yapılandırılması.
 //
-// `AETHEROS_TERMINAL_LIMITS=/yol/limits.json` varsa okunur; yoksa yerleşik
+// `MEKANZEKA_TERMINAL_LIMITS=/yol/limits.json` varsa okunur; yoksa yerleşik
 // varsayılanlar (crate varsayılanları) kullanılır. Komut politikasıyla aynı
 // ilke: HATA ASLA LİMİTİ GEVŞETMEZ — dosya bozuksa/geçersizse TAMAMI
 // reddedilir ve varsayılanlara dönülür (kısmi uygulama yok).
@@ -22,11 +22,11 @@
 use std::path::Path;
 use std::time::Duration;
 
-use aetheros_terminal::{ExecutionLimits, ManagerLimits, PtyLimits};
+use mekanzeka_terminal::{ExecutionLimits, ManagerLimits, PtyLimits};
 use serde::Deserialize;
 use tracing::warn;
 
-pub const LIMITS_ENV: &str = "AETHEROS_TERMINAL_LIMITS";
+pub const LIMITS_ENV: &str = "MEKANZEKA_TERMINAL_LIMITS";
 
 // Sert tavanlar.
 const MAX_SESSIONS_CEIL: usize = 256;
@@ -169,7 +169,7 @@ impl TerminalLimitsConfig {
         Ok(out)
     }
 
-    /// `AETHEROS_TERMINAL_LIMITS` dosyasını yükler. Yoksa varsayılan; bozuksa
+    /// `MEKANZEKA_TERMINAL_LIMITS` dosyasını yükler. Yoksa varsayılan; bozuksa
     /// uyarıyla varsayılan (ASLA kısmi/gevşek uygulama).
     pub fn load() -> TerminalLimits {
         let Ok(path) = std::env::var(LIMITS_ENV) else {

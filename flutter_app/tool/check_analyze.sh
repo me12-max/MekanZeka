@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────
-# AetherOS — analyzer gate (kademeli sıkılaştırma / "ratchet")
+# MekanZeka — analyzer gate (kademeli sıkılaştırma / "ratchet")
 #
 # Usage:
 #   bash tool/check_analyze.sh

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/state/problem_navigation.dart';
-import 'package:aetheros_app/state/problems_state.dart';
+import 'package:mekanzeka_app/state/problem_navigation.dart';
+import 'package:mekanzeka_app/state/problems_state.dart';
 
 ProblemItem _p(String id, int? line, int? col,
         {String path = 'a.rs',

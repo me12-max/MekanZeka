@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../state/app_state.dart';
 import '../../../state/workspace_state.dart';
-import '../../design/aether_theme.dart';
+import '../../design/mekan_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
 class ExplorerView extends StatelessWidget {
@@ -26,15 +26,15 @@ class ExplorerView extends StatelessWidget {
       return Center(
         child: Text(
           context.l10n.noFolderOpen,
-          style: AetherTypography.uiCaption.copyWith(
-            color: AetherThemeTokens.of(context).textTertiary,
+          style: MekanTypography.uiCaption.copyWith(
+            color: MekanThemeTokens.of(context).textTertiary,
           ),
         ),
       );
     }
 
     return ListView(
-      padding: const EdgeInsets.symmetric(vertical: AetherSpacing.xs),
+      padding: const EdgeInsets.symmetric(vertical: MekanSpacing.xs),
       children: [
         for (final entry in ws.entries)
           _EntryTile(
@@ -86,10 +86,10 @@ class _EntryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isOpen = expanded.contains(entry.path);
     final selected = selectedPath == entry.path;
-    final style = AetherInteraction.resolveFor(
+    final style = MekanInteraction.resolveFor(
       context,
-      selected ? AetherInteractionState.selected : AetherInteractionState.rest,
-      base: AetherThemeTokens.of(context).sidebar,
+      selected ? MekanInteractionState.selected : MekanInteractionState.rest,
+      base: MekanThemeTokens.of(context).sidebar,
     );
 
     return Column(
@@ -108,7 +108,7 @@ class _EntryTile extends StatelessWidget {
               children: [
                 if (entry.isFolder)
                   Icon(
-                    isOpen ? AetherIcons.chevronDown : AetherIcons.chevronRight,
+                    isOpen ? MekanIcons.chevronDown : MekanIcons.chevronRight,
                     size: 14,
                     color: style.icon,
                   )
@@ -117,8 +117,8 @@ class _EntryTile extends StatelessWidget {
                 const SizedBox(width: 4),
                 Icon(
                   entry.isFolder
-                      ? (isOpen ? AetherIcons.folderOpen : AetherIcons.folder)
-                      : AetherIcons.fileCode,
+                      ? (isOpen ? MekanIcons.folderOpen : MekanIcons.folder)
+                      : MekanIcons.fileCode,
                   size: 14,
                   color: style.icon,
                 ),
@@ -126,7 +126,7 @@ class _EntryTile extends StatelessWidget {
                 Expanded(
                   child: Text(
                     entry.name,
-                    style: AetherTypography.fileName.copyWith(
+                    style: MekanTypography.fileName.copyWith(
                       color: style.foreground,
                     ),
                     overflow: TextOverflow.ellipsis,
@@ -135,7 +135,7 @@ class _EntryTile extends StatelessWidget {
                 if (entry.gitStatus != null)
                   Text(
                     entry.gitStatus!,
-                    style: AetherTypography.uiMicro.copyWith(
+                    style: MekanTypography.uiMicro.copyWith(
                       color: _gitColor(context, entry.gitStatus!),
                     ),
                   ),
@@ -160,15 +160,15 @@ class _EntryTile extends StatelessWidget {
   Color _gitColor(BuildContext context, String status) {
     switch (status) {
       case 'A':
-        return AetherGit.colorOfFor(context, AetherGitChange.added);
+        return MekanGit.colorOfFor(context, MekanGitChange.added);
       case 'M':
-        return AetherGit.colorOfFor(context, AetherGitChange.modified);
+        return MekanGit.colorOfFor(context, MekanGitChange.modified);
       case 'D':
-        return AetherGit.colorOfFor(context, AetherGitChange.deleted);
+        return MekanGit.colorOfFor(context, MekanGitChange.deleted);
       case 'U':
-        return AetherGit.colorOfFor(context, AetherGitChange.untracked);
+        return MekanGit.colorOfFor(context, MekanGitChange.untracked);
       default:
-        return AetherThemeTokens.of(context).textTertiary;
+        return MekanThemeTokens.of(context).textTertiary;
     }
   }
 }

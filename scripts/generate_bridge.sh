@@ -16,7 +16,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 
-echo "🦀 AetherOS FRB Bridge Codegen"
+echo "🦀 MekanZeka FRB Bridge Codegen"
 echo "   Root: $ROOT"
 echo ""
 

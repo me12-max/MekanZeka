@@ -72,8 +72,8 @@ String _norm(String p) => p.replaceAll(r'\', '/');
 /// `lib/` göreli hedef yolu; dart:/dış paket ise null.
 String? _targetOf(String libRoot, String fileRel, String uri) {
   if (uri.startsWith('dart:')) return null;
-  if (uri.startsWith('package:aetheros_app/')) {
-    return uri.substring('package:aetheros_app/'.length);
+  if (uri.startsWith('package:mekanzeka_app/')) {
+    return uri.substring('package:mekanzeka_app/'.length);
   }
   if (uri.startsWith('package:')) return null;
   final base = Uri.directory('$libRoot/${fileRel.substring(0, fileRel.lastIndexOf('/') + 1)}');
@@ -111,16 +111,16 @@ void main() {
     expect(edges, greaterThan(150));
     // Bilinen bir kenar: ana kabuk tasarım sistemine bağımlı.
     expect(
-      imports['ui/shell/aether_workbench.dart'],
-      contains('ui/design/aether_theme.dart'),
+      imports['ui/shell/mekan_workbench.dart'],
+      contains('ui/design/mekan_theme.dart'),
     );
   });
 
   test('statik koyu tema tokenları ui/design dışında kullanılmaz', () {
-    // AetherSurfaces/AetherTextColors/AetherBorders yalnızca koyu temayı
+    // MekanSurfaces/MekanTextColors/MekanBorders yalnızca koyu temayı
     // temsil eder; açık temada koyu diyalog / görünmez metin üretir.
-    // Bunun yerine `AetherThemeTokens.of(context)` kullan.
-    final banned = RegExp(r'Aether(Surfaces|TextColors|Borders)\s*\.');
+    // Bunun yerine `MekanThemeTokens.of(context)` kullan.
+    final banned = RegExp(r'Mekan(Surfaces|TextColors|Borders)\s*\.');
     final violations = <String>[];
     for (final e in Directory('lib').listSync(recursive: true)) {
       if (e is! File || !e.path.endsWith('.dart')) continue;
@@ -163,24 +163,24 @@ void main() {
     });
   }
 
-  // ── AetherApi sınırı (Faz 1 ratchet) ─────────────────────────────
+  // ── MekanApi sınırı (Faz 1 ratchet) ─────────────────────────────
   //
-  // AetherApi yalnızca application/services içinden import edilebilir.
+  // MekanApi yalnızca application/services içinden import edilebilir.
   // features/ ve ui/ içindeki mevcut dosyalar bilinen borçtur; liste yalnızca
   // küçülebilir. Yeni dosya eklenirse test kırılır — servis katmanını kullan.
-  test('AetherApi import yalnızca izinli katman + bilinen borç listesi', () {
+  test('MekanApi import yalnızca izinli katman + bilinen borç listesi', () {
     const allowedPrefixes = <String>[
       'api/',
       'application/services/',
     ];
 
-    /// AetherApi import borcu — Faz 3 sonrası boş olmalı.
+    /// MekanApi import borcu — Faz 3 sonrası boş olmalı.
     const knownDebt = <String>{};
 
     final importers = <String>[];
     imports.forEach((file, targets) {
       final hitsApi = targets.any(
-        (t) => t == 'api/aetheros_api.dart' || t.startsWith('api/aetheros_api'),
+        (t) => t == 'api/mekanzeka_api.dart' || t.startsWith('api/mekanzeka_api'),
       );
       if (!hitsApi) return;
       final allowed = allowedPrefixes.any(file.startsWith);
@@ -197,13 +197,13 @@ void main() {
       unexpected,
       isEmpty,
       reason:
-          'Yeni AetherApi import\'u (servis katmanına taşı):\n${unexpected.join('\n')}',
+          'Yeni MekanApi import\'u (servis katmanına taşı):\n${unexpected.join('\n')}',
     );
     expect(
       staleDebt,
       isEmpty,
       reason:
-          'knownDebt içinde artık AetherApi kullanmayan dosya var — listeden çıkar:\n'
+          'knownDebt içinde artık MekanApi kullanmayan dosya var — listeden çıkar:\n'
           '${staleDebt.join('\n')}',
     );
   });

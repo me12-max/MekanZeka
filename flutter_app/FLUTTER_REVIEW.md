@@ -1,4 +1,4 @@
-# AetherOS Flutter İnceleme — v8 → hardened review
+# MekanZeka Flutter İnceleme — v8 → hardened review
 
 Tarih: 2026-09-09
 
@@ -55,7 +55,7 @@ Tarih: 2026-09-09
 - Backup şu an **metadata backup**. WASM binary'leri geri yüklenmiyor. Gerçek cihazlar arası tam backup için binary bundle/ZIP veya module re-upload akışı tasarlanmalı.
 - `ScriptEditorScreen` WAT kaydetmeyi doğrudan compile+upload olarak yorumluyor; editör ile deployment birbirinden ayrılmalı.
 - Workflow JSON editörü yalnızca taslak saklıyor; gerçek workflow submit pipeline'ına bağlanmış bir JSON parser/validator yok.
-- Ekranların çoğu doğrudan generated Rust API import ediyor. `AetherApi` abstraction mevcutken tüm ekranlar tek API katmanına geçirilmeli.
+- Ekranların çoğu doğrudan generated Rust API import ediyor. `MekanApi` abstraction mevcutken tüm ekranlar tek API katmanına geçirilmeli.
 
 ### P2 / kalite ve performans
 

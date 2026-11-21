@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:aetheros_app/state/bulk.dart';
-import 'package:aetheros_app/state/list_query.dart';
-import 'package:aetheros_app/state/list_tools.dart';
-import 'package:aetheros_app/state/saved_views.dart';
-import 'package:aetheros_app/state/selection.dart';
+import 'package:mekanzeka_app/state/bulk.dart';
+import 'package:mekanzeka_app/state/list_query.dart';
+import 'package:mekanzeka_app/state/list_tools.dart';
+import 'package:mekanzeka_app/state/saved_views.dart';
+import 'package:mekanzeka_app/state/selection.dart';
 
 class _Item {
   const _Item(this.id, this.status, this.time, [this.text = '']);
@@ -113,7 +113,7 @@ void main() {
     });
 
     test('bozuk JSON boş liste döner', () async {
-      SharedPreferences.setMockInitialValues({'aether.views.z': '{bozuk'});
+      SharedPreferences.setMockInitialValues({'mekan.views.z': '{bozuk'});
       expect(await SavedViewsStore('z').load(), isEmpty);
     });
   });

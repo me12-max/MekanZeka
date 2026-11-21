@@ -3,7 +3,7 @@ import 'dart:async';
 import '../../editor/editor_document.dart';
 import '../../state/problems_state.dart';
 import '../../state/workspace_state.dart';
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 import 'lsp_models.dart';
 import 'workspace_service.dart';
 
@@ -11,7 +11,7 @@ import 'workspace_service.dart';
 class StubWorkspaceService implements WorkspaceService {
   StubWorkspaceService() {
     _files = {
-      'lib/main.dart': "void main() {\n  print('AetherOS');\n}\n",
+      'lib/main.dart': "void main() {\n  print('MekanZeka');\n}\n",
       'lib/app.dart': "class App {\n  void run() {}\n}\n",
       'pubspec.yaml': 'name: demo\nversion: 0.1.0\n',
       'README.md': '# Demo\n',

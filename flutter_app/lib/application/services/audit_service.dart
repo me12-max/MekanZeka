@@ -1,8 +1,8 @@
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 
 /// Audit event listing and chain integrity checks.
 ///
-/// UI must not call [AetherApi] for audit; use this boundary instead.
+/// UI must not call [MekanApi] for audit; use this boundary instead.
 /// Per-execution audit during an active agent session may still be loaded
 /// by [AgentService]; this service covers global / settings / audit view.
 abstract class AuditService {

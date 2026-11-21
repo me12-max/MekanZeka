@@ -10,8 +10,8 @@ import 'workspace_service.dart';
 
 /// Typed service access — no dynamic / string-key lookups.
 ///
-/// Composition root: [AetherApplication]. UI layers reach Rust only through
-/// these boundaries; they must not import [AetherApi] directly.
+/// Composition root: [MekanApplication]. UI layers reach Rust only through
+/// these boundaries; they must not import [MekanApi] directly.
 class ServiceLocator {
   const ServiceLocator({
     required this.workspace,

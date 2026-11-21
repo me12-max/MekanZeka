@@ -1,6 +1,6 @@
 //! Niyet (intent) tabanlı planlama.
 //!
-//! `aetheros-intent` boru hattını (niyet → gereksinim → doğrulama → görev
+//! `mekanzeka-intent` boru hattını (niyet → gereksinim → doğrulama → görev
 //! grafı) çalıştırır ve topolojik sıradaki görevleri `AgentPlan` adımlarına
 //! çevirir. Deterministiktir (aynı graf → aynı sıra) ve `Constraints`
 //! (alan listeleri, derinlik, paralellik) burada uygulanır.
@@ -9,7 +9,7 @@
 //! `tool_call` taşımaz. Hiçbir araç, Governor/Capability/Approval hattını
 //! atlayarak çağrılamaz.
 
-use aetheros_intent::{Constraints, IntentError, IntentPipeline};
+use mekanzeka_intent::{Constraints, IntentError, IntentPipeline};
 
 use crate::agents::plans::{AgentPlan, AgentPlanStep};
 

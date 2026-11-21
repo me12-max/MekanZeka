@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../state/problems_state.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 
 /// "Problems" paneli: hatalar önce, sonra uyarılar; dokununca dosyayı açıp
 /// satıra gider. Veri `ProblemsState`ten gelir (yerleşik denetim + varsa LSP).
-class AetherProblemsList extends StatelessWidget {
-  const AetherProblemsList({
+class MekanProblemsList extends StatelessWidget {
+  const MekanProblemsList({
     super.key,
     required this.problems,
     required this.onOpen,
@@ -29,7 +29,7 @@ class AetherProblemsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final items = [...problems.items]..sort((a, b) {
         final r = _rank(a.severity).compareTo(_rank(b.severity));
         if (r != 0) return r;
@@ -38,20 +38,20 @@ class AetherProblemsList extends StatelessWidget {
       });
     if (items.isEmpty) {
       return Padding(
-        padding: const EdgeInsets.all(AetherSpacing.sm),
+        padding: const EdgeInsets.all(MekanSpacing.sm),
         child: Text(
           context.l10n.noProblemsInOpenFiles,
-          style: AetherTypography.uiBody.copyWith(color: t.textSecondary),
+          style: MekanTypography.uiBody.copyWith(color: t.textSecondary),
         ),
       );
     }
     final isLight = Theme.of(context).brightness == Brightness.light;
     Color colorOf(ProblemSeverity s) => switch (s) {
           ProblemSeverity.error =>
-            isLight ? AetherLightStatus.danger : AetherStatus.danger,
+            isLight ? MekanLightStatus.danger : MekanStatus.danger,
           ProblemSeverity.warning =>
-            isLight ? AetherLightStatus.warning : AetherStatus.warning,
-          _ => isLight ? AetherLightStatus.info : AetherStatus.info,
+            isLight ? MekanLightStatus.warning : MekanStatus.warning,
+          _ => isLight ? MekanLightStatus.info : MekanStatus.info,
         };
     IconData iconOf(ProblemSeverity s) => switch (s) {
           ProblemSeverity.error => Icons.error_outline,
@@ -73,7 +73,7 @@ class AetherProblemsList extends StatelessWidget {
           onTap: p.path == null ? null : () => onOpen(p),
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: AetherSpacing.sm,
+              horizontal: MekanSpacing.sm,
               vertical: 6,
             ),
             child: Row(
@@ -89,14 +89,14 @@ class AetherProblemsList extends StatelessWidget {
                         p.message,
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
-                        style: AetherTypography.uiBody
+                        style: MekanTypography.uiBody
                             .copyWith(color: t.textPrimary),
                       ),
                       Text(
                         p.source == null ? where : '$where · ${p.source}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AetherTypography.uiCaption
+                        style: MekanTypography.uiCaption
                             .copyWith(color: t.textTertiary),
                       ),
                     ],
@@ -124,8 +124,8 @@ class AetherProblemsList extends StatelessWidget {
 
 /// Mobil düzende alt panel/durum çubuğu yoktur; sorun varsa editörün altında
 /// ince bir şerit gösterilir. Dokununca sorun listesi alttan açılır.
-class AetherProblemsBar extends StatelessWidget {
-  const AetherProblemsBar({
+class MekanProblemsBar extends StatelessWidget {
+  const MekanProblemsBar({
     super.key,
     required this.problems,
     required this.onTap,
@@ -139,17 +139,17 @@ class AetherProblemsBar extends StatelessWidget {
     final errors = problems.errorCount;
     final warnings = problems.warningCount;
     if (errors + warnings == 0) return const SizedBox.shrink();
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
-    final danger = isLight ? AetherLightStatus.danger : AetherStatus.danger;
-    final warning = isLight ? AetherLightStatus.warning : AetherStatus.warning;
+    final danger = isLight ? MekanLightStatus.danger : MekanStatus.danger;
+    final warning = isLight ? MekanLightStatus.warning : MekanStatus.warning;
     return Material(
       color: t.chrome,
       child: InkWell(
         onTap: onTap,
         child: Container(
           height: 32,
-          padding: const EdgeInsets.symmetric(horizontal: AetherSpacing.sm),
+          padding: const EdgeInsets.symmetric(horizontal: MekanSpacing.sm),
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: t.border)),
           ),
@@ -157,16 +157,16 @@ class AetherProblemsBar extends StatelessWidget {
             children: [
               Icon(Icons.error_outline, size: 16, color: danger),
               const SizedBox(width: 4),
-              Text('$errors', style: AetherTypography.uiCaption),
+              Text('$errors', style: MekanTypography.uiCaption),
               const SizedBox(width: 12),
               Icon(Icons.warning_amber_rounded, size: 16, color: warning),
               const SizedBox(width: 4),
-              Text('$warnings', style: AetherTypography.uiCaption),
+              Text('$warnings', style: MekanTypography.uiCaption),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   context.l10n.showProblems,
-                  style: AetherTypography.uiCaption
+                  style: MekanTypography.uiCaption
                       .copyWith(color: t.textSecondary),
                 ),
               ),

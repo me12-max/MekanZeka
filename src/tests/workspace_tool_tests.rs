@@ -20,13 +20,13 @@ fn a(items: &[&str]) -> Vec<String> {
     items.iter().map(|s| s.to_string()).collect()
 }
 
-fn ws() -> (tempfile::TempDir, Arc<aetheros_workspace::Workspace>) {
+fn ws() -> (tempfile::TempDir, Arc<mekanzeka_workspace::Workspace>) {
     let dir = tempfile::tempdir().unwrap();
-    let w = Arc::new(aetheros_workspace::Workspace::open(dir.path()).unwrap());
+    let w = Arc::new(mekanzeka_workspace::Workspace::open(dir.path()).unwrap());
     (dir, w)
 }
 
-fn tool(w: &Arc<aetheros_workspace::Workspace>, k: WorkspaceToolKind) -> Arc<dyn AgentTool> {
+fn tool(w: &Arc<mekanzeka_workspace::Workspace>, k: WorkspaceToolKind) -> Arc<dyn AgentTool> {
     Arc::new(WorkspaceAgentTool::new(w.clone(), k))
 }
 
@@ -129,11 +129,11 @@ async fn git_commit_rejects_an_empty_message_before_touching_git() {
 
 #[tokio::test]
 async fn git_stage_then_commit_round_trip_through_the_tools() {
-    if !aetheros_workspace::cli_available() {
+    if !mekanzeka_workspace::cli_available() {
         return; // git yoksa (ör. asgari ortam) atla
     }
     let (d, w) = ws();
-    aetheros_workspace::default_backend()
+    mekanzeka_workspace::default_backend()
         .init(d.path())
         .unwrap();
     std::fs::write(d.path().join("a.txt"), "merhaba\n").unwrap();

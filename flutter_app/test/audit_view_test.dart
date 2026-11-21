@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/src/rust/api/aetheros.dart' as rust;
-import 'package:aetheros_app/ui/views/audit/audit_view.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/src/rust/api/mekanzeka.dart' as rust;
+import 'package:mekanzeka_app/ui/views/audit/audit_view.dart';
 
 rust.AuditEvent _ev(String id, String kind, String summary, int ms) =>
     rust.AuditEvent(

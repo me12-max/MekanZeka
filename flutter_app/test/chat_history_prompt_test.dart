@@ -1,4 +1,4 @@
-import 'package:aetheros_app/features/agent/presentation/ai_chat_screen.dart';
+import 'package:mekanzeka_app/features/agent/presentation/ai_chat_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

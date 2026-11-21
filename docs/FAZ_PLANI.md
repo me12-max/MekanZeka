@@ -1,4 +1,4 @@
-# Yoza / AetherOS — Faz Planı
+# Yoza / MekanZeka — Faz Planı
 
 Hedef: Cursor ve benzerlerine rakip, **mobil öncelikli** (sonra tablet, desktop) yönetilen (governed) kodlama agent'ı.
 Farklılaştırıcı: capability → risk → onay → audit hattı (bkz. `ROADMAP.md`).
@@ -45,14 +45,14 @@ Faz dışına taşınanlar: `workspace_get_diagnostics` köprüsü → Faz 5 (LS
 - **Faz dışı (Park):** streaming yanıt (Rust provider akışı gerekir → Faz 2'ye geri/ayrı Rust işi).
 
 ## Faz 4 — Editör + intent  ✔ 4a–4f tamam
-- **4a Intent crate (yapıldı):** `aetheros-intent` v0.4 (petek-intent) yerleştirildi. Termux'ta 74+59 test yeşil, clippy temiz.
+- **4a Intent crate (yapıldı):** `mekanzeka-intent` v0.4 (petek-intent) yerleştirildi. Termux'ta 74+59 test yeşil, clippy temiz.
   Değişiklikler: `reqwest`/`EvrenLlm`/örnekler çıkarıldı (Docker `--locked` + "intent ağa çıkmaz" garantisi); edition 2021 (doğrulanan).
 - **4b Niyet yönlendirmesi (yapıldı):** `agents/planning/intent_advice.rs` — otonom döngüde planlayıcı prompt'una hedef kontrol
   listesi + zorunlu kısıtlar + risk/belirsizlik notu eklenir. Yalnızca ipucu; yetki vermez, bloklamaz, hatada hedef aynen gider.
   Özgün hedef onay/denetim kayıtlarında değişmez.
 - **4c Planlayıcı kuralları (yapıldı):** workspace_* araçları tercih edilir, yorumlayıcılar yasak, "boşaltmak silmek değildir",
   çok parçalı hedefte HER parça bitmeden done denmez (gözlenen: "aktar sonra sil" → sil atlandı).
-- **4d Editör (yapıldı):** `re_editor` tabanlı editör `ui/widgets/aether_code_editor.dart` (mimari testi `editor/` → `ui/` yasağı
+- **4d Editör (yapıldı):** `re_editor` tabanlı editör `ui/widgets/mekan_code_editor.dart` (mimari testi `editor/` → `ui/` yasağı
   nedeniyle taşındı). Düzeltmeler: dil tanıma (`.py/.js/.sh…` renklenmiyordu), `strict-casts` tip hataları, tuş başına tam-metin
   undo yığını yerine editörün kendi geçmişi + debounce'lu belge aktarımı, kaydetmeden önce `flush`, çoklu imleç yalnızca masaüstü.
 - **4e Diff gutter (yapıldı, CI bekliyor):** `lineMarks(before, after)` (`line_diff.dart`) + `editor_area.dart` ana bilgisayarı: agent'ın son geri alınmamış metin değişikliği, editördeki metin agent'ın bıraktığıyla BİREBİR aynıyken kenarda eklenen/değişen/silinen satırları işaretler (kullanıcı düzenlediyse gizlenir). Büyük girdide (n·m > 250k) yanlış işaret yerine boş. İlk sürümde şerit sabit satır yüksekliğiyle çiziliyordu ve APK'da yanlış yere düştü; 4f'de editörün kendi satır geometrisiyle (`CodeLineRenderParagraph.top/height`) ve yerleşime katılmadan (Stack) çiziliyor.
@@ -69,7 +69,7 @@ Dil sunucusu kaydı (mobilde uzak/gömülü strateji), `ProblemsState` beslemesi
   (telefonda dil sunucusu gerekmez): `json` (serde_json, satır/sütunlu), parantezli diller (`rs js jsx ts tsx mjs cjs dart java kt cs swift c h cpp cc hpp go css scss`) ve
   `py` için `()[]{}` dengesi (dize/yorum/regex/şablon/ham dize atlanır). Emin olamadığında (kapanmamış dize) parantez tanılarını SUSTURUR
   (yanlış alarm yok). `Workspace::problems_for(path)` = yerleşik denetim + LSP önbelleği; agent aracı `workspace_get_diagnostics` (tek dosya) da bunu döner.
-  Köprü `workspace_problems(path)` (1 tabanlı konum). Flutter: `WorkspaceService.problems`, `AetherApplication.refreshProblems`
+  Köprü `workspace_problems(path)` (1 tabanlı konum). Flutter: `WorkspaceService.problems`, `MekanApplication.refreshProblems`
   (açma/kaydetme/yeniden yükleme sonrası; kapanan dosyaların satırları sonraki yenilemede atılır), Problems paneli listesi (hata→uyarı sırası,
   dokununca dosyayı açıp satıra gider: `EditorController.reveal`), panel rozeti.
 - **5b (tamam):** ✔ mobil Sorunlar şeridi + alt sayfa; ✔ yazarken (600 ms debounce, kaydetmeden) denetim (`workspace_problems_text`); ✔ editör kenarında sorunlu satır noktaları; ✔ Problems'te "Agent'a düzelttir"; ✔ durum çubuğu sayacı tıklanabilir (masaüstü); ✔ JSON hata mesajları Türkçe. Dalgalı alt çizgi (squiggle) parkta.
@@ -115,4 +115,4 @@ Script/workflow registry kalıcılığı, agent belleği, `AgentManager` kotalar
 - CI notları (Faz 7'ye yakın): GitHub Actions'ta Node 20 kullanımdan kalkıyor (action sürümlerini Node 24 destekli olanlara yükselt); `ubuntu-latest` yeni sürüme taşınacak (`ubuntu-24.04` gibi sabitle).
 - Silme dersi (3f APK testi): `workspace_delete` yalnızca `workspace_mutate` açıkken görünür; kapalıyken agent `terminal rm`'e sapıp başarısız oldu ve yine de "silindi" dedi. Çözüm: gönderim öncesi eksik-yetki penceresi (`capability_hints.dart`) + planlayıcıya "yalnızca listelenen araçlar, başarısız adım = bitmedi" kuralları. Park: başarısız adımdan sonra `done` özetini Rust tarafında doğrulayan bir koruma.
 - Faz 3g (APK testinde silme doğrulandı): Composer'da yazarken gecikmeli "Niyet" kartı (hedef listesi, kısıtlar, risk, belirsizlik); `intent_preview` artık analiz edilebilen her hedef için döner. Netleştirme penceresi yalnızca belirsizlikte çıkar.
-- Park (Faz 4 sonrası): model destekli intent (ProviderRouter, `spawn_blocking`); önce gerçek kullanımda ihtiyaç doğrulansın. Analiz uyarıları (~40 info: const önerileri, aetheros.dart gereksiz cast'ler) toplu temizlik.
+- Park (Faz 4 sonrası): model destekli intent (ProviderRouter, `spawn_blocking`); önce gerçek kullanımda ihtiyaç doğrulansın. Analiz uyarıları (~40 info: const önerileri, mekanzeka.dart gereksiz cast'ler) toplu temizlik.

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/agent/agent_models.dart';
-import 'package:aetheros_app/application/services/agent_audit_format.dart';
-import 'package:aetheros_app/application/services/attachment_naming.dart';
-import 'package:aetheros_app/core/app_error.dart';
+import 'package:mekanzeka_app/agent/agent_models.dart';
+import 'package:mekanzeka_app/application/services/agent_audit_format.dart';
+import 'package:mekanzeka_app/application/services/attachment_naming.dart';
+import 'package:mekanzeka_app/core/app_error.dart';
 
 void main() {
   group('toolPreviewFromAudit', () {

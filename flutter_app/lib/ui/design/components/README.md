@@ -1,4 +1,4 @@
-# AetherOS Components
+# MekanZeka Components
 
 Workbench UI components will live here. Each subfolder owns a single component family.
 
@@ -15,8 +15,8 @@ components/
 └── feedback/
 ```
 
-**Rule:** Components consume **semantic tokens** (`AetherSurfaces`, `AetherInteraction`,
-`AetherAgent`, `AetherGit`, …) — never raw foundation primitives or `ColorScheme` roles
+**Rule:** Components consume **semantic tokens** (`MekanSurfaces`, `MekanInteraction`,
+`MekanAgent`, `MekanGit`, …) — never raw foundation primitives or `ColorScheme` roles
 for domain surfaces.
 
 Scaffold component implementations in a later sprint once the workbench shell lands.

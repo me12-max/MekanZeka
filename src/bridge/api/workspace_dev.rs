@@ -2,7 +2,7 @@
 // bridge/api/workspace_dev.rs
 //
 // Workbench'in geliştirici özellikleri: arama, Git ve dosya izleme.
-// İnce FRB sarmalayıcıları; mantık `aetheros_workspace` içindedir.
+// İnce FRB sarmalayıcıları; mantık `mekanzeka_workspace` içindedir.
 //
 // Güvenlik: yollar `Workspace` tarafında doğrulanır (kök dışına çıkış,
 // `.git` koruması). Burada ek olarak girdi boyutları sınırlanır.
@@ -11,7 +11,7 @@
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Duration;
 
-use aetheros_workspace::{
+use mekanzeka_workspace::{
     GitStatusKind, SearchOptions, WatchEventKind, Workspace, WorkspaceError, WorkspaceWatcher,
 };
 

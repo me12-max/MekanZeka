@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/commands/built_in_commands.dart';
-import 'package:aetheros_app/commands/keybinding.dart';
-import 'package:aetheros_app/commands/keymap.dart';
-import 'package:aetheros_app/ui/shell/aether_workbench.dart';
+import 'package:mekanzeka_app/commands/built_in_commands.dart';
+import 'package:mekanzeka_app/commands/keybinding.dart';
+import 'package:mekanzeka_app/commands/keymap.dart';
+import 'package:mekanzeka_app/ui/shell/mekan_workbench.dart';
 
 void main() {
   Map<ShortcutActivator, VoidCallback> bindings(List<String> ran) =>

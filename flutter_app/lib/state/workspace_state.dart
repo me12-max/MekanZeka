@@ -1,4 +1,4 @@
-/// AetherOS Application State — Workspace / file tree model.
+/// MekanZeka Application State — Workspace / file tree model.
 ///
 /// Flutter UI reads this model; population comes from WorkspaceService → Rust.
 class WorkspaceState {

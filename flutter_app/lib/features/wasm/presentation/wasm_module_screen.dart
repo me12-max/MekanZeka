@@ -13,12 +13,12 @@ import 'package:path_provider/path_provider.dart';
 import '../../../application/service_scope.dart';
 import '../../tasks/presentation/submit_task_screen.dart';
 import '../../../core/app_error.dart';
-import '../../../ui/design/aether_theme.dart';
+import '../../../ui/design/mekan_theme.dart';
 
 import '../../../core/app_log.dart';
 import '../../../core/wasm_inspect.dart';
 import 'register_agent_tool_dialog.dart';
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 import '../../../l10n/app_localizations.dart';
 
 part 'wasm_module_model.dart';
@@ -177,7 +177,7 @@ class _WasmModuleScreenState extends State<WasmModuleScreen> {
   void _copyHash(String hash) {
     Clipboard.setData(ClipboardData(text: hash));
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.wasmHashCopied),
-      backgroundColor: AetherAccent.primary,
+      backgroundColor: MekanAccent.primary,
       duration: Duration(seconds: 1),
     ));
   }
@@ -185,7 +185,7 @@ class _WasmModuleScreenState extends State<WasmModuleScreen> {
   void _showSuccess(WasmModule m) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(context.l10n.moduleUploaded(m.filename, _kb(m.size))),
-      backgroundColor: AetherStatus.success,
+      backgroundColor: MekanStatus.success,
       duration: const Duration(seconds: 3),
     ));
   }
@@ -196,14 +196,14 @@ class _WasmModuleScreenState extends State<WasmModuleScreen> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      backgroundColor: AetherThemeTokens.of(context).canvas,
+      backgroundColor: MekanThemeTokens.of(context).canvas,
       appBar: widget.embedded ? null : AppBar(
-        backgroundColor: AetherThemeTokens.of(context).canvas,
+        backgroundColor: MekanThemeTokens.of(context).canvas,
         title: Text(context.l10n.wasmModulesTitle,
             style: TextStyle()),
         actions: [
           IconButton(
-            icon: const Icon(Icons.help_outline, color: AetherAdaptive.tertiary, size: 20),
+            icon: const Icon(Icons.help_outline, color: MekanAdaptive.tertiary, size: 20),
             onPressed: _showHelp,
           ),
         ],
@@ -216,7 +216,7 @@ class _WasmModuleScreenState extends State<WasmModuleScreen> {
             width: double.infinity,
             child: FilledButton.icon(
               style: FilledButton.styleFrom(
-                backgroundColor: AetherAccent.primary,
+                backgroundColor: MekanAccent.primary,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12)),
@@ -225,7 +225,7 @@ class _WasmModuleScreenState extends State<WasmModuleScreen> {
               icon: _uploading
                   ? SizedBox(width: 18, height: 18,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: AetherThemeTokens.of(context).onAccent))
+                          strokeWidth: 2, color: MekanThemeTokens.of(context).onAccent))
                   : const Icon(Icons.upload_file),
               label: Text(
                 _uploading ? context.l10n.loading : context.l10n.wasmPickFile,
@@ -244,14 +244,14 @@ class _WasmModuleScreenState extends State<WasmModuleScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AetherStatus.danger.withOpacity(0.08),
+                color: MekanStatus.danger.withOpacity(0.08),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                    color: AetherStatus.danger.withOpacity(0.3)),
+                    color: MekanStatus.danger.withOpacity(0.3)),
               ),
               child: Text(_uploadError!,
                   style: const TextStyle(
-                      color: AetherStatus.danger, fontSize: 12)),
+                      color: MekanStatus.danger, fontSize: 12)),
             ),
           ),
 
@@ -260,7 +260,7 @@ class _WasmModuleScreenState extends State<WasmModuleScreen> {
         // ── Modül listesi ────────────────────────────
         Expanded(
           child: _modules.isEmpty
-              ? AetherEmptyView(
+              ? MekanEmptyView(
                   icon: Icons.cloud_upload_outlined,
                   message:
                       context.l10n.noWasmModules,
@@ -340,22 +340,22 @@ class _WasmModuleScreenState extends State<WasmModuleScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        backgroundColor: AetherThemeTokens.of(context).panel,
+        backgroundColor: MekanThemeTokens.of(context).panel,
         title: Text(context.l10n.wasmDeleteModule,
             style: TextStyle()),
         content: Text(
           context.l10n.deleteModuleConfirm(m.filename),
-          style: const TextStyle(color: AetherAdaptive.secondary),
+          style: const TextStyle(color: MekanAdaptive.secondary),
         ),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
               child: Text(context.l10n.cancel,
-                  style: TextStyle(color: AetherAdaptive.tertiary))),
+                  style: TextStyle(color: MekanAdaptive.tertiary))),
           TextButton(
               onPressed: () => Navigator.pop(context, true),
               child: Text(context.l10n.delete,
-                  style: TextStyle(color: AetherStatus.danger))),
+                  style: TextStyle(color: MekanStatus.danger))),
         ],
       ),
     );
@@ -365,7 +365,7 @@ class _WasmModuleScreenState extends State<WasmModuleScreen> {
   void _showHelp() {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AetherThemeTokens.of(context).panel,
+      backgroundColor: MekanThemeTokens.of(context).panel,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => Padding(
@@ -373,7 +373,7 @@ class _WasmModuleScreenState extends State<WasmModuleScreen> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Container(width: 40, height: 4,
               decoration: BoxDecoration(
-                  color: AetherAdaptive.hairline,
+                  color: MekanAdaptive.hairline,
                   borderRadius: BorderRadius.circular(2))),
           const SizedBox(height: 20),
           Text(context.l10n.wasmUsage,
@@ -391,17 +391,17 @@ class _WasmModuleScreenState extends State<WasmModuleScreen> {
               Container(
                 width: 22, height: 22,
                 decoration: BoxDecoration(
-                  color: AetherAccent.primary.withOpacity(0.2),
+                  color: MekanAccent.primary.withOpacity(0.2),
                   shape: BoxShape.circle,
                 ),
                 child: Center(child: Text(item.$1,
                     style: const TextStyle(
-                        color: AetherAccent.primary, fontSize: 11,
+                        color: MekanAccent.primary, fontSize: 11,
                         fontWeight: FontWeight.bold))),
               ),
               const SizedBox(width: 10),
               Expanded(child: Text(item.$2,
-                  style: const TextStyle(color: AetherAdaptive.secondary, fontSize: 13))),
+                  style: const TextStyle(color: MekanAdaptive.secondary, fontSize: 13))),
             ]),
           )),
           const SizedBox(height: 8),

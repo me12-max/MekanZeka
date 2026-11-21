@@ -11,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../application/service_scope.dart';
 import '../../../core/app_error.dart';
-import '../../../ui/design/aether_theme.dart';
+import '../../../ui/design/mekan_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
 const _backupVersion = 2;
@@ -106,7 +106,7 @@ class PlatformBackupIo extends BackupIo {
   Future<PickedBackup?> pickBackup() async {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
-      allowedExtensions: ['aetheros', 'json'],
+      allowedExtensions: ['mekanzeka', 'json'],
       withData: true,
     );
     final file = result?.files.single;
@@ -128,11 +128,11 @@ class PlatformBackupIo extends BackupIo {
       );
 }
 
-const _kWasmModules = 'aetheros_wasm_modules';
+const _kWasmModules = 'mekanzeka_wasm_modules';
 const _kWat = 'script_editor_wat';
 const _kJson = 'script_editor_json';
 
-/// Portable AetherOS backup. Version 2 is a ZIP container with a JSON manifest
+/// Portable MekanZeka backup. Version 2 is a ZIP container with a JSON manifest
 /// and actual cached WASM binaries. API keys are deliberately excluded.
 class BackupScreen extends StatefulWidget {
   const BackupScreen({super.key, this.io = const PlatformBackupIo()});
@@ -180,8 +180,8 @@ class _BackupScreenState extends State<BackupScreen> {
       }
 
       final manifest = <String, dynamic>{
-        'aetheros_backup_version': _backupVersion,
-        'format': 'aetheros-zip',
+        'mekanzeka_backup_version': _backupVersion,
+        'format': 'mekanzeka-zip',
         'exported_at': DateTime.now().toUtc().toIso8601String(),
         'wasm_modules': modules,
         'script_editor': {
@@ -195,7 +195,7 @@ class _BackupScreenState extends State<BackupScreen> {
       if (bytes.isEmpty) throw StateError('Yedek arşivi oluşturulamadı.');
 
       final ts = DateTime.now();
-      final name = 'aetheros_backup_${ts.year}${_p(ts.month)}${_p(ts.day)}_${_p(ts.hour)}${_p(ts.minute)}.aetheros';
+      final name = 'mekanzeka_backup_${ts.year}${_p(ts.month)}${_p(ts.day)}_${_p(ts.hour)}${_p(ts.minute)}.mekanzeka';
       final path = await widget.io.saveBackup(
         dialogTitle: saveTitle,
         fileName: name,
@@ -242,7 +242,7 @@ class _BackupScreenState extends State<BackupScreen> {
         manifest = jsonDecode(utf8.decode(file.content)) as Map<String, dynamic>;
       }
 
-      final version = (manifest['aetheros_backup_version'] as num?)?.toInt();
+      final version = (manifest['mekanzeka_backup_version'] as num?)?.toInt();
       if (version == null || version < 1 || version > _backupVersion) {
         throw FormatException('Desteklenmeyen yedek sürümü: $version');
       }
@@ -351,11 +351,11 @@ class _BackupScreenState extends State<BackupScreen> {
   @override
   Widget build(BuildContext context) {
 
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
     final success =
-        isLight ? AetherLightStatus.success : AetherStatus.success;
-    final danger = isLight ? AetherLightStatus.danger : AetherStatus.danger;
+        isLight ? MekanLightStatus.success : MekanStatus.success;
+    final danger = isLight ? MekanLightStatus.danger : MekanStatus.danger;
 
     return Scaffold(
       backgroundColor: t.canvas,
@@ -365,7 +365,7 @@ class _BackupScreenState extends State<BackupScreen> {
         elevation: 0,
         title: Text(
           context.l10n.backupTitle,
-          style: AetherTypography.uiSubtitle.copyWith(color: t.textPrimary),
+          style: MekanTypography.uiSubtitle.copyWith(color: t.textPrimary),
         ),
       ),
       body: ListView(
@@ -375,7 +375,7 @@ class _BackupScreenState extends State<BackupScreen> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: t.panel,
-              borderRadius: AetherRadius.cardR,
+              borderRadius: MekanRadius.cardR,
               border: Border.all(color: t.border),
             ),
             child: Column(
@@ -387,7 +387,7 @@ class _BackupScreenState extends State<BackupScreen> {
                     const SizedBox(width: 8),
                     Text(
                       context.l10n.secureBackupTitle,
-                      style: AetherTypography.uiLabel.copyWith(
+                      style: MekanTypography.uiLabel.copyWith(
                         color: t.textPrimary,
                         fontWeight: FontWeight.w600,
                       ),
@@ -397,7 +397,7 @@ class _BackupScreenState extends State<BackupScreen> {
                 const SizedBox(height: 10),
                 Text(
                   context.l10n.backupInfo(context.l10n.backupApiKeysExcluded),
-                  style: AetherTypography.uiBody.copyWith(
+                  style: MekanTypography.uiBody.copyWith(
                     color: t.textSecondary,
                   ),
                 ),
@@ -408,7 +408,7 @@ class _BackupScreenState extends State<BackupScreen> {
           FilledButton.icon(
             onPressed: _busy ? null : _export,
             icon: const Icon(Icons.upload_file),
-            label: Text(_busy ? 'İşleniyor…' : 'Yedek oluştur (.aetheros)'),
+            label: Text(_busy ? 'İşleniyor…' : 'Yedek oluştur (.mekanzeka)'),
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
@@ -420,7 +420,7 @@ class _BackupScreenState extends State<BackupScreen> {
             const SizedBox(height: 16),
             SelectableText(
               _message!,
-              style: AetherTypography.uiBody.copyWith(
+              style: MekanTypography.uiBody.copyWith(
                 color: _error ? danger : success,
               ),
             ),

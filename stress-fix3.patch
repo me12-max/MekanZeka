@@ -1,0 +1,24 @@
+--- a/scripts/stress_test_final.sh
++++ b/scripts/stress_test_final.sh
+@@ -792,8 +792,19 @@
+       -H 'Content-Type: application/json' \
+       -d "{\"wasm_hex\":\"${WASM_HEX}\"}" \
+       "${BASE_URL}/modules")
+-    [[ "$r" == "403" ]] && pass "RBAC operator → POST /modules 403" \
+-      || fail "RBAC operator → POST /modules beklenen 403, alınan $r"
++    # POST /modules, TaskSubmit yetkisiyle korunur (POST /tasks zaten modülü
++    # depoya yazar) → operator izinli, viewer yasak.
++    [[ "$r" == "200" || "$r" == "201" || "$r" == "202" ]] \
++      && pass "RBAC operator → POST /modules izinli (TaskSubmit; HTTP $r)" \
++      || fail "RBAC operator → POST /modules beklenen 2xx, alınan $r"
++
++    r=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
++      -H "Authorization: Bearer ${VIEWER_TOKEN}" \
++      -H 'Content-Type: application/json' \
++      -d "{\"wasm_hex\":\"${WASM_HEX}\"}" \
++      "${BASE_URL}/modules")
++    [[ "$r" == "403" ]] && pass "RBAC viewer → POST /modules 403" \
++      || fail "RBAC viewer → POST /modules beklenen 403, alınan $r"
+ 
+     r=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+       -H "Authorization: Bearer ${ADMIN_TOKEN}" \

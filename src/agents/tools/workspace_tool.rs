@@ -1,12 +1,12 @@
-//! Workspace agent tools — aetheros-workspace v0.5+ köprüsü.
+//! Workspace agent tools — mekanzeka-workspace v0.5+ köprüsü.
 //!
 //! Her instance tek bir `WorkspaceToolKind` taşır; capability / risk / approval
 //! kararı SecurityGovernor hattındadır. Workspace yalnız güvenli primitive uygular.
 
 use std::sync::Arc;
 
-use aetheros_workspace::{Workspace, WorkspaceToolRequest, WorkspaceToolResponse};
 use async_trait::async_trait;
+use mekanzeka_workspace::{Workspace, WorkspaceToolRequest, WorkspaceToolResponse};
 
 use crate::agents::capabilities::AgentCapability;
 use crate::agents::tools::change_journal::{self, ChangeKind};

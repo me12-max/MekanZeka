@@ -15,7 +15,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/features/ai_providers/data/ai_provider_service.dart';
+import 'package:mekanzeka_app/features/ai_providers/data/ai_provider_service.dart';
 
 void main() {
   group('aiProviders (static metadata)', () {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 
 enum UnsavedChangesAction { save, discard, cancel }
 
@@ -27,18 +27,18 @@ class UnsavedChangesDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return AlertDialog(
       backgroundColor: t.popup,
       title: Text(
         context.l10n.unsavedChanges,
-        style: AetherTypography.uiBody.copyWith(
+        style: MekanTypography.uiBody.copyWith(
           color: t.textPrimary,
         ),
       ),
       content: Text(
         context.l10n.unsavedChangesBody(fileName),
-        style: AetherTypography.uiCaption.copyWith(
+        style: MekanTypography.uiCaption.copyWith(
           color: t.textSecondary,
         ),
       ),
@@ -55,7 +55,7 @@ class UnsavedChangesDialog extends StatelessWidget {
           onPressed: () => Navigator.pop(context, UnsavedChangesAction.discard),
           child: Text(
             context.l10n.dontSave,
-            style: TextStyle(color: AetherStatus.danger),
+            style: TextStyle(color: MekanStatus.danger),
           ),
         ),
       ],

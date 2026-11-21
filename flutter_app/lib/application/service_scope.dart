@@ -4,8 +4,8 @@ import 'services/service_locator.dart';
 
 /// Provides [ServiceLocator] to the widget tree (Workbench + legacy screens).
 ///
-/// Installed once in [AetherOSApp]. Feature screens read services via
-/// [ServiceScope.of] instead of importing [AetherApi].
+/// Installed once in [MekanZekaApp]. Feature screens read services via
+/// [ServiceScope.of] instead of importing [MekanApi].
 class ServiceScope extends InheritedWidget {
   const ServiceScope({
     super.key,

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/features/workflows/domain/workflow_validator.dart';
+import 'package:mekanzeka_app/features/workflows/domain/workflow_validator.dart';
 
 void main() {
   test('valid workflow passes structural validation', () {

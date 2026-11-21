@@ -16,7 +16,7 @@ const MAX_NAME_CHARS: usize = 100;
 
 /// Tahmin EDİLEMEYEN tmp adı: pid + süreç içi sayaç + zaman damgası.
 ///
-/// Eski ad (`.ad.aetheros-write-<pid>.tmp`) tahmin edilebilirdi: aynı dizine bu
+/// Eski ad (`.ad.mekanzeka-write-<pid>.tmp`) tahmin edilebilirdi: aynı dizine bu
 /// adla bir symlink bırakılırsa `File::create` onu izler ve içerik symlink'in
 /// gösterdiği DIŞ dosyaya yazılırdı. Ayrıca aynı süreçte iki eşzamanlı yazma
 /// aynı tmp'yi açıp keserek hedef dosyayı bozabilirdi.
@@ -28,7 +28,7 @@ pub(crate) fn unique_tmp_name(name: &str) -> String {
         .map(|d| d.subsec_nanos())
         .unwrap_or(0);
     format!(
-        ".{short}.aetheros-write-{}-{n}-{nanos:08x}.tmp",
+        ".{short}.mekanzeka-write-{}-{n}-{nanos:08x}.tmp",
         std::process::id()
     )
 }
@@ -95,7 +95,7 @@ mod tests {
             .unwrap()
             .filter_map(|e| e.ok())
             .map(|e| e.file_name().to_string_lossy().into_owned())
-            .filter(|n| n.contains(".aetheros-write-"))
+            .filter(|n| n.contains(".mekanzeka-write-"))
             .collect()
     }
 
@@ -148,7 +148,7 @@ mod tests {
 
         let legacy = d
             .path()
-            .join(format!(".a.txt.aetheros-write-{}.tmp", std::process::id()));
+            .join(format!(".a.txt.mekanzeka-write-{}.tmp", std::process::id()));
         symlink(&secret, &legacy).unwrap();
 
         atomic_write(&d.path().join("a.txt"), b"YENI").unwrap();

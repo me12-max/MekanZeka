@@ -44,7 +44,7 @@ ignore = true
 # Aynı crate'in birden çok sürümü: bilgilendirici (WASM/FRB ağaçları buna yol açar).
 multiple-versions = "warn"
 wildcards = "deny"
-allow-wildcard-paths = true # `path = "…"` bağımlılıkları (aetheros-*) için
+allow-wildcard-paths = true # `path = "…"` bağımlılıkları (mekanzeka-*) için
 deny = [
     # Güvenlik sınırı: sistem OpenSSL'ine bağlanma (Android/Termux derlemesi
     # zorlaşır, sürüm kayması riski). rustls tercih edilir.

@@ -1,21 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/commands/command.dart';
-import 'package:aetheros_app/commands/command_context.dart';
-import 'package:aetheros_app/commands/command_executor.dart';
-import 'package:aetheros_app/commands/command_registry.dart';
-import 'package:aetheros_app/commands/built_in_commands.dart';
-import 'package:aetheros_app/application/services/service_locator.dart';
-import 'package:aetheros_app/application/services/stub_workspace_service.dart';
-import 'package:aetheros_app/application/services/git_service.dart';
-import 'package:aetheros_app/application/services/agent_service.dart';
-import 'package:aetheros_app/application/services/terminal_service.dart';
-import 'package:aetheros_app/application/services/task_service.dart';
-import 'package:aetheros_app/application/services/workflow_service.dart';
-import 'package:aetheros_app/application/services/audit_service.dart';
-import 'package:aetheros_app/application/services/remote_service.dart';
-import 'package:aetheros_app/application/services/wasm_service.dart';
-import 'package:aetheros_app/state/app_state.dart';
+import 'package:mekanzeka_app/commands/command.dart';
+import 'package:mekanzeka_app/commands/command_context.dart';
+import 'package:mekanzeka_app/commands/command_executor.dart';
+import 'package:mekanzeka_app/commands/command_registry.dart';
+import 'package:mekanzeka_app/commands/built_in_commands.dart';
+import 'package:mekanzeka_app/application/services/service_locator.dart';
+import 'package:mekanzeka_app/application/services/stub_workspace_service.dart';
+import 'package:mekanzeka_app/application/services/git_service.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart';
+import 'package:mekanzeka_app/application/services/terminal_service.dart';
+import 'package:mekanzeka_app/application/services/task_service.dart';
+import 'package:mekanzeka_app/application/services/workflow_service.dart';
+import 'package:mekanzeka_app/application/services/audit_service.dart';
+import 'package:mekanzeka_app/application/services/remote_service.dart';
+import 'package:mekanzeka_app/application/services/wasm_service.dart';
+import 'package:mekanzeka_app/state/app_state.dart';
 
 void main() {
   late CommandRegistry registry;

@@ -1,20 +1,20 @@
 [package]
-name = "aetheros"
+name = "mekanzeka"
 version = "0.1.0"
 edition = "2024"
 # MSRV (en düşük desteklenen Rust). 1.88: edition 2024 + `if let … && let …` zincirleri.
 # Doğrulama: ci.yml `msrv` işi; tutarlılık: src/tests/toolchain_sync_tests.rs.
 rust-version = "1.88"
 license = "Apache-2.0"
-authors = ["AetherOS"]
+authors = ["MekanZeka"]
 description = "Production-grade async runtime orchestration system"
-# crates.io'ya yayımlanmaz: cargo-deny `wildcard` kuralı path bağımlılıklarını (aetheros-*)
+# crates.io'ya yayımlanmaz: cargo-deny `wildcard` kuralı path bağımlılıklarını (mekanzeka-*)
 # ancak yayımlanmayan paketlerde serbest bırakır.
 publish = false
 
 # ── Workspace ─────────────────────────────────────────────
-# aetheros-terminal path-dependency olarak zaten kök dizinde; [workspace]
-# bildirimi onu otomatik üye yapar, böylece `cargo test -p aetheros-terminal`
+# mekanzeka-terminal path-dependency olarak zaten kök dizinde; [workspace]
+# bildirimi onu otomatik üye yapar, böylece `cargo test -p mekanzeka-terminal`
 # çalışır (workspace YOKKEN kendi testleri hiçbir yerde koşmuyordu).
 # tools/context_builder kendi Cargo.lock'una sahip bağımsız bir araç:
 # dışlanmazsa içinde `cargo build` "workspace'e ait değil" hatası verir.
@@ -41,21 +41,21 @@ default          = ["backend-wasmtime"]
 backend-wasmtime = ["dep:wasmtime"]
 backend-wasmi    = ["dep:wasmi"]
 # Gömülü git (libgit2): Android/iOS'ta `git` programı olmadan Git paneli. Bkz. workspace_core.
-embedded-git     = ["aetheros-workspace/libgit2"]
+embedded-git     = ["mekanzeka-workspace/libgit2"]
 
 # ── Library (Flutter FFI / cdylib) ────────────────────────
 # Flutter, .so (Android) veya .dylib (iOS/macOS) olarak yükler.
 # staticlib: iOS static linking için.
 [lib]
-name        = "aetheros"
+name        = "mekanzeka"
 # cdylib    → Android JNI (.so)
 # staticlib → iOS / static linking
-# rlib      → yerel binary build için (src/main.rs → use aetheros::...)
+# rlib      → yerel binary build için (src/main.rs → use mekanzeka::...)
 crate-type  = ["cdylib", "staticlib", "rlib"]
 
 # ── Binary (sunucu) ───────────────────────────────────────
 [[bin]]
-name = "aetheros"
+name = "mekanzeka"
 path = "src/main.rs"
 
 # ── Benchmark ────────────────────────────────────────────
@@ -65,14 +65,14 @@ harness = false
 
 # ── Dependencies ─────────────────────────────────────────
 [dependencies]
-# V10 Faz 1: terminal execution layer (bkz. aetheros-terminal/README.md).
+# V10 Faz 1: terminal execution layer (bkz. mekanzeka-terminal/README.md).
 # Bilerek ayrı bir crate — PTY/session iç detayları AgentTool arayüzünü
 # kirletmesin diye; entegrasyon src/agents/tools/terminal_tool.rs'te.
-aetheros-terminal = { path = "aetheros-terminal" }
+mekanzeka-terminal = { path = "mekanzeka-terminal" }
 # Dosya/arama/git primitifleri; agent entegrasyonu src/agents/workspace_tool.rs
-aetheros-workspace = { path = "workspace_core", features = ["watcher"] }
+mekanzeka-workspace = { path = "workspace_core", features = ["watcher"] }
 # Niyet → gereksinim → görev grafı derleyicisi (agents::planning::intent_plan).
-aetheros-intent = { path = "aetheros-intent" }
+mekanzeka-intent = { path = "mekanzeka-intent" }
 tokio       = { version = "1", features = ["full", "signal"] }
 
 # ── WASM backend — sadece biri aktif olmalı ───────────────
@@ -148,7 +148,7 @@ strip       = true
 # 20-40+ dakika sürebiliyor; bu profil onun yerine ~release hızında
 # çalışan ama çok daha hızlı derlenen bir binary verir.
 #   cargo build --profile release-fast --no-default-features --features backend-wasmi
-#   ./target/release-fast/aetheros
+#   ./target/release-fast/mekanzeka
 [profile.release-fast]
 inherits      = "release"
 lto           = false

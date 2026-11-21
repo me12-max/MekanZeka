@@ -1,6 +1,6 @@
-// AetherOS — Task Center (AOS-UI-06)
+// MekanZeka — Task Center (AOS-UI-06)
 // Task list via TaskService.
-// Surfaces resolve via Theme / AetherThemeTokens (light default).
+// Surfaces resolve via Theme / MekanThemeTokens (light default).
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,15 +11,15 @@ import '../../../core/lifecycle_poller.dart';
 import '../../../state/bulk.dart';
 import '../../../state/list_query.dart';
 import '../../../state/list_tools.dart';
-import '../../../ui/widgets/aether_bulk_bar.dart';
-import '../../../ui/widgets/aether_list_header.dart';
+import '../../../ui/widgets/mekan_bulk_bar.dart';
+import '../../../ui/widgets/mekan_list_header.dart';
 import '../../../ui/widgets/load_error_banner.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
-import '../../../ui/design/aether_theme.dart';
+import '../../../src/rust/api/mekanzeka.dart' as rust;
+import '../../../ui/design/mekan_theme.dart';
 import '../domain/task_state.dart';
 import 'submit_task_screen.dart';
 
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 import '../../../l10n/app_localizations.dart';
 /// Süzgeçler: Tümü / Aktif / Onay bekleyen / Tamamlanan / Hata
 
@@ -140,7 +140,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
       _tasks.where((t) => f.matches(t.state)).length;
 
   Future<void> _retry(rust.TaskStatusResponse task) async {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     try {
       final newTaskId = await ServiceScope.of(context).task.resubmit(task.taskId);
       if (!mounted) return;
@@ -160,14 +160,14 @@ class _TaskListScreenState extends State<TaskListScreen> {
         SnackBar(
           content: Text(context.l10n.retryFailed(reportError(e, st, where: 'Görev yeniden deneme', l10n: context.l10n))),
           backgroundColor:
-              isLight ? AetherLightStatus.danger : AetherStatus.danger,
+              isLight ? MekanLightStatus.danger : MekanStatus.danger,
         ),
       );
     }
   }
 
   Future<void> _cancel(rust.TaskStatusResponse task) async {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -207,7 +207,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
         SnackBar(
           content: Text(context.l10n.cancelFailed(reportError(e, st, where: 'Görev iptali', l10n: context.l10n))),
           backgroundColor:
-              isLight ? AetherLightStatus.danger : AetherStatus.danger,
+              isLight ? MekanLightStatus.danger : MekanStatus.danger,
         ),
       );
     }
@@ -243,7 +243,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
   @override
   Widget build(BuildContext context) {
 
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
 
     return Scaffold(
       backgroundColor: t.canvas,
@@ -255,7 +255,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
           children: [
             Text(
               context.l10n.tasksTitle,
-              style: AetherTypography.uiSubtitle.copyWith(color: t.textPrimary),
+              style: MekanTypography.uiSubtitle.copyWith(color: t.textPrimary),
             ),
             const SizedBox(width: 8),
             _LiveDot(active: !_loading && _error == null, color: t.accent),
@@ -297,7 +297,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           LoadErrorBannerView(banner: _loadError),
-          AetherListHeader(
+          MekanListHeader(
             tools: _tools,
             searchHint: 'Görev ara (ID, durum, hata)',
             filters: [
@@ -312,7 +312,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Expanded(child: _body(t)),
-                  AetherBulkBar(
+                  MekanBulkBar(
                     selection: _tools.selection,
                     visibleIds: [for (final x in _filtered) x.taskId],
                     actions: _bulkActions(),
@@ -326,13 +326,13 @@ class _TaskListScreenState extends State<TaskListScreen> {
     );
   }
 
-  Widget _body(AetherThemeTokens t) {
+  Widget _body(MekanThemeTokens t) {
     if (_loading && _tasks.isEmpty) {
-      return const AetherLoadingView();
+      return const MekanLoadingView();
     }
 
     if (_error != null && _tasks.isEmpty) {
-      return AetherErrorView(
+      return MekanErrorView(
         title: context.l10n.tasksLoadFailed,
         message: _error!,
         onRetry: _load,
@@ -341,7 +341,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
 
     if (_filtered.isEmpty) {
       final all = _tools.query.isDefault;
-      return AetherEmptyView(
+      return MekanEmptyView(
         message: all
             ? 'Henüz görev yok'
             : 'Bu süzgece uyan görev yok',
@@ -358,7 +358,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
         itemCount: _filtered.length,
         separatorBuilder: (_, __) => const SizedBox(height: 8),
-        itemBuilder: (ctx, i) => AetherSelectable(
+        itemBuilder: (ctx, i) => MekanSelectable(
           id: _filtered[i].taskId,
           selection: _tools.selection,
           child: _TaskCard(

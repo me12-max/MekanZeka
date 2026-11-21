@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../application/application.dart';
 import '../../state/app_state.dart';
 
-/// Riverpod `select` benzeri, mevcut [AetherApplication] üzerinde çalışır.
+/// Riverpod `select` benzeri, mevcut [MekanApplication] üzerinde çalışır.
 ///
 /// [selector] ile seçilen değer değişmediği sürece [builder] yeniden çalışmaz.
 /// Seçilen değer `==` ile karşılaştırılır; AppState dilimleri değişmez
@@ -13,7 +13,7 @@ import '../../state/app_state.dart';
 /// AppStateSelector<(GitState, ProblemsState)>(
 ///   app: app,
 ///   selector: (s) => (s.git, s.problems),
-///   builder: (context, state) => AetherStatusBar(state: state),
+///   builder: (context, state) => MekanStatusBar(state: state),
 /// )
 /// ```
 ///
@@ -21,7 +21,7 @@ import '../../state/app_state.dart';
 /// yeniden çizileceği seçiciyle sınırlanır. Bu yüzden seçici, builder'ın
 /// okuduğu tüm dilimleri kapsamalıdır.
 ///
-/// [watchRevision] true ise, `AetherApplication.touch()` (ör. editör "dirty"
+/// [watchRevision] true ise, `MekanApplication.touch()` (ör. editör "dirty"
 /// göstergesi) da yeniden çizimi tetikler.
 class AppStateSelector<T> extends StatefulWidget {
   const AppStateSelector({
@@ -32,7 +32,7 @@ class AppStateSelector<T> extends StatefulWidget {
     this.watchRevision = false,
   });
 
-  final AetherApplication app;
+  final MekanApplication app;
   final T Function(AppState state) selector;
   final Widget Function(BuildContext context, AppState state) builder;
   final bool watchRevision;

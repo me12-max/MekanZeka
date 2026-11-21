@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:aetheros_app/agent/fix_prompt.dart';
-import 'package:aetheros_app/application/application.dart';
-import 'package:aetheros_app/application/services/agent_service.dart';
-import 'package:aetheros_app/application/services/git_service.dart';
-import 'package:aetheros_app/application/services/stub_workspace_service.dart';
-import 'package:aetheros_app/application/services/terminal_service.dart';
-import 'package:aetheros_app/editor/editor_controller.dart';
-import 'package:aetheros_app/editor/editor_document.dart';
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/state/problems_state.dart';
-import 'package:aetheros_app/ui/shell/editor_area.dart';
-import 'package:aetheros_app/ui/shell/problems_list.dart';
-import 'package:aetheros_app/ui/widgets/aether_code_editor.dart';
+import 'package:mekanzeka_app/agent/fix_prompt.dart';
+import 'package:mekanzeka_app/application/application.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart';
+import 'package:mekanzeka_app/application/services/git_service.dart';
+import 'package:mekanzeka_app/application/services/stub_workspace_service.dart';
+import 'package:mekanzeka_app/application/services/terminal_service.dart';
+import 'package:mekanzeka_app/editor/editor_controller.dart';
+import 'package:mekanzeka_app/editor/editor_document.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/state/problems_state.dart';
+import 'package:mekanzeka_app/ui/shell/editor_area.dart';
+import 'package:mekanzeka_app/ui/shell/problems_list.dart';
+import 'package:mekanzeka_app/ui/widgets/mekan_code_editor.dart';
 
 class _Ws extends StubWorkspaceService {
   List<ProblemItem> next = [];
@@ -40,17 +40,17 @@ ProblemItem _p(String path, ProblemSeverity s, String msg, {int line = 1}) =>
       path: path,
       line: line,
       column: 1,
-      source: 'aether-lint',
+      source: 'mekan-lint',
     );
 
 void main() {
   group('Application.refreshProblems', () {
     late _Ws ws;
-    late AetherApplication app;
+    late MekanApplication app;
 
     setUp(() {
       ws = _Ws();
-      app = AetherApplication(
+      app = MekanApplication(
         workspace: ws,
         git: StubGitService(),
         agent: StubAgentService(),
@@ -105,7 +105,7 @@ void main() {
       ws.next = [_p('lib/main.dart', ProblemSeverity.error, 'x')];
       await app.refreshProblems('lib/main.dart');
       final failing = _FailingWs();
-      final app2 = AetherApplication(
+      final app2 = MekanApplication(
         workspace: failing,
         git: StubGitService(),
         agent: StubAgentService(),
@@ -119,7 +119,7 @@ void main() {
     });
   });
 
-  group('AetherProblemsList', () {
+  group('MekanProblemsList', () {
     Widget host(Widget child) =>
         MaterialApp(
         locale: const Locale('tr'),
@@ -128,7 +128,7 @@ void main() {
         home: Scaffold(body: SizedBox(height: 400, child: child)));
 
     testWidgets('boşken açıklayıcı metin gösterir', (tester) async {
-      await tester.pumpWidget(host(AetherProblemsList(
+      await tester.pumpWidget(host(MekanProblemsList(
         problems: const ProblemsState(),
         onOpen: (_) {},
       )));
@@ -138,7 +138,7 @@ void main() {
     testWidgets('hatalar uyarılardan önce sıralanır ve dokununca açılır',
         (tester) async {
       ProblemItem? opened;
-      await tester.pumpWidget(host(AetherProblemsList(
+      await tester.pumpWidget(host(MekanProblemsList(
         problems: ProblemsState(items: [
           _p('b.rs', ProblemSeverity.warning, 'uyarı', line: 2),
           _p('a.rs', ProblemSeverity.error, 'hata', line: 7),
@@ -155,7 +155,7 @@ void main() {
     });
   });
 
-  group('AetherProblemsBar', () {
+  group('MekanProblemsBar', () {
     Widget host(Widget child) => MaterialApp(
         locale: const Locale('tr'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -164,7 +164,7 @@ void main() {
 
     testWidgets('sorun yoksa görünmez', (tester) async {
       await tester.pumpWidget(host(
-        AetherProblemsBar(problems: const ProblemsState(), onTap: () {}),
+        MekanProblemsBar(problems: const ProblemsState(), onTap: () {}),
       ));
       expect(find.text('Sorunları göster'), findsNothing);
     });
@@ -173,7 +173,7 @@ void main() {
         (tester) async {
       var taps = 0;
       await tester.pumpWidget(host(
-        AetherProblemsBar(
+        MekanProblemsBar(
           problems: ProblemsState(items: [
             _p('a.rs', ProblemSeverity.error, 'e1'),
             _p('a.rs', ProblemSeverity.error, 'e2', line: 3),
@@ -196,7 +196,7 @@ void main() {
       TestWidgetsFlutterBinding.ensureInitialized();
       SharedPreferences.setMockInitialValues({});
       final ws = _Ws();
-      final app = AetherApplication(
+      final app = MekanApplication(
         workspace: ws,
         git: StubGitService(),
         agent: StubAgentService(),
@@ -236,7 +236,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         
             home: Scaffold(
-              body: AetherProblemsList(
+              body: MekanProblemsList(
                 problems: ProblemsState(items: [
                   _p('a.rs', ProblemSeverity.error, 'e'),
                   _p('a.rs', ProblemSeverity.info, 'i', line: 2),

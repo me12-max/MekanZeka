@@ -26,10 +26,10 @@ class _ModuleCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AetherThemeTokens.of(context).panel,
+        color: MekanThemeTokens.of(context).panel,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-            color: AetherAccent.primary.withOpacity(0.2)),
+            color: MekanAccent.primary.withOpacity(0.2)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         // Başlık satırı
@@ -37,11 +37,11 @@ class _ModuleCard extends StatelessWidget {
           Container(
             width: 36, height: 36,
             decoration: BoxDecoration(
-              color: AetherAccent.primary.withOpacity(0.12),
+              color: MekanAccent.primary.withOpacity(0.12),
               borderRadius: BorderRadius.circular(8),
             ),
             child: const Icon(Icons.memory,
-                color: AetherAccent.primary, size: 18),
+                color: MekanAccent.primary, size: 18),
           ),
           const SizedBox(width: 10),
           Expanded(child: Column(
@@ -52,7 +52,7 @@ class _ModuleCard extends StatelessWidget {
                     fontSize: 13),
                 maxLines: 1, overflow: TextOverflow.ellipsis),
             Text(dateStr,
-                style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 11)),
+                style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 11)),
           ])),
           // Sil
           InkWell(
@@ -60,7 +60,7 @@ class _ModuleCard extends StatelessWidget {
             child: const Padding(
               padding: EdgeInsets.all(4),
               child: Icon(Icons.delete_outline,
-                  color: AetherAdaptive.tertiary, size: 18),
+                  color: MekanAdaptive.tertiary, size: 18),
             ),
           ),
         ]),
@@ -72,16 +72,16 @@ class _ModuleCard extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
-              color: AetherAdaptive.faint,
+              color: MekanAdaptive.faint,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AetherAdaptive.wash),
+              border: Border.all(color: MekanAdaptive.wash),
             ),
             child: Row(children: [
               Expanded(
                 child: Text(
                   module.hash,
                   style: const TextStyle(
-                      color: AetherColorPrimitives.teal400,
+                      color: MekanColorPrimitives.teal400,
                       fontFamily: 'monospace',
                       fontSize: 11,
                       letterSpacing: 0.3),
@@ -91,7 +91,7 @@ class _ModuleCard extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               const Icon(Icons.copy,
-                  color: AetherAccent.primary, size: 14),
+                  color: MekanAccent.primary, size: 14),
             ]),
           ),
         ),
@@ -104,7 +104,7 @@ class _ModuleCard extends StatelessWidget {
           IconButton(
             onPressed: onRegisterTool,
             icon: const Icon(Icons.smart_toy_outlined, size: 18),
-            color: AetherAccent.primary,
+            color: MekanAccent.primary,
             tooltip: context.l10n.wasmRegisterAgentTool,
             visualDensity: VisualDensity.compact,
           ),
@@ -115,17 +115,17 @@ class _ModuleCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(
                   horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: AetherAccent.primary.withOpacity(0.15),
+                color: MekanAccent.primary.withOpacity(0.15),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                    color: AetherAccent.primary.withOpacity(0.4)),
+                    color: MekanAccent.primary.withOpacity(0.4)),
               ),
               child: Row(children: [
-                const Icon(Icons.send, color: AetherAccent.primary, size: 13),
+                const Icon(Icons.send, color: MekanAccent.primary, size: 13),
                 const SizedBox(width: 5),
                 Text(context.l10n.submitTask,
                     style: const TextStyle(
-                        color: AetherAccent.primary,
+                        color: MekanAccent.primary,
                         fontSize: 11,
                         fontWeight: FontWeight.bold)),
               ]),
@@ -149,9 +149,9 @@ class _Chip extends StatelessWidget {
   const _Chip({required this.label, required this.icon});
   @override
   Widget build(BuildContext context) => Row(children: [
-    Icon(icon, color: AetherAdaptive.tertiary, size: 12),
+    Icon(icon, color: MekanAdaptive.tertiary, size: 12),
     const SizedBox(width: 4),
     Text(label,
-        style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 11)),
+        style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 11)),
   ]);
 }

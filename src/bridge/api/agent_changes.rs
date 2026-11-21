@@ -12,7 +12,7 @@
 
 use std::sync::Arc;
 
-use aetheros_workspace::{Workspace, WorkspaceToolRequest, WorkspaceToolResponse};
+use mekanzeka_workspace::{Workspace, WorkspaceToolRequest, WorkspaceToolResponse};
 
 use crate::agents::tools::change_journal::{
     self, ChangeKind, ChangeRecord, RevertAction, RevertProbe, plan_revert,

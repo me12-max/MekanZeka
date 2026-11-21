@@ -13,8 +13,8 @@ import '../../../core/app_error.dart';
 import '../../../editor/editor_controller.dart';
 import '../../../editor/editor_document.dart';
 import '../../workflows/domain/workflow_validator.dart';
-import '../../../ui/design/aether_theme.dart';
-import '../../../ui/widgets/aether_code_editor.dart';
+import '../../../ui/design/mekan_theme.dart';
+import '../../../ui/widgets/mekan_code_editor.dart';
 
 // ── Şablonlar ─────────────────────────────────────────────
 
@@ -135,7 +135,7 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen>
       _watEditor.markSaved();
 
       // WasmModuleScreen listesine de ekle
-      const modulesKey = 'aetheros_wasm_modules';
+      const modulesKey = 'mekanzeka_wasm_modules';
       final rawList = p.getStringList(modulesKey) ?? [];
       final alreadyExists = rawList.any((s) {
         try { return (jsonDecode(s) as Map)['hash'] == result.hash; }
@@ -158,7 +158,7 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen>
         content: Text(
           context.l10n.compiledLoaded(result.hash.substring(0, 16), result.size),
         ),
-        backgroundColor: AetherStatus.success,
+        backgroundColor: MekanStatus.success,
         duration: const Duration(seconds: 3),
       ));
 
@@ -179,17 +179,17 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen>
     showDialog<void>(
       context: context,
       builder: (_) => AlertDialog(
-        backgroundColor: AetherThemeTokens.of(context).panel,
+        backgroundColor: MekanThemeTokens.of(context).panel,
         title: Text(context.l10n.templateTitle(t.name), style: const TextStyle(fontSize: 15)),
         content: Text(
           context.l10n.currentContentWillBeReplaced,
-          style: TextStyle(color: AetherAdaptive.secondary),
+          style: TextStyle(color: MekanAdaptive.secondary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(context.l10n.cancel,
-                style: TextStyle(color: AetherAdaptive.tertiary)),
+                style: TextStyle(color: MekanAdaptive.tertiary)),
           ),
           TextButton(
             onPressed: () {
@@ -198,7 +198,7 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen>
               setState(() {});
             },
             child: Text(context.l10n.apply,
-                style: TextStyle(color: AetherAccent.primary)),
+                style: TextStyle(color: MekanAccent.primary)),
           ),
         ],
       ),
@@ -211,7 +211,7 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen>
     Clipboard.setData(ClipboardData(text: editor.document.content));
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(context.l10n.codeCopied),
-      backgroundColor: AetherAccent.primary,
+      backgroundColor: MekanAccent.primary,
       duration: Duration(seconds: 1),
     ));
   }
@@ -228,9 +228,9 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen>
     final templates = isWat ? _watTemplates : _jsonTemplates;
 
     return Scaffold(
-      backgroundColor: AetherThemeTokens.of(context).canvas,
+      backgroundColor: MekanThemeTokens.of(context).canvas,
       appBar: widget.embedded ? null : AppBar(
-        backgroundColor: AetherThemeTokens.of(context).canvas,
+        backgroundColor: MekanThemeTokens.of(context).canvas,
         title: Text(context.l10n.scriptEditor,
             style: TextStyle()),
         actions: [
@@ -242,14 +242,14 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen>
                 width: 18, height: 18,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: AetherAccent.primary,
+                  color: MekanAccent.primary,
                 ),
               ),
             )
           else ...[
             if (_tabs.index == 0)
               IconButton(
-                icon: const Icon(Icons.save_outlined, color: AetherAdaptive.secondary),
+                icon: const Icon(Icons.save_outlined, color: MekanAdaptive.secondary),
                 tooltip: context.l10n.saveWat,
                 onPressed: () async {
                   _watEditor.flush();
@@ -262,7 +262,7 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen>
             IconButton(
               icon: Icon(
                 _tabs.index == 0 ? Icons.play_arrow : Icons.save,
-                color: _saved ? AetherStatus.success : AetherAccent.primary,
+                color: _saved ? MekanStatus.success : MekanAccent.primary,
               ),
               tooltip: _tabs.index == 0 ? 'Derle & Yükle' : 'Workflow JSON kaydet',
               onPressed: _tabs.index == 0 ? _compileAndUpload : _saveJson,
@@ -270,16 +270,16 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen>
           ],
           // Kopyala
           IconButton(
-            icon: const Icon(Icons.copy, color: AetherAdaptive.secondary),
+            icon: const Icon(Icons.copy, color: MekanAdaptive.secondary),
             tooltip: context.l10n.copy,
             onPressed: _copy,
           ),
         ],
         bottom: TabBar(
           controller: _tabs,
-          indicatorColor: AetherAccent.primary,
-          labelColor: AetherAccent.primary,
-          unselectedLabelColor: AetherAdaptive.tertiary,
+          indicatorColor: MekanAccent.primary,
+          labelColor: MekanAccent.primary,
+          unselectedLabelColor: MekanAdaptive.tertiary,
           tabs: const [
             Tab(text: 'WAT  (WebAssembly Text)'),
             Tab(text: 'Workflow JSON'),
@@ -291,20 +291,20 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen>
         if (_compileError != null)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            color: AetherStatus.dangerContainer,
+            color: MekanStatus.dangerContainer,
             child: Row(children: [
               const Icon(Icons.error_outline,
-                  color: AetherStatus.danger, size: 14),
+                  color: MekanStatus.danger, size: 14),
               const SizedBox(width: 8),
               Expanded(child: Text(
                 _compileError!,
                 style: const TextStyle(
-                    color: AetherStatus.danger, fontSize: 11),
+                    color: MekanStatus.danger, fontSize: 11),
               )),
               InkWell(
                 onTap: () => setState(() => _compileError = null),
                 child: const Icon(Icons.close,
-                    color: AetherAdaptive.tertiary, size: 14),
+                    color: MekanAdaptive.tertiary, size: 14),
               ),
             ]),
           ),
@@ -319,14 +319,14 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen>
           child: TabBarView(
             controller: _tabs,
             children: [
-              AetherCodeEditor(
+              MekanCodeEditor(
                 key: const ValueKey('wat-editor'),
                 controller: _watEditor,
                 onDirtyChanged: () {
                   if (mounted) setState(() {});
                 },
               ),
-              AetherCodeEditor(
+              MekanCodeEditor(
                 key: const ValueKey('json-editor'),
                 controller: _jsonEditor,
                 onDirtyChanged: () {

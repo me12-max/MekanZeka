@@ -1,4 +1,4 @@
-/// AetherOS Application State — Git status summary for status bar & SCM view.
+/// MekanZeka Application State — Git status summary for status bar & SCM view.
 class GitState {
   const GitState({
     this.branch,

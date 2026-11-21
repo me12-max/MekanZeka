@@ -11,26 +11,26 @@ class _Hint extends StatelessWidget {
     final commands = env?.builtinCommands ?? const <String>[];
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(AetherSpacing.xl),
+        padding: const EdgeInsets.all(MekanSpacing.xl),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.terminal, size: 52, color: AetherAdaptive.tertiary),
-          const SizedBox(height: AetherSpacing.md),
+          const Icon(Icons.terminal, size: 52, color: MekanAdaptive.tertiary),
+          const SizedBox(height: MekanSpacing.md),
           Text(context.l10n.singleLineCommand,
-              style: TextStyle(color: AetherAdaptive.secondary, fontSize: 16)),
-          const SizedBox(height: AetherSpacing.xs),
+              style: TextStyle(color: MekanAdaptive.secondary, fontSize: 16)),
+          const SizedBox(height: MekanSpacing.xs),
           if (embedded) ...[
             Text(
               context.l10n.builtinCommandsList(commands.join(', ')),
               textAlign: TextAlign.center,
               style:
-                  const TextStyle(color: AetherAdaptive.secondary, fontSize: 12),
+                  const TextStyle(color: MekanAdaptive.secondary, fontSize: 12),
             ),
-            const SizedBox(height: AetherSpacing.sm),
+            const SizedBox(height: MekanSpacing.sm),
           ],
           Text(
             context.l10n.terminalHelpText,
             textAlign: TextAlign.center,
-            style: TextStyle(color: AetherAdaptive.tertiary, fontSize: 12),
+            style: TextStyle(color: MekanAdaptive.tertiary, fontSize: 12),
           ),
         ]),
       ),
@@ -47,17 +47,17 @@ class _EntryView extends StatelessWidget {
     final l10n = context.l10n;
     switch (entry.status) {
       case _Status.running:
-        return (l10n.terminalStatusRunning, AetherAdaptive.secondary);
+        return (l10n.terminalStatusRunning, MekanAdaptive.secondary);
       case _Status.done:
-        return (l10n.terminalStatusDone, AetherStatus.success);
+        return (l10n.terminalStatusDone, MekanStatus.success);
       case _Status.failed:
-        return (l10n.terminalStatusFailed, AetherStatus.danger);
+        return (l10n.terminalStatusFailed, MekanStatus.danger);
       case _Status.denied:
-        return (l10n.terminalStatusDenied, AetherStatus.danger);
+        return (l10n.terminalStatusDenied, MekanStatus.danger);
       case _Status.cancelled:
-        return (l10n.terminalStatusCancelled, AetherStatus.warning);
+        return (l10n.terminalStatusCancelled, MekanStatus.warning);
       case _Status.error:
-        return (l10n.terminalStatusError, AetherStatus.danger);
+        return (l10n.terminalStatusError, MekanStatus.danger);
     }
   }
 
@@ -69,9 +69,9 @@ class _EntryView extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: AetherThemeTokens.of(context).chrome,
+        color: MekanThemeTokens.of(context).chrome,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AetherAdaptive.faint),
+        border: Border.all(color: MekanAdaptive.faint),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
@@ -95,7 +95,7 @@ class _EntryView extends StatelessWidget {
           SelectableText(out,
               style: TextStyle(
                   color: entry.status == _Status.done
-                      ? AetherAdaptive.secondary
+                      ? MekanAdaptive.secondary
                       : color,
                   fontFamily: 'monospace',
                   fontSize: 12,
@@ -103,13 +103,13 @@ class _EntryView extends StatelessWidget {
         ] else if (entry.status == _Status.done) ...[
           const SizedBox(height: 6),
           Text(context.l10n.terminalNoOutput,
-              style: TextStyle(color: AetherAdaptive.tertiary, fontSize: 11)),
+              style: TextStyle(color: MekanAdaptive.tertiary, fontSize: 11)),
         ],
         if (entry.truncated)
           Padding(
             padding: EdgeInsets.only(top: 4),
             child: Text(context.l10n.outputTruncated,
-                style: TextStyle(color: AetherAdaptive.tertiary, fontSize: 11)),
+                style: TextStyle(color: MekanAdaptive.tertiary, fontSize: 11)),
           ),
         if (entry.output.isNotEmpty)
           Align(

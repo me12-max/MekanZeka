@@ -1,8 +1,8 @@
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 
 /// Cluster status, node registration, and runtime metrics.
 ///
-/// UI must not call [AetherApi] for remote/cluster; use this boundary instead.
+/// UI must not call [MekanApi] for remote/cluster; use this boundary instead.
 abstract class RemoteService {
   Future<rust.ClusterStatusResponse> clusterStatus();
 

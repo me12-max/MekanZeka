@@ -1,10 +1,10 @@
 // ============================================================
 // agents/tools/git_builtin.rs
 //
-// `git` komutunun SÜREÇSİZ karşılığı (aetheros-terminal BuiltinCommand).
+// `git` komutunun SÜREÇSİZ karşılığı (mekanzeka-terminal BuiltinCommand).
 //
 // iOS'ta `fork/exec` yok; Android mağaza sürümünde `git` ikilisi yok.
-// Bu işleyici, `aetheros_workspace::GitBackend` (gömülü libgit2 veya CLI)
+// Bu işleyici, `mekanzeka_workspace::GitBackend` (gömülü libgit2 veya CLI)
 // üzerinden `status | log | diff | add | reset | commit` komutlarını sunar.
 //
 // Güvenlik: çağrı zaten `TerminalAgentTool` içinde CommandPolicy (allow/ask/
@@ -15,8 +15,8 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use aetheros_terminal::{BuiltinCommand, BuiltinOutcome, TerminalError};
-use aetheros_workspace::{GitBackend, GitStatusKind, WorkspaceError};
+use mekanzeka_terminal::{BuiltinCommand, BuiltinOutcome, TerminalError};
+use mekanzeka_workspace::{GitBackend, GitStatusKind, WorkspaceError};
 
 pub struct GitBuiltin {
     backend: Arc<dyn GitBackend>,
@@ -33,9 +33,9 @@ impl GitBuiltin {
         }
     }
 
-    /// Platforma uygun arka uç (bkz. `aetheros_workspace::default_backend`).
+    /// Platforma uygun arka uç (bkz. `mekanzeka_workspace::default_backend`).
     pub fn platform() -> Self {
-        Self::new(aetheros_workspace::default_backend())
+        Self::new(mekanzeka_workspace::default_backend())
     }
 
     /// Süreç başlatmanın yasak olduğu kip için (iOS / Android mağaza).
@@ -281,13 +281,13 @@ mod tests {
         fn name(&self) -> &'static str {
             "yok"
         }
-        fn capabilities(&self) -> aetheros_workspace::GitCapabilities {
-            aetheros_workspace::GitCapabilities {
+        fn capabilities(&self) -> mekanzeka_workspace::GitCapabilities {
+            mekanzeka_workspace::GitCapabilities {
                 spawns_process: false,
                 worktrees: false,
             }
         }
-        fn status(&self, _: &Path) -> aetheros_workspace::Result<aetheros_workspace::GitStatus> {
+        fn status(&self, _: &Path) -> mekanzeka_workspace::Result<mekanzeka_workspace::GitStatus> {
             nope!()
         }
         fn diff(
@@ -295,16 +295,16 @@ mod tests {
             _: &Path,
             _: bool,
             _: Option<&str>,
-        ) -> aetheros_workspace::Result<aetheros_workspace::GitDiff> {
+        ) -> mekanzeka_workspace::Result<mekanzeka_workspace::GitDiff> {
             nope!()
         }
-        fn stage(&self, _: &Path, _: &str) -> aetheros_workspace::Result<()> {
+        fn stage(&self, _: &Path, _: &str) -> mekanzeka_workspace::Result<()> {
             nope!()
         }
-        fn unstage(&self, _: &Path, _: &str) -> aetheros_workspace::Result<()> {
+        fn unstage(&self, _: &Path, _: &str) -> mekanzeka_workspace::Result<()> {
             nope!()
         }
-        fn commit(&self, _: &Path, _: &str) -> aetheros_workspace::Result<()> {
+        fn commit(&self, _: &Path, _: &str) -> mekanzeka_workspace::Result<()> {
             nope!()
         }
         fn log(
@@ -312,7 +312,7 @@ mod tests {
             _: &Path,
             _: u32,
             _: Option<&str>,
-        ) -> aetheros_workspace::Result<Vec<aetheros_workspace::GitCommit>> {
+        ) -> mekanzeka_workspace::Result<Vec<mekanzeka_workspace::GitCommit>> {
             nope!()
         }
         fn blame(
@@ -321,13 +321,13 @@ mod tests {
             _: &str,
             _: Option<u32>,
             _: Option<u32>,
-        ) -> aetheros_workspace::Result<Vec<aetheros_workspace::GitBlameLine>> {
+        ) -> mekanzeka_workspace::Result<Vec<mekanzeka_workspace::GitBlameLine>> {
             nope!()
         }
         fn worktree_list(
             &self,
             _: &Path,
-        ) -> aetheros_workspace::Result<Vec<aetheros_workspace::GitWorktree>> {
+        ) -> mekanzeka_workspace::Result<Vec<mekanzeka_workspace::GitWorktree>> {
             nope!()
         }
         fn worktree_add(
@@ -336,10 +336,10 @@ mod tests {
             _: &Path,
             _: Option<&str>,
             _: bool,
-        ) -> aetheros_workspace::Result<aetheros_workspace::GitWorktree> {
+        ) -> mekanzeka_workspace::Result<mekanzeka_workspace::GitWorktree> {
             nope!()
         }
-        fn worktree_remove(&self, _: &Path, _: &Path, _: bool) -> aetheros_workspace::Result<()> {
+        fn worktree_remove(&self, _: &Path, _: &Path, _: bool) -> mekanzeka_workspace::Result<()> {
             nope!()
         }
     }
@@ -393,7 +393,7 @@ mod tests {
 
     #[tokio::test]
     async fn embedded_mode_never_spawns_cli_git() {
-        let git = GitBuiltin::new(Arc::new(aetheros_workspace::CliGit)).without_spawning();
+        let git = GitBuiltin::new(Arc::new(mekanzeka_workspace::CliGit)).without_spawning();
         let r = git
             .run(&a(&["status"]), Some(Path::new(".")))
             .await

@@ -1,5 +1,5 @@
-import 'package:aetheros_app/editor/editor_document.dart';
-import 'package:aetheros_app/features/settings/presentation/backup_screen.dart';
+import 'package:mekanzeka_app/editor/editor_document.dart';
+import 'package:mekanzeka_app/features/settings/presentation/backup_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

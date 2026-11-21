@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/editor/editor_capabilities.dart';
+import 'package:mekanzeka_app/editor/editor_capabilities.dart';
 
 void main() {
   group('EditorCapabilities.resolve', () {

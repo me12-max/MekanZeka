@@ -1,5 +1,5 @@
 // ============================================================
-// AetherOS — Auth service (Google + GitHub + Guest)
+// MekanZeka — Auth service (Google + GitHub + Guest)
 //
 // - Profile metadata → SharedPreferences
 // - Tokens / id tokens → flutter_secure_storage only
@@ -27,7 +27,7 @@ import '../domain/auth_user.dart';
 /// Example:
 ///   flutter run \
 ///     --dart-define=GITHUB_OAUTH_CLIENT_ID=Iv1.xxx \
-///     --dart-define=GITHUB_OAUTH_REDIRECT_URI=com.aetheros.app://oauth/callback
+///     --dart-define=GITHUB_OAUTH_REDIRECT_URI=com.mekanzeka.app://oauth/callback
 class AuthConfig {
   /// GitHub OAuth App client id (public for mobile + PKCE).
   static const githubClientId = String.fromEnvironment(
@@ -36,10 +36,10 @@ class AuthConfig {
   );
 
   /// Must match the callback URL registered on the GitHub OAuth App.
-  /// Prefer a custom scheme for mobile, e.g. com.aetheros.app://oauth/callback
+  /// Prefer a custom scheme for mobile, e.g. com.mekanzeka.app://oauth/callback
   static const githubRedirectUri = String.fromEnvironment(
     'GITHUB_OAUTH_REDIRECT_URI',
-    defaultValue: 'com.aetheros.app://oauth/callback',
+    defaultValue: 'com.mekanzeka.app://oauth/callback',
   );
 
   /// Optional Google serverClientId (Web client ID) if you need idToken

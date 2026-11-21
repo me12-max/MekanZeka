@@ -76,7 +76,7 @@ class _WorkflowBuilderSheetState extends State<_WorkflowBuilderSheet> {
         Navigator.pop(context);
         widget.onCreated(resp, steps);
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.workflowStarted),
-          backgroundColor: AetherStatus.warning,
+          backgroundColor: MekanStatus.warning,
         ));
       }
     } catch (e) {
@@ -97,7 +97,7 @@ class _WorkflowBuilderSheetState extends State<_WorkflowBuilderSheet> {
           // Handle
           Center(child: Container(width: 40, height: 4,
               margin: const EdgeInsets.only(bottom: 16),
-              decoration: BoxDecoration(color: AetherAdaptive.hairline,
+              decoration: BoxDecoration(color: MekanAdaptive.hairline,
                   borderRadius: BorderRadius.circular(2)))),
 
           Text(context.l10n.newWorkflow,
@@ -116,13 +116,13 @@ class _WorkflowBuilderSheetState extends State<_WorkflowBuilderSheet> {
           // Adımlar başlık
           Row(children: [
             Text(context.l10n.steps, style: TextStyle(
-                color: AetherAdaptive.secondary, fontSize: 15, fontWeight: FontWeight.w600)),
+                color: MekanAdaptive.secondary, fontSize: 15, fontWeight: FontWeight.w600)),
             const Spacer(),
             TextButton.icon(
               onPressed: _addStep,
-              icon: const Icon(Icons.add, size: 16, color: AetherStatus.warning),
+              icon: const Icon(Icons.add, size: 16, color: MekanStatus.warning),
               label: Text(context.l10n.addStep,
-                  style: TextStyle(color: AetherStatus.warning)),
+                  style: TextStyle(color: MekanStatus.warning)),
             ),
           ]),
 
@@ -130,12 +130,12 @@ class _WorkflowBuilderSheetState extends State<_WorkflowBuilderSheet> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AetherColorPrimitives.neutral300,
+                color: MekanColorPrimitives.neutral300,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AetherAdaptive.faint),
+                border: Border.all(color: MekanAdaptive.faint),
               ),
               child: Text(context.l10n.workflowBuilderHint,
-                style: TextStyle(color: AetherAdaptive.tertiary, fontSize: 12),
+                style: TextStyle(color: MekanAdaptive.tertiary, fontSize: 12),
                 textAlign: TextAlign.center,
               ),
             )
@@ -151,7 +151,7 @@ class _WorkflowBuilderSheetState extends State<_WorkflowBuilderSheet> {
 
           if (_error != null) ...[
             const SizedBox(height: 12),
-            Text(_error!, style: const TextStyle(color: AetherStatus.danger, fontSize: 12)),
+            Text(_error!, style: const TextStyle(color: MekanStatus.danger, fontSize: 12)),
           ],
           const SizedBox(height: 20),
 
@@ -160,12 +160,12 @@ class _WorkflowBuilderSheetState extends State<_WorkflowBuilderSheet> {
               onPressed: _submitting ? null : _submit,
               icon: _submitting
                   ? SizedBox(width: 16, height: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: AetherThemeTokens.of(context).onAccent))
+                      child: CircularProgressIndicator(strokeWidth: 2, color: MekanThemeTokens.of(context).onAccent))
                   : const Icon(Icons.play_arrow),
               label: Text(_submitting ? context.l10n.starting : context.l10n.runWorkflow,
                   style: const TextStyle(fontSize: 16)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AetherStatus.warning,
+                backgroundColor: MekanStatus.warning,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -195,9 +195,9 @@ class _StepCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AetherColorPrimitives.neutral300,
+        color: MekanColorPrimitives.neutral300,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AetherAdaptive.faint),
+        border: Border.all(color: MekanAdaptive.faint),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         // Başlık
@@ -205,11 +205,11 @@ class _StepCard extends StatelessWidget {
           Container(
             width: 24, height: 24,
             decoration: BoxDecoration(
-              color: AetherStatus.warning.withOpacity(0.2),
+              color: MekanStatus.warning.withOpacity(0.2),
               shape: BoxShape.circle,
             ),
             child: Center(child: Text('${index + 1}',
-                style: const TextStyle(color: AetherStatus.warning,
+                style: const TextStyle(color: MekanStatus.warning,
                     fontSize: 11, fontWeight: FontWeight.bold))),
           ),
           const SizedBox(width: 8),
@@ -218,24 +218,24 @@ class _StepCard extends StatelessWidget {
             style: const TextStyle(fontSize: 13),
             decoration: InputDecoration(
               hintText: context.l10n.stepName,
-              hintStyle: const TextStyle(color: AetherAdaptive.tertiary),
+              hintStyle: const TextStyle(color: MekanAdaptive.tertiary),
               border: InputBorder.none,
               isDense: true,
             ),
             onChanged: (v) { step.name = v; onChanged(); },
           )),
           IconButton(
-            icon: const Icon(Icons.close, color: AetherAdaptive.tertiary, size: 18),
+            icon: const Icon(Icons.close, color: MekanAdaptive.tertiary, size: 18),
             onPressed: onRemove,
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
           ),
         ]),
-        const Divider(color: AetherAdaptive.faint),
+        const Divider(color: MekanAdaptive.faint),
 
         // Tür seçimi
         Row(children: [
-          Text(context.l10n.kindLabel, style: TextStyle(color: AetherAdaptive.tertiary, fontSize: 12)),
+          Text(context.l10n.kindLabel, style: TextStyle(color: MekanAdaptive.tertiary, fontSize: 12)),
           const SizedBox(width: 8),
           ...['wasm', 'agent', 'ai', 'task'].map((k) => _KindChip(
             label: k,
@@ -251,15 +251,15 @@ class _StepCard extends StatelessWidget {
           style: const TextStyle(fontSize: 12),
           decoration: InputDecoration(
             labelText: context.l10n.entrypoint,
-            labelStyle: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 12),
+            labelStyle: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 12),
             hintText: 'run',
-            hintStyle: const TextStyle(color: AetherAdaptive.tertiary),
+            hintStyle: const TextStyle(color: MekanAdaptive.tertiary),
             border: OutlineInputBorder(),
             enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: AetherAdaptive.faint),
+              borderSide: BorderSide(color: MekanAdaptive.faint),
             ),
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: AetherStatus.warning),
+              borderSide: BorderSide(color: MekanStatus.warning),
             ),
             isDense: true,
             contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -273,7 +273,7 @@ class _StepCard extends StatelessWidget {
           Wrap(children: [
             Padding(
               padding: const EdgeInsets.only(right: 6, top: 4),
-              child: Text(context.l10n.waitLabel, style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 12)),
+              child: Text(context.l10n.waitLabel, style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 12)),
             ),
             ...availableIds.map((id) {
               final selected = step.dependsOn.contains(id);
@@ -291,20 +291,20 @@ class _StepCard extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: selected
-                        ? AetherStatus.warning.withOpacity(0.2)
-                        : AetherThemeTokens.of(context).panel,
+                        ? MekanStatus.warning.withOpacity(0.2)
+                        : MekanThemeTokens.of(context).panel,
                     borderRadius: BorderRadius.circular(6),
                     border: Border.all(
                       color: selected
-                          ? AetherStatus.warning
-                          : AetherAdaptive.hairline,
+                          ? MekanStatus.warning
+                          : MekanAdaptive.hairline,
                     ),
                   ),
                   child: Text(id,
                       style: TextStyle(
                           color: selected
-                              ? AetherStatus.warning
-                              : AetherAdaptive.tertiary,
+                              ? MekanStatus.warning
+                              : MekanAdaptive.tertiary,
                           fontSize: 11)),
                 ),
               );

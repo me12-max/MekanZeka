@@ -14,7 +14,7 @@ class _TemplateBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     height: 40,
-    color: AetherThemeTokens.of(context).canvas,
+    color: MekanThemeTokens.of(context).canvas,
     child: Row(children: [
       Expanded(
         child: ListView(
@@ -26,13 +26,13 @@ class _TemplateBar extends StatelessWidget {
               margin: const EdgeInsets.only(right: 6),
               padding: const EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(
-                color: AetherThemeTokens.of(context).panel,
+                color: MekanThemeTokens.of(context).panel,
                 borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: AetherAdaptive.wash),
+                border: Border.all(color: MekanAdaptive.wash),
               ),
               child: Center(child: Text(t.name,
                   style: const TextStyle(
-                      color: AetherAdaptive.tertiary, fontSize: 11))),
+                      color: MekanAdaptive.tertiary, fontSize: 11))),
             ),
           )).toList(),
         ),
@@ -43,7 +43,7 @@ class _TemplateBar extends StatelessWidget {
         child: const Padding(
           padding: EdgeInsets.symmetric(horizontal: 12),
           child: Icon(Icons.delete_sweep,
-              color: AetherAdaptive.tertiary, size: 18),
+              color: MekanAdaptive.tertiary, size: 18),
         ),
       ),
     ]),
@@ -59,11 +59,11 @@ class _CompilerNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-    color: AetherColorPrimitives.neutral100,
+    color: MekanColorPrimitives.neutral100,
     child: Row(children: [
       Icon(
         isWat ? Icons.rocket_launch : Icons.info_outline,
-        color: AetherAccent.primary,
+        color: MekanAccent.primary,
         size: 14,
       ),
       const SizedBox(width: 8),
@@ -73,7 +73,7 @@ class _CompilerNotice extends StatelessWidget {
               'Ardından WASM Modüller ekranından task gönder.'
             : 'JSON workflow kopyalayıp kaydet. '
               'Workflow çalıştırma ayrı aşamada gelecek.',
-        style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 11),
+        style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 11),
       )),
     ]),
   );

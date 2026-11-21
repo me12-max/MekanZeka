@@ -51,7 +51,7 @@ jobs:
           echo "Toplam artifact: $(wc -l < "$list")"
 
           # En yeni APK artifact'ı her zaman korunur (indirilebilir son derleme).
-          keep_id=$(grep -P '\taetheros-apk-' "$list" | sort -t$'\t' -k3,3r | head -1 | cut -f1 || true)
+          keep_id=$(grep -P '\tmekanzeka-apk-' "$list" | sort -t$'\t' -k3,3r | head -1 | cut -f1 || true)
           echo "Korunan en yeni APK artifact id: ${keep_id:-yok}"
 
           deleted=0; bytes=0

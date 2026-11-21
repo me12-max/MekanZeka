@@ -1,4 +1,4 @@
-# Terminal (aetheros-terminal + host entegrasyonu)
+# Terminal (mekanzeka-terminal + host entegrasyonu)
 
 > **Doğrulama durumu (2026-11-01):** Crate 0.9.5 ve host adaptörleri Termux'ta doğrulandı (crate testleri,
 > `cargo test --lib terminal`, gerçek PTY testleri, clippy temiz). **Actions'ta bekleyen:** FRB yeniden üretimi,
@@ -11,14 +11,14 @@
 
 | Parça | Konum | Rol |
 |---|---|---|
-| **Crate** `aetheros-terminal` 0.9.5 | `aetheros-terminal/` | Oturum yöneticisi, süreç/PTY arka uçları, yerleşik (builtin) komutlar, kaynak limitleri, olay/metrik |
+| **Crate** `mekanzeka-terminal` 0.9.5 | `mekanzeka-terminal/` | Oturum yöneticisi, süreç/PTY arka uçları, yerleşik (builtin) komutlar, kaynak limitleri, olay/metrik |
 | **Ajan adaptörü** | `src/agents/tools/terminal_tool.rs` (`TerminalAgentTool`) | Crate'i Governor → Onay → Audit hattına bağlar; politika, yol hapsi, `cd` takibi, limit yapılandırması |
 | **Kullanıcı terminali** | `src/agents/tools/user_terminal.rs` | Kullanıcının yazdığı komutlar: ayrıştırma, politika, denetim izi |
 | **Köprü** | `src/bridge/api/terminal.rs` | Flutter'a açılan uçlar |
 | **Git builtin** | `src/agents/tools/git_builtin.rs` | Süreç başlatamayan ortamlarda `git` |
 | **Menü** | `flutter_app/lib/features/terminal/domain/terminal_menu.dart` | Rust'ın bildirdiği yetenekten menü üretir |
 
-Crate ve adaptörler **birlikte sürümlenir** (`docs/TERMINAL_RELEASE.md`; `aetheros-terminal/tests/version_sync.rs`
+Crate ve adaptörler **birlikte sürümlenir** (`docs/TERMINAL_RELEASE.md`; `mekanzeka-terminal/tests/version_sync.rs`
 README başlığı, `lib.rs` başlığı ve CHANGELOG üst girdisini `Cargo.toml` sürümüne bağlar).
 
 ---
@@ -31,7 +31,7 @@ README başlığı, `lib.rs` başlığı ve CHANGELOG üst girdisini `Cargo.toml
 - **Embedded** — süreçsiz; yalnız kayıtlı **yerleşik komutlar** (`ls`, `pwd`, `help`, `git`…). Play Store/iOS gibi
   süreç başlatmanın yasak/anlamsız olduğu ortamlar.
 
-Seçim: `AETHEROS_TERMINAL_MODE=process|embedded` ile zorlanabilir; yoksa platformdan algılanır. Testlerde algılama
+Seçim: `MEKANZEKA_TERMINAL_MODE=process|embedded` ile zorlanabilir; yoksa platformdan algılanır. Testlerde algılama
 yerine `Process` sabittir (ortam değişkeni testleri etkilemesin).
 
 **Yüzey (`terminal_surface()`):** `TerminalSurface` capabilities (süreç? PTY? etkileşimli?) + kayıtlı builtin
@@ -95,7 +95,7 @@ Karar sırası **Deny > Allow > Ask**; bilinmeyen her şey `Ask` (fail-safe).
   `unless_args_prefix` (örn. `git diff --output=…`) kuralı iptal eder.
 - **Ask:** geri kalan her şey — ör. `git commit`.
 
-**Özelleştirme:** `AETHEROS_COMMAND_POLICY=/yol/policy.json` yerleşik varsayılanı **tamamen yerine geçirir**.
+**Özelleştirme:** `MEKANZEKA_COMMAND_POLICY=/yol/policy.json` yerleşik varsayılanı **tamamen yerine geçirir**.
 Dosya okunamaz/geçersizse yerleşik varsayılan kullanılır ve uyarı loglanır. Şema (`deny` / `allow` listeleri):
 
 ```json
@@ -156,7 +156,7 @@ CPU/adres alanı limitleri yalnız **Linux/Android**'de, `prlimit(pid)` ile *spa
 (`portable-pty` pre-exec kancası sunmaz; çok küçük bir pencere vardır). Desteklenmeyen platformda crate **açık
 `Unsupported` hatası** verir (sessiz yok sayma yok); uygulama başarısız olursa çocuk öldürülür.
 
-### Yapılandırma: `AETHEROS_TERMINAL_LIMITS=/yol/limits.json`
+### Yapılandırma: `MEKANZEKA_TERMINAL_LIMITS=/yol/limits.json`
 
 Tüm alanlar isteğe bağlı; verilmeyen crate varsayılanında kalır:
 
@@ -177,7 +177,7 @@ Tüm alanlar isteğe bağlı; verilmeyen crate varsayılanında kalır:
 }
 ```
 
-(Değerler örnektir; varsayılanlar crate'tedir — `cargo doc -p aetheros-terminal`.)
+(Değerler örnektir; varsayılanlar crate'tedir — `cargo doc -p mekanzeka-terminal`.)
 
 **Kurallar (fail-safe, `security/terminal_limits.rs`):**
 - **Hata limiti ASLA gevşetmez:** dosya bozuk/geçersizse **tamamı** reddedilir, varsayılanlara dönülür (kısmi uygulama yok).
@@ -247,7 +247,7 @@ ve shell oturumu kaybolurdu. **Köprü kodu elle düzenlenmez:** uç eklenince `
 ## 10. Doğrulama
 
 ```bash
-cargo test -p aetheros-terminal && cargo clippy -p aetheros-terminal --all-targets -- -D warnings
+cargo test -p mekanzeka-terminal && cargo clippy -p mekanzeka-terminal --all-targets -- -D warnings
 cargo test --lib terminal               # adaptör + gerçek PTY testleri
 cargo test --lib user_terminal          # denetim/limit sınıflaması
 cargo test --lib terminal_limits        # yapılandırma kuralları

@@ -144,10 +144,10 @@ fn signature(repo: &Repository) -> Signature<'static> {
             .and_then(|c| c.get_string(k).ok())
             .filter(|v| !v.trim().is_empty())
     };
-    let name = get("user.name").unwrap_or_else(|| "Aetheros".into());
-    let email = get("user.email").unwrap_or_else(|| "aetheros@localhost".into());
+    let name = get("user.name").unwrap_or_else(|| "MekanZeka".into());
+    let email = get("user.email").unwrap_or_else(|| "mekanzeka@localhost".into());
     Signature::now(&name, &email)
-        .or_else(|_| Signature::now("Aetheros", "aetheros@localhost"))
+        .or_else(|_| Signature::now("MekanZeka", "mekanzeka@localhost"))
         .expect("sabit imza geçerli")
 }
 
@@ -642,7 +642,7 @@ mod tests {
         let all = b.log(root, 10, None).unwrap();
         assert_eq!(all.len(), 3);
         assert_eq!(all[0].subject, "uc");
-        assert_eq!(all[0].author, "Aetheros");
+        assert_eq!(all[0].author, "MekanZeka");
         assert_eq!(b.log(root, 2, None).unwrap().len(), 2);
         let only_a = b.log(root, 10, Some("a.txt")).unwrap();
         assert_eq!(only_a.len(), 2);

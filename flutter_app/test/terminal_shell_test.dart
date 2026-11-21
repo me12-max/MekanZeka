@@ -1,5 +1,5 @@
-import 'package:aetheros_app/application/services/frb_terminal_service.dart';
-import 'package:aetheros_app/src/rust/api/aetheros.dart' as rust;
+import 'package:mekanzeka_app/application/services/frb_terminal_service.dart';
+import 'package:mekanzeka_app/src/rust/api/mekanzeka.dart' as rust;
 import 'package:flutter_test/flutter_test.dart';
 
 /// Shell köprü katmanı (Rust gerekmez): onay bayrağı ve kimlik yönetimi.

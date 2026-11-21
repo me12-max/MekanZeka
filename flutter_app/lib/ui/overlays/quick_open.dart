@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../../application/services/workspace_service.dart';
 import '../../core/app_error.dart';
 import '../../l10n/app_localizations.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 
 /// Quick Open file picker (Ctrl/Cmd+P).
 class QuickOpen extends StatefulWidget {
@@ -112,7 +112,7 @@ class _QuickOpenState extends State<QuickOpen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Material(
       color: t.overlay,
       child: GestureDetector(
@@ -128,23 +128,23 @@ class _QuickOpenState extends State<QuickOpen> {
                 child: Container(
                   decoration: BoxDecoration(
                     color: t.popup,
-                    borderRadius: AetherRadius.dialogR,
-                    boxShadow: AetherShadows.commandPalette,
+                    borderRadius: MekanRadius.dialogR,
+                    boxShadow: MekanShadows.commandPalette,
                     border: Border.all(color: t.border),
                   ),
                   child: Column(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.all(AetherSpacing.sm),
+                        padding: const EdgeInsets.all(MekanSpacing.sm),
                         child: TextField(
                           controller: _controller,
                           focusNode: _focus,
-                          style: AetherTypography.uiBody.copyWith(
+                          style: MekanTypography.uiBody.copyWith(
                             color: t.textPrimary,
                           ),
                           decoration: InputDecoration(
                             hintText: context.l10n.searchByFileName,
-                            prefixIcon: Icon(AetherIcons.file,
+                            prefixIcon: Icon(MekanIcons.file,
                                 size: 18, color: t.textTertiary),
                             border: InputBorder.none,
                             isDense: true,
@@ -169,13 +169,13 @@ class _QuickOpenState extends State<QuickOpen> {
     );
   }
 
-  Widget _body(AetherThemeTokens t) {
+  Widget _body(MekanThemeTokens t) {
     if (_error != null) {
       return Padding(
-        padding: const EdgeInsets.all(AetherSpacing.md),
+        padding: const EdgeInsets.all(MekanSpacing.md),
         child: Text(
           _error!,
-          style: AetherTypography.uiCaption.copyWith(color: AetherStatus.danger),
+          style: MekanTypography.uiCaption.copyWith(color: MekanStatus.danger),
         ),
       );
     }
@@ -183,7 +183,7 @@ class _QuickOpenState extends State<QuickOpen> {
       return Center(
         child: Text(
           context.l10n.fileNotFound,
-          style: AetherTypography.uiCaption.copyWith(
+          style: MekanTypography.uiCaption.copyWith(
             color: t.textTertiary,
           ),
         ),
@@ -202,24 +202,24 @@ class _QuickOpenState extends State<QuickOpen> {
           onHover: (_) => setState(() => _selected = i),
           child: Container(
             color: sel
-                ? AetherInteraction.resolve(
-                    AetherInteractionState.selected,
+                ? MekanInteraction.resolve(
+                    MekanInteractionState.selected,
                     base: t.popup,
                   ).background
                 : null,
             padding: const EdgeInsets.symmetric(
-              horizontal: AetherSpacing.md,
-              vertical: AetherSpacing.sm,
+              horizontal: MekanSpacing.md,
+              vertical: MekanSpacing.sm,
             ),
             child: Row(
               children: [
-                Icon(AetherIcons.fileCode,
+                Icon(MekanIcons.fileCode,
                     size: 14, color: t.textSecondary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     _fileName(path),
-                    style: AetherTypography.fileName.copyWith(
+                    style: MekanTypography.fileName.copyWith(
                       color: t.textPrimary,
                     ),
                   ),
@@ -227,7 +227,7 @@ class _QuickOpenState extends State<QuickOpen> {
                 Flexible(
                   child: Text(
                     path,
-                    style: AetherTypography.filePath.copyWith(
+                    style: MekanTypography.filePath.copyWith(
                       color: t.textTertiary,
                     ),
                     overflow: TextOverflow.ellipsis,

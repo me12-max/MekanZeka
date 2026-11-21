@@ -97,7 +97,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
-        stem: 'aetheros',
+        stem: 'mekanzeka',
         ioDirectory: '../target/release/',
         webPrefix: 'pkg/',
         wasmBindgenName: 'wasm_bindgen',

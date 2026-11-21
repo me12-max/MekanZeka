@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/core/approval_format.dart';
+import 'package:mekanzeka_app/core/approval_format.dart';
 
 void main() {
   group('quoteArg', () {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/features/terminal/domain/terminal_format.dart';
+import 'package:mekanzeka_app/features/terminal/domain/terminal_format.dart';
 
 void main() {
   test('parseVerdict bilinen değerleri çözer, bilinmeyeni deny sayar', () {

@@ -28,7 +28,7 @@
 //   Örn. `touch yeni` → check OK (yok) → rakip `yeni` → /etc symlink
 //   yaratır → touch dışarı yazar. Saf userspace string check bunu
 //   kapatamaz; `openat(dirfd, O_NOFOLLOW)` / workspace dirfd gerekir
-//   (aetheros-terminal / OS sandbox).
+//   (mekanzeka-terminal / OS sandbox).
 //
 // Pencere D — çoklu agent aynı workspace:
 //   Bir agent symlink kurarken diğeri check→use arasındaysa kaçış olur.

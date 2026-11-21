@@ -1,14 +1,14 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/commands/built_in_commands.dart';
-import 'package:aetheros_app/commands/command.dart';
-import 'package:aetheros_app/core/agent_capabilities.dart';
-import 'package:aetheros_app/l10n/app_localizations_en.dart';
-import 'package:aetheros_app/l10n/app_localizations_tr.dart';
-import 'package:aetheros_app/navigation/navigation_item.dart';
-import 'package:aetheros_app/state/panel_state.dart';
-import 'package:aetheros_app/ui/localized_labels.dart';
+import 'package:mekanzeka_app/commands/built_in_commands.dart';
+import 'package:mekanzeka_app/commands/command.dart';
+import 'package:mekanzeka_app/core/agent_capabilities.dart';
+import 'package:mekanzeka_app/l10n/app_localizations_en.dart';
+import 'package:mekanzeka_app/l10n/app_localizations_tr.dart';
+import 'package:mekanzeka_app/navigation/navigation_item.dart';
+import 'package:mekanzeka_app/state/panel_state.dart';
+import 'package:mekanzeka_app/ui/localized_labels.dart';
 
 void main() {
   final tr = AppLocalizationsTr();

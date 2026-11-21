@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../navigation/navigation_item.dart';
 import '../../state/app_state.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 import '../localized_labels.dart';
 
 /// Bottom navigation for mobile layout (WB-301).
 ///
 /// Replaces Activity Bar when width is compact. Selecting an item opens the
 /// corresponding primary sidebar view as a full-height drawer overlay.
-class AetherMobileBottomNav extends StatelessWidget {
-  const AetherMobileBottomNav({
+class MekanMobileBottomNav extends StatelessWidget {
+  const MekanMobileBottomNav({
     super.key,
     required this.state,
     required this.onSelect,
@@ -34,7 +34,7 @@ class AetherMobileBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final fromNav = {
       for (final i in state.navigation.items) i.id: i,
     };
@@ -76,7 +76,7 @@ class AetherMobileBottomNav extends StatelessWidget {
               item: NavigationItem(
                 id: BuiltInActivities.agent,
                 title: context.l10n.agentTitle,
-                icon: AetherIcons.agent,
+                icon: MekanIcons.agent,
               ),
               selected: state.workbench.secondarySidebarVisible,
               onTap: () => onOpenAgent?.call(),
@@ -95,10 +95,10 @@ class AetherMobileBottomNav extends StatelessWidget {
       };
 
   static IconData _icon(String id) => switch (id) {
-        BuiltInActivities.search => AetherIcons.search,
-        BuiltInActivities.scm => AetherIcons.branch,
-        BuiltInActivities.settings => AetherIcons.settings,
-        _ => AetherIcons.files,
+        BuiltInActivities.search => MekanIcons.search,
+        BuiltInActivities.scm => MekanIcons.branch,
+        BuiltInActivities.settings => MekanIcons.settings,
+        _ => MekanIcons.files,
       };
 }
 
@@ -115,7 +115,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final color = selected ? t.accent : t.textSecondary;
     return Semantics(
       button: true,
@@ -133,7 +133,7 @@ class _NavItem extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style:
-                AetherTypography.uiMicro.copyWith(color: color, fontSize: 10),
+                MekanTypography.uiMicro.copyWith(color: color, fontSize: 10),
           ),
         ],
       ),

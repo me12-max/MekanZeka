@@ -10,16 +10,16 @@ use std::sync::Arc;
 
 use tracing::{error, info};
 
-use aetheros::api::ApiServer;
-use aetheros::logging::TelemetrySystem;
-use aetheros::metrics::runtime::RuntimeMetrics;
-use aetheros::runtime::bootstrap::RuntimeBootstrap;
-use aetheros::runtime::config::RuntimeConfig;
+use mekanzeka::api::ApiServer;
+use mekanzeka::logging::TelemetrySystem;
+use mekanzeka::metrics::runtime::RuntimeMetrics;
+use mekanzeka::runtime::bootstrap::RuntimeBootstrap;
+use mekanzeka::runtime::config::RuntimeConfig;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // ── 1. Telemetry ──────────────────────────────────────
-    let json_logs = std::env::var("AETHEROS_JSON_LOGS")
+    let json_logs = std::env::var("MEKANZEKA_JSON_LOGS")
         .map(|v| v == "1" || v == "true")
         .unwrap_or(false);
 
@@ -29,18 +29,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         TelemetrySystem::init();
     }
 
-    info!(version = env!("CARGO_PKG_VERSION"), "AetherOS starting");
+    info!(version = env!("CARGO_PKG_VERSION"), "MekanZeka starting");
 
     // ── 2. Config ─────────────────────────────────────────
     let config = RuntimeConfig {
-        worker_count: env_usize("AETHEROS_WORKERS", 4),
-        task_channel_capacity: env_usize("AETHEROS_TASK_CHANNEL", 1024),
-        event_channel_capacity: env_usize("AETHEROS_EVENT_CHANNEL", 2048),
-        max_concurrent_tasks: env_usize("AETHEROS_MAX_CONCURRENT", 256),
-        persistence_path: std::env::var("AETHEROS_DB_PATH")
-            .unwrap_or_else(|_| "./aetheros.db".into()),
+        worker_count: env_usize("MEKANZEKA_WORKERS", 4),
+        task_channel_capacity: env_usize("MEKANZEKA_TASK_CHANNEL", 1024),
+        event_channel_capacity: env_usize("MEKANZEKA_EVENT_CHANNEL", 2048),
+        max_concurrent_tasks: env_usize("MEKANZEKA_MAX_CONCURRENT", 256),
+        persistence_path: std::env::var("MEKANZEKA_DB_PATH")
+            .unwrap_or_else(|_| "./mekanzeka.db".into()),
         shutdown_timeout: std::time::Duration::from_secs(
-            env_usize("AETHEROS_SHUTDOWN_TIMEOUT", 30) as u64,
+            env_usize("MEKANZEKA_SHUTDOWN_TIMEOUT", 30) as u64,
         ),
     };
 
@@ -75,7 +75,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     });
 
     // ── 6. API Server ─────────────────────────────────────
-    let addr: SocketAddr = std::env::var("AETHEROS_ADDR")
+    let addr: SocketAddr = std::env::var("MEKANZEKA_ADDR")
         .unwrap_or_else(|_| "0.0.0.0:8080".into())
         .parse()?;
 
@@ -102,7 +102,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let _ = tokio::time::timeout(std::time::Duration::from_secs(10), runtime_join).await;
 
-    info!("AetherOS stopped");
+    info!("MekanZeka stopped");
     Ok(())
 }
 

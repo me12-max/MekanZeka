@@ -314,7 +314,7 @@ jobs:
           set -euo pipefail
           DART_HASH=$(grep -oP 'rustContentHash\s*=>\s*\K-?\d+' flutter_app/lib/src/rust/frb_generated.dart)
           RUST_HASH=$(grep -oP 'FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH:\s*i32\s*=\s*\K-?\d+' src/frb_generated.rs)
-          SO="flutter_app/android/app/src/main/jniLibs/${{ matrix.abi }}/libaetheros.so"
+          SO="flutter_app/android/app/src/main/jniLibs/${{ matrix.abi }}/libmekanzeka.so"
 
           echo "Dart hash : $DART_HASH"
           echo "Rust hash : $RUST_HASH"
@@ -331,7 +331,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: rust-so-${{ matrix.abi }}
-          path: flutter_app/android/app/src/main/jniLibs/${{ matrix.abi }}/libaetheros.so
+          path: flutter_app/android/app/src/main/jniLibs/${{ matrix.abi }}/libmekanzeka.so
           retention-days: 1
 
   # ─────────────────────────────────────────────────────────────────────────
@@ -429,7 +429,7 @@ jobs:
       - name: 📤 APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: aetheros-apk-${{ github.run_number }}
+          name: mekanzeka-apk-${{ github.run_number }}
           path: flutter_app/build/app/outputs/flutter-apk/*.apk
           retention-days: 3
 
@@ -465,7 +465,7 @@ jobs:
             echo "| Actor | ${{ github.actor }} |"
             echo "| FRB hash | \`$HASH\` |"
             echo ""
-            echo "APK artifact: \`aetheros-apk-${{ github.run_number }}\`"
+            echo "APK artifact: \`mekanzeka-apk-${{ github.run_number }}\`"
           } >> device_smoke/DEVICE_SMOKE_CHECKLIST.md
           echo "Checklist written:"
           head -20 device_smoke/DEVICE_SMOKE_CHECKLIST.md
@@ -482,7 +482,7 @@ jobs:
         if: always()
         run: |
           HASH=$(grep -oP 'rustContentHash\s*=>\s*\K-?\d+' flutter_app/lib/src/rust/frb_generated.dart 2>/dev/null || echo "n/a")
-          echo "## 🚀 AetherOS Android Build" >> $GITHUB_STEP_SUMMARY
+          echo "## 🚀 MekanZeka Android Build" >> $GITHUB_STEP_SUMMARY
           echo "| | |" >> $GITHUB_STEP_SUMMARY
           echo "|---|---|" >> $GITHUB_STEP_SUMMARY
           echo "| Build | #${{ github.run_number }} |" >> $GITHUB_STEP_SUMMARY

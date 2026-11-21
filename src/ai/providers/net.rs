@@ -33,7 +33,7 @@ pub fn build_client() -> reqwest::Client {
         .pool_idle_timeout(Duration::from_secs(10))
         .pool_max_idle_per_host(0)
         .tcp_keepalive(Duration::from_secs(30))
-        .user_agent("aetheros-agent")
+        .user_agent("mekanzeka-agent")
         .build()
         .unwrap_or_else(|_| reqwest::Client::new())
 }

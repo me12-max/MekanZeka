@@ -1,21 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/application/application.dart';
-import 'package:aetheros_app/application/services/agent_service.dart';
-import 'package:aetheros_app/application/services/git_service.dart';
-import 'package:aetheros_app/application/services/stub_workspace_service.dart';
-import 'package:aetheros_app/application/services/terminal_service.dart';
-import 'package:aetheros_app/commands/command_context.dart';
-import 'package:aetheros_app/navigation/navigation_item.dart';
+import 'package:mekanzeka_app/application/application.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart';
+import 'package:mekanzeka_app/application/services/git_service.dart';
+import 'package:mekanzeka_app/application/services/stub_workspace_service.dart';
+import 'package:mekanzeka_app/application/services/terminal_service.dart';
+import 'package:mekanzeka_app/commands/command_context.dart';
+import 'package:mekanzeka_app/navigation/navigation_item.dart';
 
 /// Composition-root flows with stubs (no FRB / no full widget tree).
 ///
 /// Maps to WB-603 acceptance themes that can run offline.
 void main() {
-  late AetherApplication app;
+  late MekanApplication app;
 
   setUp(() {
-    app = AetherApplication(
+    app = MekanApplication(
       workspace: StubWorkspaceService(),
       git: StubGitService(),
       agent: StubAgentService(),
@@ -61,7 +61,7 @@ void main() {
   });
 
   test('7. Search service returns hits for stub content', () async {
-    final hits = await app.services.workspace.search('AetherOS');
+    final hits = await app.services.workspace.search('MekanZeka');
     expect(hits, isNotEmpty);
   });
 

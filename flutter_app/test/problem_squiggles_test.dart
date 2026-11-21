@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/state/problem_navigation.dart';
-import 'package:aetheros_app/state/problems_state.dart';
-import 'package:aetheros_app/ui/widgets/problem_squiggles.dart';
+import 'package:mekanzeka_app/state/problem_navigation.dart';
+import 'package:mekanzeka_app/state/problems_state.dart';
+import 'package:mekanzeka_app/ui/widgets/problem_squiggles.dart';
 
 ProblemItem _p(int line, int col, int? endLine, int? endCol,
         {ProblemSeverity sev = ProblemSeverity.error, String path = 'a.rs'}) =>

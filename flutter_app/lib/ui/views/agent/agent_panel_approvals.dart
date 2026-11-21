@@ -16,13 +16,13 @@ class _ApprovalsPane extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final items = session.approvals;
     if (items.isEmpty) {
       return Center(
         child: Text(
           context.l10n.noPendingApprovals,
-          style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+          style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
         ),
       );
     }
@@ -33,7 +33,7 @@ class _ApprovalsPane extends StatelessWidget {
     final offset = showBulk ? 1 : 0;
 
     return ListView.builder(
-      padding: const EdgeInsets.all(AetherSpacing.sm),
+      padding: const EdgeInsets.all(MekanSpacing.sm),
       itemCount: items.length + offset,
       itemBuilder: (_, index) {
         if (showBulk && index == 0) {
@@ -75,11 +75,11 @@ class _ApprovalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
-    final warning = isLight ? AetherLightStatus.warning : AetherStatus.warning;
-    final danger = isLight ? AetherLightStatus.danger : AetherStatus.danger;
-    final success = isLight ? AetherLightStatus.success : AetherStatus.success;
+    final warning = isLight ? MekanLightStatus.warning : MekanStatus.warning;
+    final danger = isLight ? MekanLightStatus.danger : MekanStatus.danger;
+    final success = isLight ? MekanLightStatus.success : MekanStatus.success;
 
     final riskColor = switch (approval.risk.toLowerCase()) {
       'high' || 'critical' => danger,
@@ -99,7 +99,7 @@ class _ApprovalCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: t.panel,
-        borderRadius: AetherRadius.cardR,
+        borderRadius: MekanRadius.cardR,
         border: Border.all(
           color: approval.status == ApprovalStatus.pending
               ? warning.withOpacity(0.5)
@@ -116,7 +116,7 @@ class _ApprovalCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   approval.title,
-                  style: AetherTypography.uiLabel.copyWith(
+                  style: MekanTypography.uiLabel.copyWith(
                     color: t.textPrimary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -129,7 +129,7 @@ class _ApprovalCard extends StatelessWidget {
                   ApprovalStatus.rejected => 'Reddedildi',
                   ApprovalStatus.expired => context.l10n.expired,
                 },
-                style: AetherTypography.uiMicro.copyWith(
+                style: MekanTypography.uiMicro.copyWith(
                   color: statusColor,
                   fontWeight: FontWeight.w600,
                 ),
@@ -139,7 +139,7 @@ class _ApprovalCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             approval.description,
-            style: AetherTypography.uiBody.copyWith(color: t.textSecondary),
+            style: MekanTypography.uiBody.copyWith(color: t.textSecondary),
           ),
           if (approval.risk.isNotEmpty) ...[
             const SizedBox(height: 8),
@@ -147,12 +147,12 @@ class _ApprovalCard extends StatelessWidget {
               children: [
                 Text(
                   context.l10n.riskPrefix,
-                  style: AetherTypography.uiCaption
+                  style: MekanTypography.uiCaption
                       .copyWith(color: t.textTertiary),
                 ),
                 Text(
                   approval.risk,
-                  style: AetherTypography.uiCaption.copyWith(
+                  style: MekanTypography.uiCaption.copyWith(
                     color: riskColor,
                     fontWeight: FontWeight.w700,
                   ),
@@ -212,13 +212,13 @@ class _BulkBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: t.elevated,
-        borderRadius: AetherRadius.cardR,
+        borderRadius: MekanRadius.cardR,
         border: Border.all(color: t.border),
       ),
       child: Column(
@@ -243,7 +243,7 @@ class _BulkBar extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               context.l10n.highRiskExcluded(blocked),
-              style: AetherTypography.uiCaption
+              style: MekanTypography.uiCaption
                   .copyWith(color: t.textTertiary),
             ),
           ],

@@ -4,7 +4,7 @@
 
 1. **`ai_settings_provider_card.dart`** — sınıf kapanış `}` eksikti → `expected_token` / Can't find `}`
 2. **Test "2 failed"** — gerçek assertion değil; aynı syntax hatası yüzünden `shortcut_bindings_test` ve `chat_history_prompt_test` **compile** edemedi
-3. (Önceki koşu) **`remote_screen` / `wasm_module_screen`** — `const SizedBox` + `AetherThemeTokens.of(context)` → `const_eval_method_invocation`
+3. (Önceki koşu) **`remote_screen` / `wasm_module_screen`** — `const SizedBox` + `MekanThemeTokens.of(context)` → `const_eval_method_invocation`
 
 ## Kurulum
 

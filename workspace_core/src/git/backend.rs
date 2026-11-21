@@ -8,7 +8,7 @@
 //!
 //! Seçim [`default_backend`] ile yapılır: Android/iOS hedeflerinde ve `git`
 //! bulunamadığında gömülü motor, aksi halde CLI kullanılır.
-//! `AETHEROS_GIT_BACKEND=cli|libgit2` ortam değişkeni seçimi zorlar (test/hata ayıklama).
+//! `MEKANZEKA_GIT_BACKEND=cli|libgit2` ortam değişkeni seçimi zorlar (test/hata ayıklama).
 
 use crate::error::Result;
 use crate::models::{GitBlameLine, GitCommit, GitDiff, GitStatus, GitWorktree};
@@ -144,7 +144,7 @@ pub fn cli_available() -> bool {
 
 /// Ortama uygun arka ucu seç (bkz. modül belgesi).
 pub fn default_backend() -> Arc<dyn GitBackend> {
-    select_backend(std::env::var("AETHEROS_GIT_BACKEND").ok().as_deref())
+    select_backend(std::env::var("MEKANZEKA_GIT_BACKEND").ok().as_deref())
 }
 
 pub(crate) fn select_backend(forced: Option<&str>) -> Arc<dyn GitBackend> {

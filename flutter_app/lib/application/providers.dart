@@ -15,11 +15,11 @@ import 'services/workspace_service.dart';
 
 /// `main()` içinde override edilir:
 /// `ProviderScope(overrides: [applicationProvider.overrideWithValue(app)])`
-final applicationProvider = Provider<AetherApplication>(
+final applicationProvider = Provider<MekanApplication>(
   (ref) => throw UnimplementedError('applicationProvider override edilmeli'),
 );
 
-/// Workbench uygulama durumu — tek kaynak [AetherApplication.state].
+/// Workbench uygulama durumu — tek kaynak [MekanApplication.state].
 ///
 /// Kullanım: `ref.watch(appStateProvider.select((s) => s.git))`
 final appStateProvider =
@@ -37,7 +37,7 @@ class AppStateNotifier extends Notifier<AppState> {
 }
 
 /// Domain servisleri — UI [ServiceScope] veya bu provider'lar üzerinden erişir.
-/// Doğrudan [AetherApi] yok.
+/// Doğrudan [MekanApi] yok.
 final servicesProvider = Provider<ServiceLocator>(
   (ref) => ref.watch(applicationProvider).services,
 );

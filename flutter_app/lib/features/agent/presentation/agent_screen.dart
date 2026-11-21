@@ -11,8 +11,8 @@ import '../../../state/bulk.dart';
 import '../../../state/list_query.dart';
 import '../../../state/list_tools.dart';
 import '../../../ui/localized_labels.dart';
-import '../../../ui/widgets/aether_bulk_bar.dart';
-import '../../../ui/widgets/aether_list_header.dart';
+import '../../../ui/widgets/mekan_bulk_bar.dart';
+import '../../../ui/widgets/mekan_list_header.dart';
 import '../../../ui/widgets/load_error_banner.dart';
 import '../../../core/lifecycle_poller.dart';
 import '../../../core/agent_capabilities.dart';
@@ -23,10 +23,10 @@ import 'package:flutter/material.dart';
 import '../../../core/app_log.dart';
 import 'package:flutter/services.dart';
 import '../../../application/service_scope.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
-import '../../../ui/design/aether_theme.dart';
+import '../../../src/rust/api/mekanzeka.dart' as rust;
+import '../../../ui/design/mekan_theme.dart';
 
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 import '../../../l10n/app_localizations.dart';
 
 part 'agent_screen_widgets.dart';
@@ -96,7 +96,7 @@ class _AgentScreenState extends State<AgentScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AetherThemeTokens.of(context).panel,
+      backgroundColor: MekanThemeTokens.of(context).panel,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -134,7 +134,7 @@ class _AgentScreenState extends State<AgentScreen> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AetherListHeader(
+            MekanListHeader(
               tools: _tools,
               searchHint: 'Agent ara (hedef, ID, durum)',
               filters: [
@@ -148,7 +148,7 @@ class _AgentScreenState extends State<AgentScreen> {
             ),
             Expanded(
               child: items.isEmpty
-                  ? AetherEmptyView(
+                  ? MekanEmptyView(
                       icon: Icons.search_off,
                       message: context.l10n.noAgentMatchesFilter,
                       actionLabel: context.l10n.clearFilter,
@@ -157,7 +157,7 @@ class _AgentScreenState extends State<AgentScreen> {
                   : ListView.builder(
                       padding: const EdgeInsets.fromLTRB(12, 8, 12, 100),
                       itemCount: items.length,
-                      itemBuilder: (_, i) => AetherSelectable(
+                      itemBuilder: (_, i) => MekanSelectable(
                         id: items[i].executionId,
                         selection: _tools.selection,
                         child: _AgentCard(
@@ -167,7 +167,7 @@ class _AgentScreenState extends State<AgentScreen> {
                       ),
                     ),
             ),
-            AetherBulkBar(
+            MekanBulkBar(
               selection: _tools.selection,
               visibleIds: [for (final a in items) a.executionId],
               actions: _bulkActions(),
@@ -181,14 +181,14 @@ class _AgentScreenState extends State<AgentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AetherThemeTokens.of(context).canvas,
+      backgroundColor: MekanThemeTokens.of(context).canvas,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         title: Text(context.l10n.agentManagement,
             style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: AetherAdaptive.secondary),
+            icon: const Icon(Icons.refresh, color: MekanAdaptive.secondary),
             onPressed: _load,
           ),
         ],
@@ -199,9 +199,9 @@ class _AgentScreenState extends State<AgentScreen> {
             ? const SizedBox.shrink()
             : FloatingActionButton.extended(
                 onPressed: _showNewAgentDialog,
-                backgroundColor: AetherAccent.primary,
-                icon: const Icon(Icons.smart_toy, color: AetherAccent.onAccent),
-                label: Text(context.l10n.newAgent, style: TextStyle(color: AetherAccent.onAccent)),
+                backgroundColor: MekanAccent.primary,
+                icon: const Icon(Icons.smart_toy, color: MekanAccent.onAccent),
+                label: Text(context.l10n.newAgent, style: TextStyle(color: MekanAccent.onAccent)),
               ),
       ),
       body: Column(
@@ -209,9 +209,9 @@ class _AgentScreenState extends State<AgentScreen> {
           LoadErrorBannerView(banner: _loadError),
           Expanded(
             child: _loading
-          ? const AetherLoadingView()
+          ? const MekanLoadingView()
           : _agents.isEmpty
-              ? AetherEmptyView(
+              ? MekanEmptyView(
                   icon: Icons.smart_toy_outlined,
                   message: context.l10n.agentEmpty,
                   actionLabel: context.l10n.newAgent,
@@ -227,7 +227,7 @@ class _AgentScreenState extends State<AgentScreen> {
   void _showDetail(rust.AgentStatusResponse agent) {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AetherThemeTokens.of(context).panel,
+      backgroundColor: MekanThemeTokens.of(context).panel,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),

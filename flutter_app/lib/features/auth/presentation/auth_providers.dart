@@ -1,5 +1,5 @@
 // ============================================================
-// AetherOS — Auth Riverpod providers
+// MekanZeka — Auth Riverpod providers
 // ============================================================
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';

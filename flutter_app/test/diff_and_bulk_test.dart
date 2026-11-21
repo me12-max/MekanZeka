@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/agent/agent_models.dart';
-import 'package:aetheros_app/agent/approval_bulk.dart';
-import 'package:aetheros_app/application/services/diff_stats.dart';
-import 'package:aetheros_app/src/rust/api/aetheros.dart' as rust;
+import 'package:mekanzeka_app/agent/agent_models.dart';
+import 'package:mekanzeka_app/agent/approval_bulk.dart';
+import 'package:mekanzeka_app/application/services/diff_stats.dart';
+import 'package:mekanzeka_app/src/rust/api/mekanzeka.dart' as rust;
 
 AgentApproval _a(String id, String risk,
         [ApprovalStatus s = ApprovalStatus.pending]) =>

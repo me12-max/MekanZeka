@@ -1,4 +1,4 @@
-/// AetherOS Application State — Bottom / Side Panel Content
+/// MekanZeka Application State — Bottom / Side Panel Content
 class PanelState {
   const PanelState({
     this.panels = const [

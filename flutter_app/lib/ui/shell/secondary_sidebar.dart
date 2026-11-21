@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../application/services/agent_service.dart';
 import '../../state/app_state.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 import '../views/agent/agent_panel.dart';
 
-class AetherSecondarySidebar extends StatelessWidget {
-  const AetherSecondarySidebar({
+class MekanSecondarySidebar extends StatelessWidget {
+  const MekanSecondarySidebar({
     super.key,
     required this.state,
     required this.onStateUpdate,
@@ -23,7 +23,7 @@ class AetherSecondarySidebar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     var width = state.workbench.clampedSecondarySidebarWidth;
     if (maxWidth != null && width > maxWidth!) width = maxWidth!;
     return SizedBox(

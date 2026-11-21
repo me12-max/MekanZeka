@@ -18,7 +18,7 @@ Future<_ClarifyChoice?> _showClarifyDialog(
   return showDialog<_ClarifyChoice>(
     context: context,
     builder: (ctx) {
-      final t = AetherThemeTokens.of(ctx);
+      final t = MekanThemeTokens.of(ctx);
       return AlertDialog(
         title: Text(context.l10n.clarifyTitle),
         content: SingleChildScrollView(
@@ -31,11 +31,11 @@ Future<_ClarifyChoice?> _showClarifyDialog(
                 const SizedBox(height: 12),
                 Text(
                   context.l10n.detectedConstraints,
-                  style: AetherTypography.uiCaption
+                  style: MekanTypography.uiCaption
                       .copyWith(color: t.textSecondary),
                 ),
                 for (final c in preview.constraints)
-                  Text('• $c', style: AetherTypography.uiCaption),
+                  Text('• $c', style: MekanTypography.uiCaption),
               ],
               const SizedBox(height: 12),
               TextField(
@@ -117,11 +117,11 @@ class _IntentCardState extends State<_IntentCard> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final p = widget.preview;
     final hot = p.risk == 'yüksek' || p.risk == 'kritik';
     final isLight = Theme.of(context).brightness == Brightness.light;
-    final warning = isLight ? AetherLightStatus.warning : AetherStatus.warning;
+    final warning = isLight ? MekanLightStatus.warning : MekanStatus.warning;
     final color = hot ? warning : t.textSecondary;
     final n = p.goals.length;
     final summary = [
@@ -154,7 +154,7 @@ class _IntentCardState extends State<_IntentCard> {
                     Expanded(
                       child: Text(
                         summary,
-                        style: AetherTypography.uiMicro.copyWith(color: color),
+                        style: MekanTypography.uiMicro.copyWith(color: color),
                       ),
                     ),
                     Icon(
@@ -174,24 +174,24 @@ class _IntentCardState extends State<_IntentCard> {
                   children: [
                     for (var i = 0; i < p.goals.length; i++)
                       Text('${i + 1}) ${p.goals[i]}',
-                          style: AetherTypography.uiCaption),
+                          style: MekanTypography.uiCaption),
                     if (p.constraints.isNotEmpty) ...[
                       const SizedBox(height: 4),
                       Text(context.l10n.constraints,
-                          style: AetherTypography.uiCaption
+                          style: MekanTypography.uiCaption
                               .copyWith(color: t.textSecondary)),
                       for (final c in p.constraints)
-                        Text('• $c', style: AetherTypography.uiCaption),
+                        Text('• $c', style: MekanTypography.uiCaption),
                     ],
                     if (p.hasQuestion) ...[
                       const SizedBox(height: 4),
                       Text(context.l10n.ambiguity(p.question ?? ''),
-                          style: AetherTypography.uiCaption
+                          style: MekanTypography.uiCaption
                               .copyWith(color: t.textSecondary)),
                     ],
                     if (p.goals.isEmpty && p.constraints.isEmpty && !p.hasQuestion)
                       Text(context.l10n.kindValue(p.kind),
-                          style: AetherTypography.uiCaption
+                          style: MekanTypography.uiCaption
                               .copyWith(color: t.textSecondary)),
                   ],
                 ),

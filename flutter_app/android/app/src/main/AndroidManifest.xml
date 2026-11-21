@@ -4,7 +4,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="AetherOS"
+        android:label="MekanZeka"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
 
@@ -35,7 +35,7 @@
             android:value="2"/>
 
         <!-- GitHub / OIDC redirect (flutter_appauth) -->
-        <!-- Redirect URI: com.aetheros.app://oauth/callback -->
+        <!-- Redirect URI: com.mekanzeka.app://oauth/callback -->
         <activity
             android:name="net.openid.appauth.RedirectUriReceiverActivity"
             android:exported="true">
@@ -44,7 +44,7 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data
-                    android:scheme="com.aetheros.app"
+                    android:scheme="com.mekanzeka.app"
                     android:host="oauth"
                     android:path="/callback"/>
             </intent-filter>

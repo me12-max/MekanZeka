@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import '../../agent/agent_models.dart';
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 import '../../state/agent_state.dart';
 
 /// User-selected file attached to an agent message (local path or bytes).

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../application/services/workspace_service.dart';
 import '../../../core/app_error.dart';
 import '../../../state/app_state.dart';
-import '../../design/aether_theme.dart';
+import '../../design/mekan_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
 class SearchView extends StatefulWidget {
@@ -82,15 +82,15 @@ class _SearchViewState extends State<SearchView> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(AetherSpacing.sm),
+          padding: const EdgeInsets.all(MekanSpacing.sm),
           child: TextField(
             controller: _query,
-            style: AetherTypography.uiBody.copyWith(color: AetherThemeTokens.of(context).textPrimary),
+            style: MekanTypography.uiBody.copyWith(color: MekanThemeTokens.of(context).textPrimary),
             decoration: InputDecoration(
               hintText: context.l10n.navSearch,
               isDense: true,
               suffixIcon: IconButton(
-                icon: const Icon(AetherIcons.search, size: 16),
+                icon: const Icon(MekanIcons.search, size: 16),
                 onPressed: _run,
               ),
             ),
@@ -109,13 +109,13 @@ class _SearchViewState extends State<SearchView> {
     }
     if (_error != null) {
       return Padding(
-        padding: const EdgeInsets.all(AetherSpacing.md),
+        padding: const EdgeInsets.all(MekanSpacing.md),
         child: Text(
           _error!,
-          style: AetherTypography.uiCaption.copyWith(
+          style: MekanTypography.uiCaption.copyWith(
             color: Theme.of(context).brightness == Brightness.light
-                ? AetherLightStatus.danger
-                : AetherStatus.danger,
+                ? MekanLightStatus.danger
+                : MekanStatus.danger,
           ),
         ),
       );
@@ -124,8 +124,8 @@ class _SearchViewState extends State<SearchView> {
       return Center(
         child: Text(
           context.l10n.searchNoResults,
-          style: AetherTypography.uiCaption.copyWith(
-            color: AetherThemeTokens.of(context).textTertiary,
+          style: MekanTypography.uiCaption.copyWith(
+            color: MekanThemeTokens.of(context).textTertiary,
           ),
         ),
       );
@@ -134,8 +134,8 @@ class _SearchViewState extends State<SearchView> {
       return Center(
         child: Text(
           context.l10n.searchEmptyPrompt,
-          style: AetherTypography.uiCaption.copyWith(
-            color: AetherThemeTokens.of(context).textTertiary,
+          style: MekanTypography.uiCaption.copyWith(
+            color: MekanThemeTokens.of(context).textTertiary,
           ),
         ),
       );
@@ -149,22 +149,22 @@ class _SearchViewState extends State<SearchView> {
           onTap: () => widget.onOpenResult(h.path, h.line),
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: AetherSpacing.md,
-              vertical: AetherSpacing.xs,
+              horizontal: MekanSpacing.md,
+              vertical: MekanSpacing.xs,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   '$name:${h.line}',
-                  style: AetherTypography.fileName.copyWith(
-                    color: AetherThemeTokens.of(context).accent,
+                  style: MekanTypography.fileName.copyWith(
+                    color: MekanThemeTokens.of(context).accent,
                   ),
                 ),
                 Text(
                   h.preview,
-                  style: AetherTypography.codeSmall.copyWith(
-                    color: AetherThemeTokens.of(context).textSecondary,
+                  style: MekanTypography.codeSmall.copyWith(
+                    color: MekanThemeTokens.of(context).textSecondary,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

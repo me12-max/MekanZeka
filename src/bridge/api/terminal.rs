@@ -128,7 +128,7 @@ pub async fn terminal_shell_run(
     let res = crate::agents::user_terminal::shell_run(
         tool,
         &rt.audit_log,
-        aetheros_terminal::SessionId::from(session_id),
+        mekanzeka_terminal::SessionId::from(session_id),
         &command_line,
         300,
         30_000,
@@ -148,7 +148,7 @@ pub async fn terminal_shell_close(session_id: u64) -> Result<(), String> {
     crate::agents::user_terminal::shell_close(
         user_terminal_tool(rt),
         &rt.audit_log,
-        aetheros_terminal::SessionId::from(session_id),
+        mekanzeka_terminal::SessionId::from(session_id),
     )
     .await
 }
@@ -174,11 +174,11 @@ pub(crate) fn append_workspace_tools(
 
 /// Terminal/git yetenekleri. Runtime başlatılmadan da çağrılabilir (salt okunur).
 pub fn environment_capabilities() -> EnvironmentCapabilitiesResponse {
-    use aetheros_terminal::{ExecutionBackend, ExecutionMode};
+    use mekanzeka_terminal::{ExecutionBackend, ExecutionMode};
 
     let backend = crate::agents::terminal_tool::build_backend();
     let caps = backend.capabilities();
-    let git = aetheros_workspace::default_backend();
+    let git = mekanzeka_workspace::default_backend();
     EnvironmentCapabilitiesResponse {
         terminal_mode: match backend.mode() {
             ExecutionMode::Process => "process",

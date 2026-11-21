@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/commands/command.dart';
-import 'package:aetheros_app/commands/command_search.dart';
+import 'package:mekanzeka_app/commands/command.dart';
+import 'package:mekanzeka_app/commands/command_search.dart';
 
 Command c(String id, String title, {String cat = 'General', String? desc}) =>
     Command(id: id, title: title, category: cat, description: desc, handler: (_) async {});

@@ -8,7 +8,7 @@
 use crate::bridge::api::error::require_runtime;
 use crate::bridge::types::{WorkspaceFileResponse, WorkspaceItem};
 
-fn files_ws() -> Result<std::sync::Arc<aetheros_workspace::Workspace>, String> {
+fn files_ws() -> Result<std::sync::Arc<mekanzeka_workspace::Workspace>, String> {
     let rt = require_runtime()?;
     rt.workspace
         .clone()

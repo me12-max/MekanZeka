@@ -68,7 +68,7 @@ pub async fn compile_wat_to_wasm(
 /// Örnek (Dart):
 /// ```dart
 /// final bytes = await File("my_module.wasm").readAsBytes();
-/// final hash = await AetherApi.uploadWasmModule(bytes: bytes);
+/// final hash = await MekanApi.uploadWasmModule(bytes: bytes);
 /// ```
 pub async fn upload_wasm_module(bytes: Vec<u8>) -> Result<ModuleUploadResponse, String> {
     let rt = require_runtime()?;

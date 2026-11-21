@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/agent/agent_models.dart';
-import 'package:aetheros_app/application/services/agent_audit_projection.dart';
+import 'package:mekanzeka_app/agent/agent_models.dart';
+import 'package:mekanzeka_app/application/services/agent_audit_projection.dart';
 
 String _invoked(String tool, List<String> args, {bool ok = true}) {
   final a = args.map((e) => '"$e"').join(',');

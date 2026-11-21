@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/application/persistence.dart';
-import 'package:aetheros_app/state/app_state.dart';
-import 'package:aetheros_app/state/workbench_state.dart';
-import 'package:aetheros_app/state/editor_state.dart';
+import 'package:mekanzeka_app/application/persistence.dart';
+import 'package:mekanzeka_app/state/app_state.dart';
+import 'package:mekanzeka_app/state/workbench_state.dart';
+import 'package:mekanzeka_app/state/editor_state.dart';
 
 void main() {
   group('WorkbenchPersistence layout snapshot', () {

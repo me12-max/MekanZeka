@@ -9,7 +9,7 @@
 // Çıktı: flutter_app/lib/src/rust/
 //   ├── frb_generated.dart        (FRB altyapısı)
 //   └── api/
-//       └── aetheros.dart         (bu modülden üretilen Dart API)
+//       └── mekanzeka.dart         (bu modülden üretilen Dart API)
 // ============================================================
 
 pub mod agent;

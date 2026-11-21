@@ -268,7 +268,7 @@ impl AgentPlanner {
     }
 
     /// `plan` ile aynı, ama AI planı yoksa/başarısızsa sabit fallback yerine
-    /// niyet boru hattını (`aetheros-intent`) dener: AI → intent → fallback.
+    /// niyet boru hattını (`mekanzeka-intent`) dener: AI → intent → fallback.
     ///
     /// `plan()` bilerek değişmedi: mevcut testler/akışlar router yokken sabit
     /// fallback'e bağlı. Çalışma zamanında bu yola geçmek için çağrı noktasını
@@ -277,7 +277,7 @@ impl AgentPlanner {
         objective: String,
         router: Option<Arc<ProviderRouter>>,
         tools: &[Arc<dyn AgentTool>],
-        constraints: aetheros_intent::Constraints,
+        constraints: mekanzeka_intent::Constraints,
     ) -> AgentPlan {
         if let Some(router) = router
             && let Some(plan) = Self::ai_plan(objective.clone(), &router, tools).await
@@ -302,7 +302,7 @@ impl AgentPlanner {
         let tool_names: Vec<&str> = tools.iter().map(|t| t.name()).collect();
 
         let system = if tool_names.is_empty() {
-            r#"You are an AetherOS agent planner.
+            r#"You are an MekanZeka agent planner.
 Given an objective, output a JSON plan with this exact structure:
 {"steps": [{"name": "step_name", "retryable": true}]}
 No tools are available right now — never set "tool_name".
@@ -310,7 +310,7 @@ Output ONLY valid JSON, no explanation."#
                 .to_string()
         } else {
             format!(
-                r#"You are an AetherOS agent planner.
+                r#"You are an MekanZeka agent planner.
 Given an objective, output a JSON plan with this exact structure:
 {{"steps": [{{"name": "step_name", "retryable": true, "tool_name": "...", "arguments": ["..."]}}]}}
 
@@ -429,7 +429,7 @@ Output ONLY valid JSON, no explanation."#,
         };
 
         let system = format!(
-            r#"You are an AetherOS autonomous agent. Given an objective and the steps
+            r#"You are an MekanZeka autonomous agent. Given an objective and the steps
 taken so far (with their results), decide the SINGLE next step — or
 say the objective is already complete.
 

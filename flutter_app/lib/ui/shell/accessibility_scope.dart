@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../design/foundation/accessibility.dart';
 
-/// Provides [AetherAccessibility] resolved from MediaQuery to the subtree.
+/// Provides [MekanAccessibility] resolved from MediaQuery to the subtree.
 class AccessibilityScope extends InheritedWidget {
   const AccessibilityScope({
     super.key,
@@ -10,12 +10,12 @@ class AccessibilityScope extends InheritedWidget {
     required super.child,
   });
 
-  final AetherAccessibility accessibility;
+  final MekanAccessibility accessibility;
 
-  static AetherAccessibility of(BuildContext context) {
+  static MekanAccessibility of(BuildContext context) {
     final scope =
         context.dependOnInheritedWidgetOfExactType<AccessibilityScope>();
-    return scope?.accessibility ?? AetherAccessibility.of(context);
+    return scope?.accessibility ?? MekanAccessibility.of(context);
   }
 
   @override
@@ -32,7 +32,7 @@ class AccessibilityHost extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AccessibilityScope(
-      accessibility: AetherAccessibility.of(context),
+      accessibility: MekanAccessibility.of(context),
       child: child,
     );
   }

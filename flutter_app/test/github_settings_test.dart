@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/features/github/data/github_service.dart';
+import 'package:mekanzeka_app/features/github/data/github_service.dart';
 
 void main() {
   group('GithubService.validateRepo', () {

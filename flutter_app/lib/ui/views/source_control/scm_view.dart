@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../application/services/git_service.dart';
 import '../../../state/app_state.dart';
 import '../../../state/git_state.dart';
-import '../../design/aether_theme.dart';
+import '../../design/mekan_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
 class ScmView extends StatefulWidget {
@@ -49,17 +49,17 @@ class _ScmViewState extends State<ScmView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.all(AetherSpacing.sm),
+          padding: const EdgeInsets.all(MekanSpacing.sm),
           child: Row(
             children: [
-              Icon(AetherIcons.branch,
-                  size: 14, color: AetherThemeTokens.of(context).textSecondary),
+              Icon(MekanIcons.branch,
+                  size: 14, color: MekanThemeTokens.of(context).textSecondary),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   g.branch ?? (noRepo ? context.l10n.noRepository : '—'),
-                  style: AetherTypography.uiCaption.copyWith(
-                    color: AetherThemeTokens.of(context).textPrimary,
+                  style: MekanTypography.uiCaption.copyWith(
+                    color: MekanThemeTokens.of(context).textPrimary,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -72,8 +72,8 @@ class _ScmViewState extends State<ScmView> {
                 )
               else
                 IconButton(
-                  icon: const Icon(AetherIcons.refresh, size: 16),
-                  color: AetherThemeTokens.of(context).textSecondary,
+                  icon: const Icon(MekanIcons.refresh, size: 16),
+                  color: MekanThemeTokens.of(context).textSecondary,
                   onPressed: () => widget.git.refresh(),
                   padding: EdgeInsets.zero,
                   constraints:
@@ -84,16 +84,16 @@ class _ScmViewState extends State<ScmView> {
         ),
         if (!noRepo)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AetherSpacing.sm),
+            padding: const EdgeInsets.symmetric(horizontal: MekanSpacing.sm),
             child: TextField(
               controller: _message,
-              style: AetherTypography.uiBody
-                  .copyWith(color: AetherThemeTokens.of(context).textPrimary),
+              style: MekanTypography.uiBody
+                  .copyWith(color: MekanThemeTokens.of(context).textPrimary),
               decoration: InputDecoration(
                 hintText: context.l10n.commitMessage,
                 isDense: true,
                 suffixIcon: IconButton(
-                  icon: const Icon(AetherIcons.check, size: 16),
+                  icon: const Icon(MekanIcons.check, size: 16),
                   onPressed: g.isLoading
                       ? null
                       : () async {
@@ -112,38 +112,38 @@ class _ScmViewState extends State<ScmView> {
           ),
         if (g.error != null)
           Padding(
-            padding: const EdgeInsets.all(AetherSpacing.sm),
+            padding: const EdgeInsets.all(MekanSpacing.sm),
             child: Text(
               g.error!,
-              style: AetherTypography.uiMicro
-                  .copyWith(color: AetherStatus.danger),
+              style: MekanTypography.uiMicro
+                  .copyWith(color: MekanStatus.danger),
             ),
           ),
         Expanded(
           child: noRepo
               ? Center(
                   child: Padding(
-                    padding: const EdgeInsets.all(AetherSpacing.md),
+                    padding: const EdgeInsets.all(MekanSpacing.md),
                     child: Text(
                       context.l10n.noGitRepo,
                       textAlign: TextAlign.center,
-                      style: AetherTypography.uiCaption.copyWith(
-                        color: AetherThemeTokens.of(context).textTertiary,
+                      style: MekanTypography.uiCaption.copyWith(
+                        color: MekanThemeTokens.of(context).textTertiary,
                       ),
                     ),
                   ),
                 )
               : ListView(
-                  padding: const EdgeInsets.all(AetherSpacing.sm),
+                  padding: const EdgeInsets.all(MekanSpacing.sm),
                   children: [
                     if (staged.isEmpty && unstaged.isEmpty && !g.isLoading)
                       Padding(
                         padding: const EdgeInsets.symmetric(
-                            vertical: AetherSpacing.md),
+                            vertical: MekanSpacing.md),
                         child: Text(
                           context.l10n.noChanges,
-                          style: AetherTypography.uiCaption.copyWith(
-                            color: AetherThemeTokens.of(context).textTertiary,
+                          style: MekanTypography.uiCaption.copyWith(
+                            color: MekanThemeTokens.of(context).textTertiary,
                           ),
                         ),
                       ),
@@ -193,8 +193,8 @@ class _Section extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Text(
             '$title (${entries.length})',
-            style: AetherTypography.uiMicro.copyWith(
-              color: AetherThemeTokens.of(context).textTertiary,
+            style: MekanTypography.uiMicro.copyWith(
+              color: MekanThemeTokens.of(context).textTertiary,
               letterSpacing: 0.6,
             ),
           ),
@@ -208,7 +208,7 @@ class _Section extends StatelessWidget {
                 children: [
                   Text(
                     _letter(e.status),
-                    style: AetherTypography.uiMicro.copyWith(
+                    style: MekanTypography.uiMicro.copyWith(
                       color: _color(context, e.status),
                       fontWeight: FontWeight.w600,
                     ),
@@ -217,8 +217,8 @@ class _Section extends StatelessWidget {
                   Expanded(
                     child: Text(
                       e.path,
-                      style: AetherTypography.fileName.copyWith(
-                        color: AetherThemeTokens.of(context).textPrimary,
+                      style: MekanTypography.fileName.copyWith(
+                        color: MekanThemeTokens.of(context).textPrimary,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -227,8 +227,8 @@ class _Section extends StatelessWidget {
                     onPressed: () => onAction(e),
                     child: Text(
                       actionLabel,
-                      style: AetherTypography.uiMicro.copyWith(
-                        color: AetherThemeTokens.of(context).accent,
+                      style: MekanTypography.uiMicro.copyWith(
+                        color: MekanThemeTokens.of(context).accent,
                       ),
                     ),
                   ),
@@ -251,11 +251,11 @@ class _Section extends StatelessWidget {
       };
 
   Color _color(BuildContext context, String s) => switch (s) {
-        'added' => AetherGit.colorOfFor(context, AetherGitChange.added),
-        'modified' => AetherGit.colorOfFor(context, AetherGitChange.modified),
-        'deleted' => AetherGit.colorOfFor(context, AetherGitChange.deleted),
-        'untracked' => AetherGit.colorOfFor(context, AetherGitChange.untracked),
-        'conflict' => AetherGit.colorOfFor(context, AetherGitChange.conflict),
-        _ => AetherThemeTokens.of(context).textSecondary,
+        'added' => MekanGit.colorOfFor(context, MekanGitChange.added),
+        'modified' => MekanGit.colorOfFor(context, MekanGitChange.modified),
+        'deleted' => MekanGit.colorOfFor(context, MekanGitChange.deleted),
+        'untracked' => MekanGit.colorOfFor(context, MekanGitChange.untracked),
+        'conflict' => MekanGit.colorOfFor(context, MekanGitChange.conflict),
+        _ => MekanThemeTokens.of(context).textSecondary,
       };
 }

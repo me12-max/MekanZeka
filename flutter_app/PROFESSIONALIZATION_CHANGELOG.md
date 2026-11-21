@@ -1,4 +1,4 @@
-# AetherOS Flutter — Professionalization Changelog
+# MekanZeka Flutter — Professionalization Changelog
 
 ## 2026-09-13
 
@@ -9,7 +9,7 @@
 - Workflow retry step cache persist edildi.
 - Workflow JSON validator eklendi.
 - Script Editor'da save/compile-deploy ayrıştırıldı.
-- WASM binary backup/restore için `.aetheros` ZIP formatı eklendi.
+- WASM binary backup/restore için `.mekanzeka` ZIP formatı eklendi.
 - Ortak Material 3 theme/design token katmanı eklendi.
 - GestureDetector tabanlı dokunulabilir kontroller InkWell'e taşındı.
 - Global kullanıcı-facing error mapper eklendi.

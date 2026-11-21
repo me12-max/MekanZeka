@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import '../../api/aetheros_api.dart';
+import '../../api/mekanzeka_api.dart';
 import '../../core/app_log.dart';
 import 'workspace_service.dart';
 
@@ -33,7 +33,7 @@ class WorkspaceWatchBus {
     if (_running) return;
     _running = true;
     try {
-      await AetherApi.workspaceWatchStart();
+      await MekanApi.workspaceWatchStart();
     } catch (e) {
       // Expected when watch feature is off or backend not ready.
       _watchUnavailable = true;
@@ -46,7 +46,7 @@ class WorkspaceWatchBus {
     if (_controller.isClosed || _watchUnavailable || _draining) return;
     _draining = true;
     try {
-      final hits = await AetherApi.workspaceWatchDrain(maxEvents: maxEventsPerDrain);
+      final hits = await MekanApi.workspaceWatchDrain(maxEvents: maxEventsPerDrain);
       for (final h in hits) {
         _controller.add(WorkspaceChangeEvent(
           path: h.path,
@@ -69,7 +69,7 @@ class WorkspaceWatchBus {
       if (_drainFailures >= _restartAfterFailures) {
         _drainFailures = 0;
         try {
-          await AetherApi.workspaceWatchStart();
+          await MekanApi.workspaceWatchStart();
         } catch (e2, st2) {
           AppLog.warn('[WorkspaceWatchBus] yeniden başlatılamadı; kapatıldı', e2, st2);
           _watchUnavailable = true;

@@ -1,4 +1,4 @@
-// AetherOS — Audit log (Faz 5 / Operasyon)
+// MekanZeka — Audit log (Faz 5 / Operasyon)
 // Uses AuditService via ServiceScope.
 
 import 'package:flutter/material.dart';
@@ -8,10 +8,10 @@ import '../../../application/service_scope.dart';
 import '../../../core/app_error.dart';
 import '../domain/audit_format.dart';
 import '../../../core/lifecycle_poller.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
-import '../../../ui/design/aether_theme.dart';
+import '../../../src/rust/api/mekanzeka.dart' as rust;
+import '../../../ui/design/mekan_theme.dart';
 
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 class AuditScreen extends StatefulWidget {
   const AuditScreen({super.key});
 
@@ -63,10 +63,10 @@ class _AuditScreenState extends State<AuditScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
     final warning =
-        isLight ? AetherLightStatus.warning : AetherStatus.warning;
+        isLight ? MekanLightStatus.warning : MekanStatus.warning;
 
     final shown = _events
         .where((e) => auditMatches(_filter, e.kindLabel, e.summary))
@@ -80,7 +80,7 @@ class _AuditScreenState extends State<AuditScreen> {
         elevation: 0,
         title: Text(
           context.l10n.auditLogsTitle,
-          style: AetherTypography.uiSubtitle.copyWith(color: t.textPrimary),
+          style: MekanTypography.uiSubtitle.copyWith(color: t.textPrimary),
         ),
         actions: [
           IconButton(
@@ -98,7 +98,7 @@ class _AuditScreenState extends State<AuditScreen> {
             child: ListView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(
-                horizontal: AetherSpacing.md,
+                horizontal: MekanSpacing.md,
                 vertical: 6,
               ),
               children: [
@@ -108,7 +108,7 @@ class _AuditScreenState extends State<AuditScreen> {
                     child: FilterChip(
                       label: Text(
                         auditFilterLabel(f),
-                        style: AetherTypography.uiCaption.copyWith(
+                        style: MekanTypography.uiCaption.copyWith(
                           color: _filter == f ? t.onAccent : t.textSecondary,
                         ),
                       ),
@@ -125,10 +125,10 @@ class _AuditScreenState extends State<AuditScreen> {
           ),
           if (_error != null)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AetherSpacing.md),
+              padding: const EdgeInsets.symmetric(horizontal: MekanSpacing.md),
               child: Text(
                 context.l10n.listRefreshFailed('$_error'),
-                style: AetherTypography.uiCaption.copyWith(color: warning),
+                style: MekanTypography.uiCaption.copyWith(color: warning),
               ),
             ),
           Expanded(child: _body(shown, t)),
@@ -137,19 +137,19 @@ class _AuditScreenState extends State<AuditScreen> {
     );
   }
 
-  Widget _body(List<rust.AuditEvent> shown, AetherThemeTokens t) {
+  Widget _body(List<rust.AuditEvent> shown, MekanThemeTokens t) {
     if (_loading) {
-      return const AetherLoadingView();
+      return const MekanLoadingView();
     }
     if (_error != null && shown.isEmpty) {
-      return AetherErrorView(
+      return MekanErrorView(
         title: context.l10n.errorGeneric,
         message: _error,
         onRetry: () => _load(),
       );
     }
     if (shown.isEmpty) {
-      return AetherEmptyView(
+      return MekanEmptyView(
         icon: Icons.fact_check_outlined,
         title: context.l10n.noRecords,
         message: context.l10n.noAuditEventsForFilter,
@@ -163,7 +163,7 @@ class _AuditScreenState extends State<AuditScreen> {
       onRefresh: _load,
       child: ListView.builder(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(AetherSpacing.md),
+        padding: const EdgeInsets.all(MekanSpacing.md),
         itemCount: shown.length,
         itemBuilder: (_, i) =>
             AuditTile(event: shown[i], showExecution: true),
@@ -185,10 +185,10 @@ class AuditTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
     final danger =
-        isLight ? AetherLightStatus.danger : AetherStatus.danger;
+        isLight ? MekanLightStatus.danger : MekanStatus.danger;
     final problem = auditIsProblem(event.kindLabel, event.summary);
     final titleColor = problem ? danger : t.textPrimary;
     final out = parseOutputPreview(event.detailsJson);
@@ -198,7 +198,7 @@ class AuditTile extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: t.panel,
-        borderRadius: AetherRadius.cardR,
+        borderRadius: MekanRadius.cardR,
         border: Border.all(
           color: problem ? danger.withOpacity(0.45) : t.border,
         ),
@@ -211,7 +211,7 @@ class AuditTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   auditTitle(event.kindLabel),
-                  style: AetherTypography.uiLabel.copyWith(
+                  style: MekanTypography.uiLabel.copyWith(
                     color: titleColor,
                     fontWeight: FontWeight.w700,
                   ),
@@ -219,7 +219,7 @@ class AuditTile extends StatelessWidget {
               ),
               Text(
                 clockLabel(event.createdAt),
-                style: AetherTypography.uiMicro.copyWith(
+                style: MekanTypography.uiMicro.copyWith(
                   color: t.textTertiary,
                 ),
               ),
@@ -228,14 +228,14 @@ class AuditTile extends StatelessWidget {
           if (showExecution)
             Text(
               context.l10n.executionShort(shortId(event.executionId)),
-              style: AetherTypography.uiMicro.copyWith(
+              style: MekanTypography.uiMicro.copyWith(
                 color: t.textTertiary,
               ),
             ),
           const SizedBox(height: 6),
           SelectableText(
             event.summary,
-            style: AetherTypography.codeSmall.copyWith(
+            style: MekanTypography.codeSmall.copyWith(
               color: t.textSecondary,
               height: 1.35,
             ),
@@ -244,7 +244,7 @@ class AuditTile extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               outputLabel(out),
-              style: AetherTypography.uiCaption.copyWith(
+              style: MekanTypography.uiCaption.copyWith(
                 color: t.textTertiary,
               ),
             ),

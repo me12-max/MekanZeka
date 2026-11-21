@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../foundation/colors.dart';
 
 /// Git change kind used across explorer, diff, SCM views.
-enum AetherGitChange {
+enum MekanGitChange {
   added,
   modified,
   deleted,
@@ -14,90 +14,90 @@ enum AetherGitChange {
   staged,
 }
 
-/// AetherOS Semantic — Git State Colors
+/// MekanZeka Semantic — Git State Colors
 ///
 /// First-class git visual language. Same colors in explorer badges,
 /// diff gutters, SCM lists, and status bar.
 ///
 /// Dark values remain the static defaults (backward compatible).
-/// Prefer [AetherGit.colorOfFor] when the widget must respect brightness.
-abstract final class AetherGit {
+/// Prefer [MekanGit.colorOfFor] when the widget must respect brightness.
+abstract final class MekanGit {
   // Dark / default (high chroma on dark surfaces)
-  static const Color added = AetherColorPrimitives.green400;
-  static const Color modified = AetherColorPrimitives.amber400;
-  static const Color deleted = AetherColorPrimitives.red400;
-  static const Color renamed = AetherColorPrimitives.blue400;
-  static const Color untracked = AetherColorPrimitives.teal400;
-  static const Color conflict = AetherColorPrimitives.purple400;
-  static const Color ignored = AetherColorPrimitives.neutral600;
-  static const Color staged = AetherColorPrimitives.accent400;
+  static const Color added = MekanColorPrimitives.green400;
+  static const Color modified = MekanColorPrimitives.amber400;
+  static const Color deleted = MekanColorPrimitives.red400;
+  static const Color renamed = MekanColorPrimitives.blue400;
+  static const Color untracked = MekanColorPrimitives.teal400;
+  static const Color conflict = MekanColorPrimitives.purple400;
+  static const Color ignored = MekanColorPrimitives.neutral600;
+  static const Color staged = MekanColorPrimitives.accent400;
 
   // Light-theme foregrounds (plan-aligned solid statuses for contrast on white)
-  static const Color addedLight = AetherColorPrimitives.lightSuccess;
-  static const Color modifiedLight = AetherColorPrimitives.lightWarning;
-  static const Color deletedLight = AetherColorPrimitives.lightDanger;
-  static const Color renamedLight = AetherColorPrimitives.lightInfo;
+  static const Color addedLight = MekanColorPrimitives.lightSuccess;
+  static const Color modifiedLight = MekanColorPrimitives.lightWarning;
+  static const Color deletedLight = MekanColorPrimitives.lightDanger;
+  static const Color renamedLight = MekanColorPrimitives.lightInfo;
   static const Color untrackedLight = Color(0xFF0F766E);
   static const Color conflictLight = Color(0xFF7C3AED);
-  static const Color ignoredLight = AetherColorPrimitives.lightTextTertiary;
-  static const Color stagedLight = AetherColorPrimitives.accentLight;
+  static const Color ignoredLight = MekanColorPrimitives.lightTextTertiary;
+  static const Color stagedLight = MekanColorPrimitives.accentLight;
 
   /// Diff line backgrounds (editor gutter / inline diff).
   static final Color diffAddedBg =
-      AetherColorPrimitives.withAlpha(AetherColorPrimitives.green400, 0.12);
+      MekanColorPrimitives.withAlpha(MekanColorPrimitives.green400, 0.12);
   static final Color diffDeletedBg =
-      AetherColorPrimitives.withAlpha(AetherColorPrimitives.red400, 0.12);
+      MekanColorPrimitives.withAlpha(MekanColorPrimitives.red400, 0.12);
   static final Color diffModifiedBg =
-      AetherColorPrimitives.withAlpha(AetherColorPrimitives.amber400, 0.10);
+      MekanColorPrimitives.withAlpha(MekanColorPrimitives.amber400, 0.10);
 
   static final Color diffAddedBgLight =
-      AetherColorPrimitives.withAlpha(AetherColorPrimitives.lightSuccess, 0.12);
+      MekanColorPrimitives.withAlpha(MekanColorPrimitives.lightSuccess, 0.12);
   static final Color diffDeletedBgLight =
-      AetherColorPrimitives.withAlpha(AetherColorPrimitives.lightDanger, 0.12);
+      MekanColorPrimitives.withAlpha(MekanColorPrimitives.lightDanger, 0.12);
   static final Color diffModifiedBgLight =
-      AetherColorPrimitives.withAlpha(AetherColorPrimitives.lightWarning, 0.12);
+      MekanColorPrimitives.withAlpha(MekanColorPrimitives.lightWarning, 0.12);
 
-  static Color colorOf(AetherGitChange change) {
+  static Color colorOf(MekanGitChange change) {
     switch (change) {
-      case AetherGitChange.added:
+      case MekanGitChange.added:
         return added;
-      case AetherGitChange.modified:
+      case MekanGitChange.modified:
         return modified;
-      case AetherGitChange.deleted:
+      case MekanGitChange.deleted:
         return deleted;
-      case AetherGitChange.renamed:
+      case MekanGitChange.renamed:
         return renamed;
-      case AetherGitChange.untracked:
+      case MekanGitChange.untracked:
         return untracked;
-      case AetherGitChange.conflict:
+      case MekanGitChange.conflict:
         return conflict;
-      case AetherGitChange.ignored:
+      case MekanGitChange.ignored:
         return ignored;
-      case AetherGitChange.staged:
+      case MekanGitChange.staged:
         return staged;
     }
   }
 
   /// Brightness-aware git color for explorer / SCM / diff text.
-  static Color colorOfFor(BuildContext context, AetherGitChange change) {
+  static Color colorOfFor(BuildContext context, MekanGitChange change) {
     final light = Theme.of(context).brightness == Brightness.light;
     if (!light) return colorOf(change);
     switch (change) {
-      case AetherGitChange.added:
+      case MekanGitChange.added:
         return addedLight;
-      case AetherGitChange.modified:
+      case MekanGitChange.modified:
         return modifiedLight;
-      case AetherGitChange.deleted:
+      case MekanGitChange.deleted:
         return deletedLight;
-      case AetherGitChange.renamed:
+      case MekanGitChange.renamed:
         return renamedLight;
-      case AetherGitChange.untracked:
+      case MekanGitChange.untracked:
         return untrackedLight;
-      case AetherGitChange.conflict:
+      case MekanGitChange.conflict:
         return conflictLight;
-      case AetherGitChange.ignored:
+      case MekanGitChange.ignored:
         return ignoredLight;
-      case AetherGitChange.staged:
+      case MekanGitChange.staged:
         return stagedLight;
     }
   }
@@ -125,23 +125,23 @@ abstract final class AetherGit {
   }
 
   /// Single-letter badge label (M, A, D, R, U, C, I, S).
-  static String badgeOf(AetherGitChange change) {
+  static String badgeOf(MekanGitChange change) {
     switch (change) {
-      case AetherGitChange.added:
+      case MekanGitChange.added:
         return 'A';
-      case AetherGitChange.modified:
+      case MekanGitChange.modified:
         return 'M';
-      case AetherGitChange.deleted:
+      case MekanGitChange.deleted:
         return 'D';
-      case AetherGitChange.renamed:
+      case MekanGitChange.renamed:
         return 'R';
-      case AetherGitChange.untracked:
+      case MekanGitChange.untracked:
         return 'U';
-      case AetherGitChange.conflict:
+      case MekanGitChange.conflict:
         return 'C';
-      case AetherGitChange.ignored:
+      case MekanGitChange.ignored:
         return 'I';
-      case AetherGitChange.staged:
+      case MekanGitChange.staged:
         return 'S';
     }
   }

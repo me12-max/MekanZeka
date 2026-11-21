@@ -1,6 +1,6 @@
-import 'package:aetheros_app/application/services/agent_service.dart' show AgentMessageAttachment;
-import 'package:aetheros_app/application/services/agent_audit_format.dart';
-import 'package:aetheros_app/application/services/agent_wasm_attachments.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart' show AgentMessageAttachment;
+import 'package:mekanzeka_app/application/services/agent_audit_format.dart';
+import 'package:mekanzeka_app/application/services/agent_wasm_attachments.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _wasm = [

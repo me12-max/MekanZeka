@@ -1,6 +1,6 @@
 // flutter_app/android/app/build.gradle
 //
-// AetherOS Android build konfigürasyonu.
+// MekanZeka Android build konfigürasyonu.
 // Rust .so dosyasını jniLibs'den yükler.
 //
 // Flutter 3.47 + AGP 9.1.0 + Java 17 + Kotlin 2.4.0
@@ -24,7 +24,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace "com.aetheros.app"
+    namespace "com.mekanzeka.app"
 
     // Flutter 3.47 defaults: compileSdk/targetSdk API 36
     compileSdk = flutter.compileSdkVersion
@@ -40,7 +40,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.aetheros.app"
+        applicationId "com.mekanzeka.app"
         // sentry_flutter 10 en az API 26 ister (Flutter 3.47 varsayılanı 24).
         minSdk = Math.max(flutter.minSdkVersion, 26)
         targetSdk = flutter.targetSdkVersion
@@ -89,8 +89,8 @@ android {
 
     // Rust tarafından üretilen .so dosyaları buraya kopyalanır:
     // android/app/src/main/jniLibs/
-    //   arm64-v8a/   → libaetheros.so
-    //   armeabi-v7a/ → libaetheros.so
+    //   arm64-v8a/   → libmekanzeka.so
+    //   armeabi-v7a/ → libmekanzeka.so
     sourceSets {
         main {
             jniLibs.srcDirs = ["src/main/jniLibs"]

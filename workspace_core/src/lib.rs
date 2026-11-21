@@ -1,4 +1,4 @@
-//! AetherOS Workspace Engine — coding-agent workspace core.
+//! MekanZeka Workspace Engine — coding-agent workspace core.
 //!
 //! Capabilities:
 //!   * guarded filesystem (path_guard: traversal, symlink, `.git` protection)

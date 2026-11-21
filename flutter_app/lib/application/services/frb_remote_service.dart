@@ -1,12 +1,12 @@
-import '../../api/aetheros_api.dart';
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../api/mekanzeka_api.dart';
+import '../../src/rust/api/mekanzeka.dart' as rust;
 import 'remote_service.dart';
 
-/// Production [RemoteService] via [AetherApi] → FRB → Rust runtime.
+/// Production [RemoteService] via [MekanApi] → FRB → Rust runtime.
 class FrbRemoteService implements RemoteService {
   @override
   Future<rust.ClusterStatusResponse> clusterStatus() {
-    return AetherApi.getClusterStatus();
+    return MekanApi.getClusterStatus();
   }
 
   @override
@@ -14,7 +14,7 @@ class FrbRemoteService implements RemoteService {
     required String address,
     List<String> capabilities = const ['wasm'],
   }) {
-    return AetherApi.registerNode(
+    return MekanApi.registerNode(
       address: address,
       capabilities: capabilities,
     );
@@ -22,17 +22,17 @@ class FrbRemoteService implements RemoteService {
 
   @override
   Future<rust.MetricsSnapshot> metrics() {
-    return AetherApi.getMetrics();
+    return MekanApi.getMetrics();
   }
 
   @override
   Future<rust.RuntimeInfo> runtimeInfo() {
-    return AetherApi.getRuntimeInfo();
+    return MekanApi.getRuntimeInfo();
   }
 
   @override
   Future<bool> isReady() {
-    return AetherApi.isReady();
+    return MekanApi.isReady();
   }
 
   @override

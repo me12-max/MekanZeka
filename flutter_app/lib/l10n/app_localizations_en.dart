@@ -88,9 +88,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get apiKeyStored => '•••••••• saved — enter a new key to change';
   @override
-  String get appInitFailed => 'AetherApplication failed to start.';
+  String get appInitFailed => 'MekanApplication failed to start.';
   @override
-  String get appTitle => 'AetherOS';
+  String get appTitle => 'MekanZeka';
   @override
   String get apply => 'Apply';
   @override
@@ -146,11 +146,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupRestoreSubtitle => 'WASM modules and script cache — API keys are not included in backups';
   @override
-  String get backupSaveDialog => 'Save AetherOS backup';
+  String get backupSaveDialog => 'Save MekanZeka backup';
   @override
   String get backupTitle => 'Backup';
   @override
-  String get backupV2Note => 'AetherOS v2 backups store real WASM binaries inside the ZIP.';
+  String get backupV2Note => 'MekanZeka v2 backups store real WASM binaries inside the ZIP.';
   @override
   String get bottomPanel => 'Bottom panel';
   @override
@@ -1126,7 +1126,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String awaitingApprovalTool(String tool) => 'Awaiting approval: $tool';
   @override
-  String backupInfo(String note) => 'An AetherOS v2 backup bundles the real WASM binary files into a ZIP. $note';
+  String backupInfo(String note) => 'An MekanZeka v2 backup bundles the real WASM binary files into a ZIP. $note';
   @override
   String builtinCommandsList(String commands) => 'Built-in mode: only these commands are available on this device:\n$commands';
   @override

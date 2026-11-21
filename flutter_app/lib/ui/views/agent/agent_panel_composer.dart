@@ -16,10 +16,10 @@ class _CapabilityStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
     final warning =
-        isLight ? AetherLightStatus.warning : AetherStatus.warning;
+        isLight ? MekanLightStatus.warning : MekanStatus.warning;
 
     return Container(
       decoration: BoxDecoration(
@@ -33,7 +33,7 @@ class _CapabilityStrip extends StatelessWidget {
             onTap: onToggleExpand,
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: AetherSpacing.sm,
+                horizontal: MekanSpacing.sm,
                 vertical: 6,
               ),
               child: Row(
@@ -43,7 +43,7 @@ class _CapabilityStrip extends StatelessWidget {
                   Expanded(
                     child: Text(
                       context.l10n.permissionsSummary(localizedCapabilitySummary(selected, context.l10n)),
-                      style: AetherTypography.uiMicro.copyWith(
+                      style: MekanTypography.uiMicro.copyWith(
                         color: t.textSecondary,
                       ),
                       overflow: TextOverflow.ellipsis,
@@ -63,9 +63,9 @@ class _CapabilityStrip extends StatelessWidget {
           if (expanded) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                AetherSpacing.sm,
+                MekanSpacing.sm,
                 0,
-                AetherSpacing.sm,
+                MekanSpacing.sm,
                 8,
               ),
               child: Wrap(
@@ -76,7 +76,7 @@ class _CapabilityStrip extends StatelessWidget {
                     FilterChip(
                       label: Text(
                         localizedCapabilityLabel(c, context.l10n),
-                        style: AetherTypography.uiMicro.copyWith(
+                        style: MekanTypography.uiMicro.copyWith(
                           color: selected.contains(c.id)
                               ? t.onAccent
                               : t.textPrimary,
@@ -109,7 +109,7 @@ class _CapabilityStrip extends StatelessWidget {
                       Expanded(
                         child: Text(
                           '${localizedCapabilityLabel(c, context.l10n)}: ${localizedCapabilityDescription(c, context.l10n)}',
-                          style: AetherTypography.uiMicro.copyWith(
+                          style: MekanTypography.uiMicro.copyWith(
                             color: warning,
                           ),
                         ),
@@ -269,12 +269,12 @@ class _ComposerState extends State<_Composer> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final borderSide = BorderSide(color: t.border);
     final focusSide = BorderSide(color: t.accent, width: 1.5);
 
     return Container(
-      padding: const EdgeInsets.all(AetherSpacing.sm),
+      padding: const EdgeInsets.all(MekanSpacing.sm),
       decoration: BoxDecoration(
         color: t.chrome,
         border: Border(top: BorderSide(color: t.border)),
@@ -296,7 +296,7 @@ class _ComposerState extends State<_Composer> {
                           size: 14, color: t.accent),
                       label: Text(
                         _attachments[i].name,
-                        style: AetherTypography.uiMicro.copyWith(
+                        style: MekanTypography.uiMicro.copyWith(
                           color: t.textPrimary,
                         ),
                       ),
@@ -337,7 +337,7 @@ class _ComposerState extends State<_Composer> {
                   enabled: widget.enabled,
                   minLines: 1,
                   maxLines: 5,
-                  style: AetherTypography.agentMessage.copyWith(
+                  style: MekanTypography.agentMessage.copyWith(
                     color: t.textPrimary,
                   ),
                   onSubmitted: widget.enabled ? (_) => _submit() : null,
@@ -345,38 +345,38 @@ class _ComposerState extends State<_Composer> {
                     hintText: widget.enabled
                         ? context.l10n.agentHintMessage
                         : 'Önce “Yeni oturum” başlatın',
-                    hintStyle: AetherTypography.uiCaption.copyWith(
+                    hintStyle: MekanTypography.uiCaption.copyWith(
                       color: t.textTertiary,
                     ),
                     isDense: true,
                     filled: true,
                     fillColor: t.input,
                     contentPadding: const EdgeInsets.symmetric(
-                      horizontal: AetherSpacing.sm,
-                      vertical: AetherSpacing.sm,
+                      horizontal: MekanSpacing.sm,
+                      vertical: MekanSpacing.sm,
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: AetherRadius.inputR,
+                      borderRadius: MekanRadius.inputR,
                       borderSide: borderSide,
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: AetherRadius.inputR,
+                      borderRadius: MekanRadius.inputR,
                       borderSide: borderSide,
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: AetherRadius.inputR,
+                      borderRadius: MekanRadius.inputR,
                       borderSide: focusSide,
                     ),
                     disabledBorder: OutlineInputBorder(
-                      borderRadius: AetherRadius.inputR,
+                      borderRadius: MekanRadius.inputR,
                       borderSide: borderSide,
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: AetherSpacing.xs),
+              const SizedBox(width: MekanSpacing.xs),
               IconButton(
-                icon: const Icon(AetherIcons.submit, size: 18),
+                icon: const Icon(MekanIcons.submit, size: 18),
                 color: t.accent,
                 tooltip: context.l10n.send,
                 onPressed: widget.enabled ? _submit : null,

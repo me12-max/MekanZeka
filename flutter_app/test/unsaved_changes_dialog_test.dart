@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/ui/overlays/unsaved_changes_dialog.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/ui/overlays/unsaved_changes_dialog.dart';
 
 void main() {
   Future<UnsavedChangesAction?> openAndTap(

@@ -6,12 +6,12 @@ import '../widgets/editor_accessory_bar.dart';
 import 'mobile_nav_handle.dart';
 
 /// Editör alanını sarar; yazılım klavyesi açık VE odak editörün içindeyken
-/// klavyenin hemen üstünde [AetherEditorAccessoryBar] gösterir.
+/// klavyenin hemen üstünde [MekanEditorAccessoryBar] gösterir.
 ///
 /// Odak koşulu: Bul alanı / arama kutusu gibi başka bir alana yazılırken çubuk
 /// çıkmasın (Tab/ok gibi eylemler editöre gider, kafa karıştırırdı).
-class AetherEditorAccessoryHost extends StatefulWidget {
-  const AetherEditorAccessoryHost({
+class MekanEditorAccessoryHost extends StatefulWidget {
+  const MekanEditorAccessoryHost({
     super.key,
     required this.resolveController,
     required this.onRunCommand,
@@ -26,11 +26,11 @@ class AetherEditorAccessoryHost extends StatefulWidget {
   final Widget child;
 
   @override
-  State<AetherEditorAccessoryHost> createState() =>
-      _AetherEditorAccessoryHostState();
+  State<MekanEditorAccessoryHost> createState() =>
+      _MekanEditorAccessoryHostState();
 }
 
-class _AetherEditorAccessoryHostState extends State<AetherEditorAccessoryHost> {
+class _MekanEditorAccessoryHostState extends State<MekanEditorAccessoryHost> {
   /// Odak almaz; yalnızca altındaki herhangi bir düğüme odak gelince `hasFocus`.
   final _scope = FocusNode(
     debugLabel: 'EditorAccessoryScope',
@@ -66,12 +66,12 @@ class _AetherEditorAccessoryHostState extends State<AetherEditorAccessoryHost> {
 
   @override
   Widget build(BuildContext context) {
-    return AetherKeyboardAware(
+    return MekanKeyboardAware(
       builder: (context, keyboardOpen) => Column(
         children: [
           Expanded(child: Focus(focusNode: _scope, child: widget.child)),
           if (keyboardOpen && _scope.hasFocus)
-            AetherEditorAccessoryBar(
+            MekanEditorAccessoryBar(
               onInsert: (s) => widget.resolveController()?.insertAtCursor(s),
               onAction: (a) => widget.resolveController()?.runAction(a),
               onChord: _onChord,

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-/// AetherOS Foundation — Icon Tokens
+/// MekanZeka Foundation — Icon Tokens
 ///
 /// Semantic icon map with a stable public API.
 ///
 /// Architecture principle (locked):
 /// ```
-/// AetherIcons.agent   ← never changes at call sites
+/// MekanIcons.agent   ← never changes at call sites
 ///        ↓
 /// Icon Provider       ← swap backend here
 ///        ↓
@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 ///
 /// Today the backend is Material Icons. Future custom iconography
 /// only requires changing the mapping below — not consumers.
-abstract final class AetherIcons {
+abstract final class MekanIcons {
   // ─── Size scale ──────────────────────────────────────────────────────────
 
   static const double sizeXs = 12;

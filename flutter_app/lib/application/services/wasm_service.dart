@@ -1,8 +1,8 @@
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 
 /// WASM module upload, existence check, and WAT compile.
 ///
-/// UI must not call [AetherApi] for modules; use this boundary instead.
+/// UI must not call [MekanApi] for modules; use this boundary instead.
 abstract class WasmService {
   Future<rust.ModuleUploadResponse> upload({required List<int> bytes});
 

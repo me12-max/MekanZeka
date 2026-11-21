@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-/// AetherOS Foundation — Border Radius Scale
+/// MekanZeka Foundation — Border Radius Scale
 ///
 /// IDE-oriented: tighter corners. Large radii (20+) reserved for
 /// onboarding / marketing surfaces only — never for workbench panels.
-abstract final class AetherRadius {
+abstract final class MekanRadius {
   static const double none = 0;
   static const double xxs = 2;
   static const double xs = 4;

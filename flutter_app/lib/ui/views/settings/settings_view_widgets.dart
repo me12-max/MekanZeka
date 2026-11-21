@@ -6,12 +6,12 @@ class _SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: AetherSpacing.sm),
+      padding: const EdgeInsets.only(bottom: MekanSpacing.sm),
       child: Text(
         label.toUpperCase(),
-        style: AetherTypography.uiMicro.copyWith(
+        style: MekanTypography.uiMicro.copyWith(
           color: t.textSecondary,
           letterSpacing: 0.7,
           fontWeight: FontWeight.w600,
@@ -36,7 +36,7 @@ class _ChromeSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Semantics(
       label: title,
       toggled: value,
@@ -44,13 +44,13 @@ class _ChromeSwitch extends StatelessWidget {
         contentPadding: EdgeInsets.zero,
         title: Text(
           title,
-          style: AetherTypography.uiBody.copyWith(color: t.textPrimary),
+          style: MekanTypography.uiBody.copyWith(color: t.textPrimary),
         ),
         subtitle: subtitle == null
             ? null
             : Text(
                 subtitle!,
-                style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+                style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
               ),
         value: value,
         activeThumbColor: t.accent,
@@ -77,12 +77,12 @@ class _LinkCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Container(
-      margin: const EdgeInsets.only(bottom: AetherSpacing.md),
+      margin: const EdgeInsets.only(bottom: MekanSpacing.md),
       decoration: BoxDecoration(
         color: t.panel,
-        borderRadius: AetherRadius.cardR,
+        borderRadius: MekanRadius.cardR,
         border: Border.all(color: t.border),
       ),
       child: Column(
@@ -91,14 +91,14 @@ class _LinkCard extends StatelessWidget {
             leading: Icon(icon, color: t.accent),
             title: Text(
               title,
-              style: AetherTypography.uiBody.copyWith(
+              style: MekanTypography.uiBody.copyWith(
                 color: t.textPrimary,
                 fontWeight: FontWeight.w600,
               ),
             ),
             subtitle: Text(
               subtitle,
-              style: AetherTypography.uiCaption.copyWith(
+              style: MekanTypography.uiCaption.copyWith(
                 color: t.textTertiary,
               ),
             ),
@@ -116,7 +116,7 @@ class _LinkCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       footer!,
-                      style: AetherTypography.uiMicro.copyWith(
+                      style: MekanTypography.uiMicro.copyWith(
                         color: t.textTertiary,
                       ),
                     ),
@@ -180,13 +180,13 @@ class _RuntimeInfoCardState extends State<_RuntimeInfoCard> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(AetherSpacing.md),
+      padding: const EdgeInsets.all(MekanSpacing.md),
       decoration: BoxDecoration(
         color: t.panel,
-        borderRadius: AetherRadius.cardR,
+        borderRadius: MekanRadius.cardR,
         border: Border.all(color: t.border),
       ),
       child: _loading
@@ -211,7 +211,7 @@ class _RuntimeInfoCardState extends State<_RuntimeInfoCard> {
                         _error == 'NO_SCOPE'
                             ? context.l10n.runtimeNoServiceScope
                             : (_error ?? context.l10n.runtimeUnavailable),
-                        style: AetherTypography.uiCaption
+                        style: MekanTypography.uiCaption
                             .copyWith(color: t.textTertiary),
                       ),
                     ),
@@ -222,7 +222,7 @@ class _RuntimeInfoCardState extends State<_RuntimeInfoCard> {
                       },
                       child: Text(
                         context.l10n.refresh,
-                        style: AetherTypography.uiCaption
+                        style: MekanTypography.uiCaption
                             .copyWith(color: t.accent),
                       ),
                     ),
@@ -240,8 +240,8 @@ class _RuntimeInfoCardState extends State<_RuntimeInfoCard> {
                       label: context.l10n.runtimeStatus,
                       value: _info!.isRunning ? context.l10n.runtimeActive : context.l10n.runtimeStopped,
                       color: _info!.isRunning
-                          ? AetherStatus.success
-                          : AetherStatus.danger,
+                          ? MekanStatus.success
+                          : MekanStatus.danger,
                     ),
                   ],
                 ),
@@ -262,17 +262,17 @@ class _InfoChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           '$label: ',
-          style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+          style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
         ),
         Text(
           value,
-          style: AetherTypography.uiCaption.copyWith(
+          style: MekanTypography.uiCaption.copyWith(
             color: color ?? t.textSecondary,
             fontWeight: FontWeight.w600,
           ),
@@ -290,15 +290,15 @@ class _PlannedSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: AetherSpacing.md),
+      padding: const EdgeInsets.only(bottom: MekanSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: AetherTypography.uiCaption.copyWith(
+            style: MekanTypography.uiCaption.copyWith(
               color: t.textSecondary,
               fontWeight: FontWeight.w600,
             ),
@@ -309,20 +309,20 @@ class _PlannedSection extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(
                 children: [
-                  Icon(AetherIcons.chevronRight,
+                  Icon(MekanIcons.chevronRight,
                       size: 14, color: t.textTertiary),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       item,
-                      style: AetherTypography.uiBody.copyWith(
+                      style: MekanTypography.uiBody.copyWith(
                         color: t.textTertiary,
                       ),
                     ),
                   ),
                   Text(
                     context.l10n.soon,
-                    style: AetherTypography.uiMicro.copyWith(
+                    style: MekanTypography.uiMicro.copyWith(
                       color: t.textTertiary,
                     ),
                   ),

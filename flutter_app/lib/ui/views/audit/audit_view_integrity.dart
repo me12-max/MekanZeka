@@ -13,20 +13,20 @@ class _IntegrityBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final light = Theme.of(context).brightness == Brightness.light;
     final d = describeChain(status, context.l10n);
     final color = d.ok
-        ? (light ? AetherLightStatus.success : AetherStatus.success)
-        : (light ? AetherLightStatus.danger : AetherStatus.danger);
+        ? (light ? MekanLightStatus.success : MekanStatus.success)
+        : (light ? MekanLightStatus.danger : MekanStatus.danger);
     final head = status.headHash;
 
     return Container(
-      margin: const EdgeInsets.all(AetherSpacing.sm),
-      padding: const EdgeInsets.all(AetherSpacing.sm),
+      margin: const EdgeInsets.all(MekanSpacing.sm),
+      padding: const EdgeInsets.all(MekanSpacing.sm),
       decoration: BoxDecoration(
         color: Color.alphaBlend(color.withAlpha(30), t.panel),
-        borderRadius: AetherRadius.cardR,
+        borderRadius: MekanRadius.cardR,
         border: Border.all(color: color.withAlpha(120)),
       ),
       child: Row(
@@ -37,14 +37,14 @@ class _IntegrityBanner extends StatelessWidget {
             color: color,
             size: 20,
           ),
-          const SizedBox(width: AetherSpacing.sm),
+          const SizedBox(width: MekanSpacing.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   d.title,
-                  style: AetherTypography.uiBody.copyWith(
+                  style: MekanTypography.uiBody.copyWith(
                     color: t.textPrimary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -52,14 +52,14 @@ class _IntegrityBanner extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   d.detail,
-                  style: AetherTypography.uiCaption
+                  style: MekanTypography.uiCaption
                       .copyWith(color: t.textSecondary),
                 ),
                 if (head.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Text(
                     context.l10n.chainHead(head.substring(0, head.length < 12 ? head.length : 12)),
-                    style: AetherTypography.uiMicro
+                    style: MekanTypography.uiMicro
                         .copyWith(color: t.textTertiary),
                   ),
                 ],
@@ -73,7 +73,7 @@ class _IntegrityBanner extends StatelessWidget {
                   ),
                   child: Text(
                     context.l10n.verifyAnchor,
-                    style: AetherTypography.uiCaption.copyWith(color: t.accent),
+                    style: MekanTypography.uiCaption.copyWith(color: t.accent),
                   ),
                 ),
               ],

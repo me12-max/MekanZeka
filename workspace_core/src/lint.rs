@@ -16,7 +16,7 @@ use crate::models::{Diagnostic, DiagnosticSeverity, TextRange};
 /// Bir dosya için bildirilecek en fazla tanı.
 const MAX_DIAGNOSTICS: usize = 50;
 
-const SOURCE: &str = "aether-lint";
+const SOURCE: &str = "mekan-lint";
 
 #[derive(Clone, Copy)]
 struct Syntax {

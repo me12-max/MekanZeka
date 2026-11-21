@@ -1,4 +1,4 @@
-import 'package:aetheros_app/core/wasm_inspect.dart';
+import 'package:mekanzeka_app/core/wasm_inspect.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Minimal çekirdek modül: [özel bölüm] + export bölümü (add: func, memory: mem).

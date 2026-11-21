@@ -28,7 +28,7 @@ impl Default for RuntimeConfig {
 
             max_concurrent_tasks: 1024,
 
-            persistence_path: "./aetheros.db".into(),
+            persistence_path: "./mekanzeka.db".into(),
         }
     }
 }

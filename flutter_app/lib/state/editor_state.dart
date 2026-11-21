@@ -1,4 +1,4 @@
-/// AetherOS Application State — Editor Groups & Tabs
+/// MekanZeka Application State — Editor Groups & Tabs
 enum EditorSplitDirection { horizontal, vertical }
 
 /// User overrides for the code editor surface.

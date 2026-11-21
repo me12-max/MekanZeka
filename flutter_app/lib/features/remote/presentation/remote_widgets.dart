@@ -8,14 +8,14 @@ class _NodeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final healthy = node.healthy;
     final color   = healthy
-        ? AetherStatus.success
-        : AetherStatus.danger;
+        ? MekanStatus.success
+        : MekanStatus.danger;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AetherThemeTokens.of(context).panel,
+        color: MekanThemeTokens.of(context).panel,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: color.withOpacity(0.3)),
       ),
@@ -36,7 +36,7 @@ class _NodeCard extends StatelessWidget {
           ),
           Text(
             node.nodeId.substring(0, 8).toUpperCase(),
-            style: const TextStyle(color: AetherAdaptive.tertiary,
+            style: const TextStyle(color: MekanAdaptive.tertiary,
                 fontSize: 11, fontFamily: 'monospace'),
           ),
         ]),
@@ -57,22 +57,22 @@ class _NodeCard extends StatelessWidget {
           const SizedBox(width: 16),
           _Metric(label: context.l10n.memory,
               value: '${node.memoryMb} MB',
-              color: AetherAdaptive.secondary),
+              color: MekanAdaptive.secondary),
           const SizedBox(width: 16),
           _Metric(label: context.l10n.runningLabel,
               value: '${node.activeExecutions}',
               color: node.activeExecutions > 0
-                  ? AetherAccent.primary
-                  : AetherAdaptive.tertiary),
+                  ? MekanAccent.primary
+                  : MekanAdaptive.tertiary),
         ]),
       ]),
     );
   }
 
   Color _cpuColor(double pct) {
-    if (pct < 50) return AetherStatus.success;
-    if (pct < 80) return AetherStatus.warning;
-    return AetherStatus.danger;
+    if (pct < 50) return MekanStatus.success;
+    if (pct < 80) return MekanStatus.warning;
+    return MekanStatus.danger;
   }
 }
 
@@ -109,7 +109,7 @@ class _RegisterNodeSheetState extends State<_RegisterNodeSheet> {
         Navigator.pop(context);
         widget.onRegistered();
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.nodeSaved),
-          backgroundColor: AetherColorPrimitives.teal400,
+          backgroundColor: MekanColorPrimitives.teal400,
         ));
       }
     } catch (e) {
@@ -126,7 +126,7 @@ class _RegisterNodeSheetState extends State<_RegisterNodeSheet> {
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Container(width: 40, height: 4,
             margin: const EdgeInsets.only(bottom: 20),
-            decoration: BoxDecoration(color: AetherAdaptive.hairline,
+            decoration: BoxDecoration(color: MekanAdaptive.hairline,
                 borderRadius: BorderRadius.circular(2))),
         Text(context.l10n.addNodeTitle,
             style: TextStyle(
@@ -143,7 +143,7 @@ class _RegisterNodeSheetState extends State<_RegisterNodeSheet> {
         // Kapasite seçimi
         Align(alignment: Alignment.centerLeft,
           child: Text(context.l10n.capabilities,
-              style: const TextStyle(color: AetherAdaptive.secondary, fontSize: 13))),
+              style: const TextStyle(color: MekanAdaptive.secondary, fontSize: 13))),
         const SizedBox(height: 8),
         Wrap(spacing: 8, children: ['wasm', 'agent', 'ai', 'workflow', 'plugin']
             .map((c) => FilterChip(
@@ -151,24 +151,24 @@ class _RegisterNodeSheetState extends State<_RegisterNodeSheet> {
               selected: _caps.contains(c),
               onSelected: (v) => setState(() =>
                   v ? _caps.add(c) : _caps.remove(c)),
-              selectedColor: AetherColorPrimitives.teal400.withOpacity(0.3),
-              checkmarkColor: AetherColorPrimitives.teal400,
+              selectedColor: MekanColorPrimitives.teal400.withOpacity(0.3),
+              checkmarkColor: MekanColorPrimitives.teal400,
               labelStyle: TextStyle(
                   color: _caps.contains(c)
-                      ? AetherColorPrimitives.teal400
-                      : AetherAdaptive.tertiary,
+                      ? MekanColorPrimitives.teal400
+                      : MekanAdaptive.tertiary,
                   fontSize: 12),
-              backgroundColor: AetherColorPrimitives.neutral300,
+              backgroundColor: MekanColorPrimitives.neutral300,
               side: BorderSide(
                   color: _caps.contains(c)
-                      ? AetherColorPrimitives.teal400
-                      : AetherAdaptive.hairline),
+                      ? MekanColorPrimitives.teal400
+                      : MekanAdaptive.hairline),
             )).toList()),
 
         if (_error != null) ...[
           const SizedBox(height: 12),
           Text(_error!,
-              style: const TextStyle(color: AetherStatus.danger, fontSize: 12)),
+              style: const TextStyle(color: MekanStatus.danger, fontSize: 12)),
         ],
         const SizedBox(height: 20),
 
@@ -178,12 +178,12 @@ class _RegisterNodeSheetState extends State<_RegisterNodeSheet> {
             icon: _submitting
                 ? const SizedBox(width: 16, height: 16,
                     child: CircularProgressIndicator(
-                        strokeWidth: 2, color: AetherAccent.onAccent))
-                : const Icon(Icons.add_link, color: AetherAccent.onAccent),
+                        strokeWidth: 2, color: MekanAccent.onAccent))
+                : const Icon(Icons.add_link, color: MekanAccent.onAccent),
             label: Text(_submitting ? 'Kaydediliyor…' : context.l10n.save,
-                style: const TextStyle(color: AetherAccent.onAccent, fontSize: 16)),
+                style: const TextStyle(color: MekanAccent.onAccent, fontSize: 16)),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AetherColorPrimitives.teal400,
+              backgroundColor: MekanColorPrimitives.teal400,
               padding: const EdgeInsets.symmetric(vertical: 14),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12)),
@@ -203,20 +203,20 @@ class _EmptyNodes extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(child: Column(children: [
     const SizedBox(height: 32),
-    const Icon(Icons.cloud_off, size: 56, color: AetherAdaptive.tertiary),
+    const Icon(Icons.cloud_off, size: 56, color: MekanAdaptive.tertiary),
     const SizedBox(height: 12),
     Text(context.l10n.noRegisteredNodes,
-        style: TextStyle(color: AetherAdaptive.tertiary, fontSize: 15)),
+        style: TextStyle(color: MekanAdaptive.tertiary, fontSize: 15)),
     const SizedBox(height: 6),
     Text(context.l10n.singleNodeMode,
-        style: TextStyle(color: AetherAdaptive.tertiary, fontSize: 12)),
+        style: TextStyle(color: MekanAdaptive.tertiary, fontSize: 12)),
     const SizedBox(height: 20),
     ElevatedButton.icon(
       onPressed: onAdd,
-      icon: const Icon(Icons.add, color: AetherAccent.onAccent),
-      label: Text(context.l10n.addNode, style: TextStyle(color: AetherAccent.onAccent)),
+      icon: const Icon(Icons.add, color: MekanAccent.onAccent),
+      label: Text(context.l10n.addNode, style: TextStyle(color: MekanAccent.onAccent)),
       style: ElevatedButton.styleFrom(
-        backgroundColor: AetherColorPrimitives.teal400,
+        backgroundColor: MekanColorPrimitives.teal400,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     ),
@@ -240,7 +240,7 @@ class _StatPill extends StatelessWidget {
       Text(value, style: TextStyle(
           color: color, fontSize: 16, fontWeight: FontWeight.bold)),
       Text(label, style: const TextStyle(
-          color: AetherAdaptive.tertiary, fontSize: 10)),
+          color: MekanAdaptive.tertiary, fontSize: 10)),
     ]),
   );
 }
@@ -252,13 +252,13 @@ class _CapChip extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
-      color: AetherColorPrimitives.teal400.withOpacity(0.15),
+      color: MekanColorPrimitives.teal400.withOpacity(0.15),
       borderRadius: BorderRadius.circular(6),
-      border: Border.all(color: AetherColorPrimitives.teal400.withOpacity(0.4)),
+      border: Border.all(color: MekanColorPrimitives.teal400.withOpacity(0.4)),
     ),
     child: Text(label,
         style: const TextStyle(
-            color: AetherColorPrimitives.teal400, fontSize: 11,
+            color: MekanColorPrimitives.teal400, fontSize: 11,
             fontWeight: FontWeight.w600)),
   );
 }
@@ -270,7 +270,7 @@ class _Metric extends StatelessWidget {
   const _Metric({required this.label, required this.value, required this.color});
   @override
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
-    Text('$label: ', style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 12)),
+    Text('$label: ', style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 12)),
     Text(value, style: TextStyle(
         color: color, fontSize: 12, fontWeight: FontWeight.w600)),
   ]);
@@ -279,16 +279,16 @@ class _Metric extends StatelessWidget {
 InputDecoration _inputDeco(String label, String hint) => InputDecoration(
   labelText: label,
   hintText: hint,
-  labelStyle: const TextStyle(color: AetherAdaptive.tertiary),
-  hintStyle: const TextStyle(color: AetherAdaptive.tertiary),
+  labelStyle: const TextStyle(color: MekanAdaptive.tertiary),
+  hintStyle: const TextStyle(color: MekanAdaptive.tertiary),
   enabledBorder: OutlineInputBorder(
     borderRadius: BorderRadius.circular(10),
-    borderSide: const BorderSide(color: AetherAdaptive.hairline),
+    borderSide: const BorderSide(color: MekanAdaptive.hairline),
   ),
   focusedBorder: OutlineInputBorder(
     borderRadius: BorderRadius.circular(10),
-    borderSide: const BorderSide(color: AetherColorPrimitives.teal400),
+    borderSide: const BorderSide(color: MekanColorPrimitives.teal400),
   ),
   filled: true,
-  fillColor: AetherColorPrimitives.neutral300,
+  fillColor: MekanColorPrimitives.neutral300,
 );

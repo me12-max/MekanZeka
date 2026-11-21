@@ -1,13 +1,13 @@
-# AetherOS Flutter — Professionalization Pass
+# MekanZeka Flutter — Professionalization Pass
 
 Tarih: 2026-09-13
 
-Bu sürüm Termux üzerinde geliştirilen ve GitHub Actions üzerinden build edilip fiziksel Android cihazda manuel smoke test edilen AetherOS akışına göre hazırlanmıştır. Termux kullanımı burada bir kalite eksiği olarak değerlendirilmemiştir; kalite kapısı CI + statik analiz + otomatik test + cihaz smoke testidir.
+Bu sürüm Termux üzerinde geliştirilen ve GitHub Actions üzerinden build edilip fiziksel Android cihazda manuel smoke test edilen MekanZeka akışına göre hazırlanmıştır. Termux kullanımı burada bir kalite eksiği olarak değerlendirilmemiştir; kalite kapısı CI + statik analiz + otomatik test + cihaz smoke testidir.
 
 ## Uygulanan P1
 
 ### 1. Rust bridge sınırı
-`AetherApi` uygulamanın Rust runtime'a tek uygulama-facing facade'ıdır. Ekranlarda generated FRB method çağrısı yerine facade kullanımı korunmuştur. Generated Rust tipleri yalnızca veri sözleşmesi olarak import edilir.
+`MekanApi` uygulamanın Rust runtime'a tek uygulama-facing facade'ıdır. Ekranlarda generated FRB method çağrısı yerine facade kullanımı korunmuştur. Generated Rust tipleri yalnızca veri sözleşmesi olarak import edilir.
 
 ### 2. Lifecycle-aware polling
 Task, Agent, Workflow, Log ve Remote ekranlarındaki periyodik sorgular `LifecyclePoller` ile merkezi hale getirildi.
@@ -39,7 +39,7 @@ aksiyonları var.
 Workflow JSON yalnızca doğrulanıp kaydediliyor. Derleme/deploy aksiyonu JSON'a karışmıyor.
 
 ### 6. Gerçek WASM backup/restore
-Backup v2 `.aetheros` ZIP formatına geçirildi:
+Backup v2 `.mekanzeka` ZIP formatına geçirildi:
 - `manifest.json`
 - mevcut lokal WASM binary'leri
 - script/WAT/Workflow JSON
@@ -51,7 +51,7 @@ Import sırasında mevcut binary'ler Rust ModuleStore'a tekrar upload edilir. AP
 ## Uygulanan P2
 
 ### Design system
-`AetherColors`, `AetherSpacing` ve `buildAetherTheme()` eklendi. Ortak Material 3 input/button/card/snackbar davranışları merkezileştirildi; ekranlardaki ana renkler ortak token'lara taşındı.
+`MekanColors`, `MekanSpacing` ve `buildMekanTheme()` eklendi. Ortak Material 3 input/button/card/snackbar davranışları merkezileştirildi; ekranlardaki ana renkler ortak token'lara taşındı.
 
 ### Semantic interaction
 Dokunulabilir kart/aksiyonların `GestureDetector` kullanımı `InkWell` tabanına taşındı. Böylece Material interaction feedback ve semantic button davranışı güçlendirildi.

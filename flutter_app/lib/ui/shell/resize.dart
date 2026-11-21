@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 
 /// Which workbench region is being resized.
 enum ResizeRegion {
@@ -34,7 +34,7 @@ class _ResizeHandleState extends State<ResizeHandle> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isHorizontal = widget.axis == Axis.horizontal;
     return MouseRegion(
       cursor: isHorizontal

@@ -5,7 +5,7 @@
 1. **`EditorCapabilities`** (`lib/editor/editor_capabilities.dart`)  
    Single source of truth for platform/layout-adaptive behaviour. Unit-testable.
 
-2. **`AetherCodeEditor`**  
+2. **`MekanCodeEditor`**  
    - Accepts optional `capabilities` (or resolves from `layoutModeOf`).
    - Multi-cursor and rich keyboard shortcuts only when capability is on.
    - Mobile path never intercepts IME keys.
@@ -13,7 +13,7 @@
    - Find panel adapts touch targets and density.
 
 3. **No dual editors**  
-   Standalone screens (`FileEditorScreen`, `ScriptEditorScreen`) must stop using plain `TextField` for source content. Prefer routing into the workbench editor session, or embed `AetherCodeEditor` with a short-lived `EditorController`.
+   Standalone screens (`FileEditorScreen`, `ScriptEditorScreen`) must stop using plain `TextField` for source content. Prefer routing into the workbench editor session, or embed `MekanCodeEditor` with a short-lived `EditorController`.
 
 ## Integration steps
 
@@ -22,16 +22,16 @@ Copy `lib/editor/editor_capabilities.dart` into the main tree.
 
 ### 2. Replace the widget parts
 Replace:
-- `lib/ui/widgets/aether_code_editor.dart`
-- `lib/ui/widgets/aether_code_editor_find.dart`
-- `lib/ui/widgets/aether_code_editor_indicator.dart`
-- `lib/ui/widgets/aether_code_editor_autocomplete.dart`
+- `lib/ui/widgets/mekan_code_editor.dart`
+- `lib/ui/widgets/mekan_code_editor_find.dart`
+- `lib/ui/widgets/mekan_code_editor_indicator.dart`
+- `lib/ui/widgets/mekan_code_editor_autocomplete.dart`
 
 (Keep existing imports for theme / syntax tokens.)
 
 ### 3. Call site (editor area)
 ```dart
-AetherCodeEditor(
+MekanCodeEditor(
   controller: controller,
   onSave: onSave,
   onDirtyChanged: onDirtyChanged,
@@ -41,21 +41,21 @@ AetherCodeEditor(
 
 Optional explicit override for tests:
 ```dart
-AetherCodeEditor(
+MekanCodeEditor(
   controller: controller,
   capabilities: EditorCapabilities.desktop,
 )
 ```
 
 ### 4. Retire plain TextField editors
-- Prefer opening files via the workbench (`EditorSession` + `AetherEditorArea`).
+- Prefer opening files via the workbench (`EditorSession` + `MekanEditorArea`).
 - If a full-screen route is still required (deep link / share target), wrap:
 
 ```dart
 final doc = EditorDocument(path: path, content: content, languageId: lang);
 final ctrl = EditorController(doc);
 // ...
-AetherCodeEditor(
+MekanCodeEditor(
   controller: ctrl,
   onSave: (p) async { /* write + markSaved */ },
 )
@@ -65,7 +65,7 @@ AetherCodeEditor(
 ```dart
 test('mobile disables multi-cursor', () {
   final caps = EditorCapabilities.resolve(
-    layoutMode: AetherLayoutMode.mobile,
+    layoutMode: MekanLayoutMode.mobile,
     platform: TargetPlatform.android,
   );
   expect(caps.multiCursor, isFalse);

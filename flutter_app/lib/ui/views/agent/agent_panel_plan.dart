@@ -8,23 +8,23 @@ class _PlanPane extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     if (session.tasks.isEmpty && session.activity.isEmpty) {
       return Center(
         child: Text(
           context.l10n.planEmpty,
-          style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+          style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
         ),
       );
     }
 
     return ListView(
-      padding: const EdgeInsets.all(AetherSpacing.sm),
+      padding: const EdgeInsets.all(MekanSpacing.sm),
       children: [
         if (session.tasks.isNotEmpty) ...[
           Text(
             context.l10n.planSteps,
-            style: AetherTypography.uiMicro.copyWith(
+            style: MekanTypography.uiMicro.copyWith(
               color: t.textTertiary,
               letterSpacing: 0.6,
             ),
@@ -36,7 +36,7 @@ class _PlanPane extends StatelessWidget {
         if (session.activity.isNotEmpty) ...[
           Text(
             context.l10n.toolActivity,
-            style: AetherTypography.uiMicro.copyWith(
+            style: MekanTypography.uiMicro.copyWith(
               color: t.textTertiary,
               letterSpacing: 0.6,
             ),
@@ -48,7 +48,7 @@ class _PlanPane extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             context.l10n.verification,
-            style: AetherTypography.uiMicro.copyWith(
+            style: MekanTypography.uiMicro.copyWith(
               color: t.textTertiary,
               letterSpacing: 0.6,
             ),
@@ -67,30 +67,30 @@ class _TaskStepTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
-    final success = isLight ? AetherLightStatus.success : AetherStatus.success;
-    final danger = isLight ? AetherLightStatus.danger : AetherStatus.danger;
+    final success = isLight ? MekanLightStatus.success : MekanStatus.success;
+    final danger = isLight ? MekanLightStatus.danger : MekanStatus.danger;
 
     final (IconData icon, Color color, String label) = switch (task.status) {
       AgentTaskStatus.completed => (
-          AetherIcons.success,
+          MekanIcons.success,
           success,
           context.l10n.statusCompleted
         ),
       AgentTaskStatus.running => (
-          AetherIcons.running,
+          MekanIcons.running,
           t.accent,
           context.l10n.statusRunning
         ),
-      AgentTaskStatus.failed => (AetherIcons.error, danger, context.l10n.errorLabel),
+      AgentTaskStatus.failed => (MekanIcons.error, danger, context.l10n.errorLabel),
       AgentTaskStatus.skipped => (
           Icons.skip_next,
           t.textTertiary,
           context.l10n.skipped
         ),
       AgentTaskStatus.pending => (
-          AetherIcons.pending,
+          MekanIcons.pending,
           t.textTertiary,
           context.l10n.planned
         ),
@@ -101,7 +101,7 @@ class _TaskStepTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: t.panel,
-        borderRadius: AetherRadius.smR,
+        borderRadius: MekanRadius.smR,
         border: Border.all(color: t.border),
       ),
       child: Row(
@@ -111,12 +111,12 @@ class _TaskStepTile extends StatelessWidget {
           Expanded(
             child: Text(
               localizedTaskTitle(task.title, context.l10n),
-              style: AetherTypography.taskTitle.copyWith(color: t.textPrimary),
+              style: MekanTypography.taskTitle.copyWith(color: t.textPrimary),
             ),
           ),
           Text(
             label,
-            style: AetherTypography.uiMicro.copyWith(
+            style: MekanTypography.uiMicro.copyWith(
               color: color,
               fontWeight: FontWeight.w600,
             ),
@@ -133,11 +133,11 @@ class _ActivityTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
-    final danger = isLight ? AetherLightStatus.danger : AetherStatus.danger;
-    final success = isLight ? AetherLightStatus.success : AetherStatus.success;
-    final warning = isLight ? AetherLightStatus.warning : AetherStatus.warning;
+    final danger = isLight ? MekanLightStatus.danger : MekanStatus.danger;
+    final success = isLight ? MekanLightStatus.success : MekanStatus.success;
+    final warning = isLight ? MekanLightStatus.warning : MekanStatus.warning;
 
     final color = switch (activity.status) {
       AgentToolStatus.completed => success,
@@ -165,14 +165,14 @@ class _ActivityTile extends StatelessWidget {
               children: [
                 Text(
                   localizedActivitySummary(activity.summary, context.l10n),
-                  style: AetherTypography.agentTool.copyWith(
+                  style: MekanTypography.agentTool.copyWith(
                     color: t.textPrimary,
                   ),
                 ),
                 if (activity.path != null)
                   Text(
                     activity.path!,
-                    style: AetherTypography.uiMicro.copyWith(
+                    style: MekanTypography.uiMicro.copyWith(
                       color: t.textTertiary,
                       fontFamily: 'monospace',
                     ),
@@ -182,7 +182,7 @@ class _ActivityTile extends StatelessWidget {
                     activity.detail!,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AetherTypography.uiCaption.copyWith(
+                    style: MekanTypography.uiCaption.copyWith(
                       color: t.textSecondary,
                     ),
                   ),
@@ -192,7 +192,7 @@ class _ActivityTile extends StatelessWidget {
           if (activity.risk != 'low')
             Text(
               activity.risk,
-              style: AetherTypography.uiMicro.copyWith(
+              style: MekanTypography.uiMicro.copyWith(
                 color: riskColor,
                 fontWeight: FontWeight.w600,
               ),
@@ -217,10 +217,10 @@ class _VerificationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
-    final success = isLight ? AetherLightStatus.success : AetherStatus.success;
-    final danger = isLight ? AetherLightStatus.danger : AetherStatus.danger;
+    final success = isLight ? MekanLightStatus.success : MekanStatus.success;
+    final danger = isLight ? MekanLightStatus.danger : MekanStatus.danger;
 
     final color = switch (item.status) {
       VerificationStatus.passed => success,
@@ -246,7 +246,7 @@ class _VerificationTile extends StatelessWidget {
           Expanded(
             child: Text(
               item.title,
-              style: AetherTypography.uiCaption.copyWith(color: t.textPrimary),
+              style: MekanTypography.uiCaption.copyWith(color: t.textPrimary),
             ),
           ),
         ],

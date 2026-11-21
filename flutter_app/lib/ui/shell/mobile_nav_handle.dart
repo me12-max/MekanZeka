@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 
 /// Mobil alt menünün (Explorer / Search / Git / Settings / Agent) üstündeki ince
 /// tutamaç: dokununca menüyü gizler / geri açar. Menü gizliyken editöre ~56 dp
 /// ek alan kalır; tutamaç (16 dp) her zaman erişilebilir kalır.
-class AetherMobileNavHandle extends StatelessWidget {
-  const AetherMobileNavHandle({
+class MekanMobileNavHandle extends StatelessWidget {
+  const MekanMobileNavHandle({
     super.key,
     required this.collapsed,
     required this.onToggle,
@@ -19,7 +19,7 @@ class AetherMobileNavHandle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Semantics(
       button: true,
       label: collapsed ? 'Show bottom menu' : 'Hide bottom menu',
@@ -47,8 +47,8 @@ class AetherMobileNavHandle extends StatelessWidget {
 
 /// Tutamak + (gizlenebilir) alt menü. Gizleme durumu [collapsed] ile paylaşılır
 /// (komut paletinden de değiştirilebilsin diye).
-class AetherCollapsibleNav extends StatelessWidget {
-  const AetherCollapsibleNav({
+class MekanCollapsibleNav extends StatelessWidget {
+  const MekanCollapsibleNav({
     super.key,
     required this.collapsed,
     required this.child,
@@ -64,7 +64,7 @@ class AetherCollapsibleNav extends StatelessWidget {
       builder: (context, isCollapsed, _) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          AetherMobileNavHandle(
+          MekanMobileNavHandle(
             collapsed: isCollapsed,
             onToggle: () => collapsed.value = !isCollapsed,
           ),
@@ -84,16 +84,16 @@ class AetherCollapsibleNav extends StatelessWidget {
 /// Yazılım klavyesi açıkken `keyboardOpen` true verir. Scaffold gövdede
 /// `viewInsets`i tükettiği için MediaQuery yerine doğrudan pencere ölçülerinden
 /// okunur ve yalnızca değiştiğinde yeniden çizer.
-class AetherKeyboardAware extends StatefulWidget {
-  const AetherKeyboardAware({super.key, required this.builder});
+class MekanKeyboardAware extends StatefulWidget {
+  const MekanKeyboardAware({super.key, required this.builder});
 
   final Widget Function(BuildContext context, bool keyboardOpen) builder;
 
   @override
-  State<AetherKeyboardAware> createState() => _AetherKeyboardAwareState();
+  State<MekanKeyboardAware> createState() => _MekanKeyboardAwareState();
 }
 
-class _AetherKeyboardAwareState extends State<AetherKeyboardAware>
+class _MekanKeyboardAwareState extends State<MekanKeyboardAware>
     with WidgetsBindingObserver {
   bool _open = false;
 
@@ -130,8 +130,8 @@ class _AetherKeyboardAwareState extends State<AetherKeyboardAware>
 
 /// Mobil alt bölge: sorun çubuğu + tutamaç + alt menü. Klavye açıkken hepsi
 /// gizlenir (editöre alan kalsın); alt menü ayrıca [collapsed] ile elle gizlenir.
-class AetherMobileBottomBars extends StatelessWidget {
-  const AetherMobileBottomBars({
+class MekanMobileBottomBars extends StatelessWidget {
+  const MekanMobileBottomBars({
     super.key,
     required this.collapsed,
     required this.problemsBar,
@@ -144,14 +144,14 @@ class AetherMobileBottomBars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AetherKeyboardAware(
+    return MekanKeyboardAware(
       builder: (context, keyboardOpen) => keyboardOpen
           ? const SizedBox.shrink()
           : Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 problemsBar,
-                AetherCollapsibleNav(collapsed: collapsed, child: nav),
+                MekanCollapsibleNav(collapsed: collapsed, child: nav),
               ],
             ),
     );

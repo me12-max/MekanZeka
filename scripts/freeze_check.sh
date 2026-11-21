@@ -49,8 +49,8 @@ MSRV_TOML=$(grep -E '^rust-version' Cargo.toml | grep -oE '[0-9]+\.[0-9]+(\.[0-9
 MSRV_CI=$(grep -E "^\s+MSRV:" .github/workflows/ci.yml | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)
 [ -n "$MSRV_TOML" ] && [ "$MSRV_TOML" = "$MSRV_CI" ] && ok "MSRV Cargo.toml = ci.yml ($MSRV_TOML)" \
   || bad "MSRV uyuşmuyor: Cargo.toml='$MSRV_TOML' ci.yml='$MSRV_CI'"
-TERM_V=$(grep -E '^version' aetheros-terminal/Cargo.toml | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
-head -3 aetheros-terminal/CHANGELOG.md | grep -q "$TERM_V" \
+TERM_V=$(grep -E '^version' mekanzeka-terminal/Cargo.toml | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+head -3 mekanzeka-terminal/CHANGELOG.md | grep -q "$TERM_V" \
   && ok "terminal CHANGELOG üst girdisi = $TERM_V" || bad "terminal CHANGELOG üst girdisi $TERM_V değil"
 
 # ── 4. Belge bağlantıları ────────────────────────────────
@@ -83,8 +83,8 @@ else
   run "cargo fmt --check"                         cargo fmt --all -- --check
   run "cargo clippy -D warnings"                  cargo clippy --all-targets -- -D warnings
   run "cargo test (tüm hedefler)"                 cargo test --all-targets
-  run "cargo test -p aetheros-terminal"           cargo test -p aetheros-terminal
-  run "cargo test -p aetheros-intent"             cargo test -p aetheros-intent
+  run "cargo test -p mekanzeka-terminal"           cargo test -p mekanzeka-terminal
+  run "cargo test -p mekanzeka-intent"             cargo test -p mekanzeka-intent
   run "cargo test (backend-wasmi)"                cargo test --no-default-features --features backend-wasmi
   command -v cargo-deny >/dev/null && run "cargo deny check" cargo deny check \
     || echo "  (cargo-deny kurulu değil: atlandı — CI 'deny' işi sonucuna bakın)"

@@ -12,8 +12,8 @@ import 'keymap.dart';
 class KeymapController extends ChangeNotifier {
   KeymapController({this.maxRecents = 8});
 
-  static const overridesKey = 'aether.keymap.overrides';
-  static const recentsKey = 'aether.palette.recents';
+  static const overridesKey = 'mekan.keymap.overrides';
+  static const recentsKey = 'mekan.palette.recents';
 
   final int maxRecents;
   Map<String, List<String>> _overrides = {};

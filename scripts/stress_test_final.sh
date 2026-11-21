@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 # =============================================================
-# AetherOS Final Engine Audit v1
+# MekanZeka Final Engine Audit v1
 #
-# Kullanım:
-#   export AETHEROS_API_KEY=devkey123
+# Kullanım (tek komut, anahtar/şifre gerekmez — sunucuyu da kendisi açar):
+#   bash scripts/stress_run.sh
+#
+# Elle (sunucu zaten çalışıyorsa):
+#   export MEKANZEKA_API_KEY=devkey123
 #   bash scripts/stress_test_final.sh
-#   AETHEROS_URL=http://localhost:9090 bash scripts/stress_test_final.sh
+#   MEKANZEKA_URL=http://localhost:9090 bash scripts/stress_test_final.sh
 #   VERBOSE=1 bash scripts/stress_test_final.sh
 #
 # Opsiyonel RBAC:
-#   export AETHEROS_ADMIN_KEY=...
+#   export MEKANZEKA_ADMIN_KEY=...
 #   (script /auth/token üzerinden viewer/operator/admin JWT üretir)
 #
 # Gereksinimler: curl, jq, awk, bc
@@ -18,24 +21,24 @@
 set -euo pipefail
 
 # ── Yapılandırma ──────────────────────────────────────────────
-BASE_URL="${AETHEROS_URL:-http://localhost:8080}"
-WORKERS="${AETHEROS_WORKERS:-4}"
-MAX_CONCURRENT="${AETHEROS_MAX_CONCURRENT:-256}"
-TASK_CHANNEL="${AETHEROS_TASK_CHANNEL:-1024}"
+BASE_URL="${MEKANZEKA_URL:-http://localhost:8080}"
+WORKERS="${MEKANZEKA_WORKERS:-4}"
+MAX_CONCURRENT="${MEKANZEKA_MAX_CONCURRENT:-256}"
+TASK_CHANNEL="${MEKANZEKA_TASK_CHANNEL:-1024}"
 VERBOSE="${VERBOSE:-0}"
 
 # Sertleştirmeden sonra /health dışındaki tüm uçlar kimlik ister.
-# Sunucuyu başlatırken kullandığın AETHEROS_API_KEYS değerlerinden
+# Sunucuyu başlatırken kullandığın MEKANZEKA_API_KEYS değerlerinden
 # birini buraya da ver:
-#   export AETHEROS_API_KEYS=devkey123
-#   export AETHEROS_API_KEY=devkey123     # (bu script için)
+#   export MEKANZEKA_API_KEYS=devkey123
+#   export MEKANZEKA_API_KEY=devkey123     # (bu script için)
 #   cargo run --no-default-features --features backend-wasmi &
-#   bash stress_test.sh
-API_KEY="${AETHEROS_API_KEY:-}"
+#   bash scripts/stress_test_final.sh
+API_KEY="${MEKANZEKA_API_KEY:-}"
 CURL_AUTH_ARGS=()
 [[ -n "$API_KEY" ]] && CURL_AUTH_ARGS=(-H "X-Api-Key: ${API_KEY}")
 if [[ -z "$API_KEY" ]]; then
-  echo -e "\033[1;33mUYARI: AETHEROS_API_KEY ayarlanmadı — sunucuda AETHEROS_API_KEYS\033[0m"
+  echo -e "\033[1;33mUYARI: MEKANZEKA_API_KEY ayarlanmadı — sunucuda MEKANZEKA_API_KEYS\033[0m"
   echo -e "\033[1;33m  set edilmediyse tüm /health-dışı istekler 401 dönecektir.\033[0m"
 fi
 
@@ -51,13 +54,17 @@ done
 
 # Gerçek minimal WASM: export "run" → () -> ()
 # Bu modül execution testlerinde Completed beklenmesini sağlar.
-WASM_HEX="0061736d01000000010601600000030201000707010372756e00000a040102000b"
+WASM_HEX="0061736d01000000010401600000030201000707010372756e00000a040102000b"
 # Bilinçli olarak export/fonksiyon içermeyen modül: execution → Failed beklenir.
 EMPTY_WASM_HEX="0061736d01000000"
 
 # ── Renkler ───────────────────────────────────────────────────
 # Taşınabilir milisaniye timestamp
 ms_now() {
+  # GNU date (Linux/Termux): milisaniye çözünürlük. BSD/macOS'ta %3N düz metin
+  # döner → regex tutmaz → python3'e düşer. Son çare saniye (kaba) çözünürlüktür.
+  local t; t=$(date +%s%3N 2>/dev/null || true)
+  if [[ "$t" =~ ^[0-9]{13,}$ ]]; then echo "$t"; return; fi
   python3 -c "import time; print(int(time.time()*1000))" 2>/dev/null \
     || echo $(( $(date +%s) * 1000 ))
 }
@@ -141,7 +148,9 @@ assert_json() {
 # RAM kullanımı (MB)
 ram_mb() {
   local pid
-  pid=$(pgrep -xo aetheros 2>/dev/null || echo "")
+  # stress_run.sh kendi başlattığı sunucunun PID'ini MEKANZEKA_PID ile verir;
+  # yoksa ada göre bulunur (aynı anda başka mekanzeka varsa en eskisi alınır).
+  pid="${MEKANZEKA_PID:-$(pgrep -xo mekanzeka 2>/dev/null || echo "")}"
   if [[ -z "$pid" ]]; then
     awk '/MemAvailable/{a=$2} /MemTotal/{t=$2} END{printf "%.1f", (t-a)/1024}' /proc/meminfo
   else
@@ -231,7 +240,7 @@ get_metrics() {
 
 echo ""
 echo -e "${BOLD}╔══════════════════════════════════════════════╗${NC}"
-echo -e "${BOLD}║       AetherOS Final Engine Audit v1                ║${NC}"
+echo -e "${BOLD}║       MekanZeka Final Engine Audit v1                ║${NC}"
 echo -e "${BOLD}║  URL : ${BASE_URL}                      ${NC}"
 echo -e "${BOLD}╚══════════════════════════════════════════════╝${NC}"
 echo -e "  Workers: ${WORKERS}  |  MaxConcurrent: ${MAX_CONCURRENT}  |  Channel: ${TASK_CHANNEL}"
@@ -257,7 +266,7 @@ echo " hazır! (${waited}s)"
 
 health_body=$(http_body GET /health)
 assert_json "Health: healthy=true"        "$health_body" ".healthy"  "true"
-assert_json "Health: version mevcut"      "$health_body" ".version"  "0.1.0"
+assert_json "Health: version mevcut"      "$health_body" ".version"  "${EXPECT_VERSION:-0.1.0}"
 
 INITIAL_METRICS=$(get_metrics)
 INIT_COMPLETED=$(echo "$INITIAL_METRICS" | jq '.completed_tasks // 0')
@@ -479,9 +488,9 @@ tps=$(echo "scale=1; $TP_N * 1000 / $tp_ms" | bc)
 info "Gönderim throughput: ${tps} task/sn"
 
 if (( $(echo "$tps < 30" | bc -l) )); then
-  warn "Throughput ${tps} task/sn < 30 — release build deneyin: cargo build --release --no-default-features --features backend-wasmi"
+  warn "Throughput ${tps} task/sn < 30 — release derlemesiyle çalıştığından emin olun: cargo build --release --no-default-features --features backend-wasmi"
 else
-  pass "Throughput ${tps} task/sn (dev build; release build'de 3-5x daha yüksek beklenir)"
+  pass "Throughput ${tps} task/sn"
 fi
 
 # =============================================================
@@ -547,28 +556,37 @@ for (( i=0; i<10; i++ )); do
 done
 
 info "${#cancel_ids[@]} task submit edildi, iptal ediliyor..."
-cancelled_ok=0; cancel_fail=0
+cancelled_ok=0; already_done=0; cancel_fail=0
+declare -A cancel_code=()
 
 for tid in "${cancel_ids[@]}"; do
   c=$(http_code POST "/tasks/${tid}/cancel")
-  if [[ "$c" == "200" ]]; then (( cancelled_ok += 1 )); else (( cancel_fail += 1 )); fi
+  cancel_code[$tid]="$c"
+  case "$c" in
+    200) (( cancelled_ok += 1 )) ;;
+    409) (( already_done += 1 )) ;;   # görev iptalden önce bitti (yarış) — geçerli
+    *)   (( cancel_fail += 1 )) ;;
+  esac
 done
 
-pass "İptal: ${cancelled_ok}/${#cancel_ids[@]} başarılı"
-[[ $cancel_fail -gt 0 ]] && fail "İptal başarısız: ${cancel_fail} task"
+pass "İptal: ${cancelled_ok} iptal edildi, ${already_done} zaten bitmişti (toplam ${#cancel_ids[@]})"
+[[ $cancel_fail -gt 0 ]] && fail "İptal beklenmeyen yanıt: ${cancel_fail} task (200/409 dışı)"
 
 sleep 0.3
 info "State doğrulaması..."
-cancel_state_ok=0
+cancel_state_ok=0; cancel_state_bad=0
 for tid in "${cancel_ids[@]}"; do
   s=$(http_body GET "/tasks/${tid}" | jq -r '.state // "?"')
-  [[ "$s" == "Cancelled" ]] && (( cancel_state_ok += 1 ))
+  case "${cancel_code[$tid]}" in
+    200) [[ "$s" == "Cancelled" ]] && (( cancel_state_ok += 1 )) || (( cancel_state_bad += 1 )) ;;
+    409) [[ "$s" == "Completed" || "$s" == "Failed" ]] && (( cancel_state_ok += 1 )) || (( cancel_state_bad += 1 )) ;;
+  esac
 done
 
-if (( cancel_state_ok == ${#cancel_ids[@]} )); then
-  pass "Persistence: ${cancel_state_ok}/${#cancel_ids[@]} task state=Cancelled"
+if (( cancel_state_bad == 0 && cancel_fail == 0 )); then
+  pass "Persistence: ${cancel_state_ok}/${#cancel_ids[@]} task beklenen terminal durumda"
 else
-  fail "Persistence: sadece ${cancel_state_ok}/${#cancel_ids[@]} task state=Cancelled"
+  fail "Persistence: ${cancel_state_bad} task beklenmeyen durumda"
 fi
 
 # =============================================================
@@ -734,14 +752,14 @@ if [[ -n "$mod_hash" ]]; then
   fi
 fi
 
-subheader "RBAC — JWT role matrisi (AETHEROS_ADMIN_KEY varsa)"
-if [[ -n "${AETHEROS_ADMIN_KEY:-}" ]]; then
+subheader "RBAC — JWT role matrisi (MEKANZEKA_ADMIN_KEY varsa)"
+if [[ -n "${MEKANZEKA_ADMIN_KEY:-}" ]]; then
   mint_role_token() {
     local role="$1"
     curl -s -X POST "${BASE_URL}/auth/token" \
       -H 'Content-Type: application/json' \
-      -d "{\"admin_key\":\"${AETHEROS_ADMIN_KEY}\",\"subject\":\"final-audit-${role}\",\"role\":\"${role}\"}" \
-      2>/dev/null | jq -r '.token // empty'
+      -d "{\"admin_key\":\"${MEKANZEKA_ADMIN_KEY}\",\"subject\":\"final-audit-${role}\",\"role\":\"${role}\"}" \
+      2>/dev/null | jq -r '.access_token // .token // empty'
   }
   VIEWER_TOKEN=$(mint_role_token viewer)
   OPERATOR_TOKEN=$(mint_role_token operator)
@@ -774,8 +792,19 @@ if [[ -n "${AETHEROS_ADMIN_KEY:-}" ]]; then
       -H 'Content-Type: application/json' \
       -d "{\"wasm_hex\":\"${WASM_HEX}\"}" \
       "${BASE_URL}/modules")
-    [[ "$r" == "403" ]] && pass "RBAC operator → POST /modules 403" \
-      || fail "RBAC operator → POST /modules beklenen 403, alınan $r"
+    # POST /modules, TaskSubmit yetkisiyle korunur (POST /tasks zaten modülü
+    # depoya yazar) → operator izinli, viewer yasak.
+    [[ "$r" == "200" || "$r" == "201" || "$r" == "202" ]] \
+      && pass "RBAC operator → POST /modules izinli (TaskSubmit; HTTP $r)" \
+      || fail "RBAC operator → POST /modules beklenen 2xx, alınan $r"
+
+    r=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+      -H "Authorization: Bearer ${VIEWER_TOKEN}" \
+      -H 'Content-Type: application/json' \
+      -d "{\"wasm_hex\":\"${WASM_HEX}\"}" \
+      "${BASE_URL}/modules")
+    [[ "$r" == "403" ]] && pass "RBAC viewer → POST /modules 403" \
+      || fail "RBAC viewer → POST /modules beklenen 403, alınan $r"
 
     r=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
       -H "Authorization: Bearer ${ADMIN_TOKEN}" \
@@ -789,7 +818,7 @@ if [[ -n "${AETHEROS_ADMIN_KEY:-}" ]]; then
     warn "RBAC: /auth/token token üretmedi — JWT matrisi atlandı"
   fi
 else
-  warn "RBAC: AETHEROS_ADMIN_KEY verilmedi — JWT role matrisi atlandı"
+  warn "RBAC: MEKANZEKA_ADMIN_KEY verilmedi — JWT role matrisi atlandı"
 fi
 
 # ── GET /agents/{id} ─────────────────────────────────────────
@@ -939,7 +968,7 @@ WS_URL="${BASE_URL/http/ws}/ws"
 [[ -n "$API_KEY" ]] && WS_URL="${WS_URL}?api_key=${API_KEY}"
 
 if ! command -v websocat &>/dev/null; then
-  fail "WebSocket testi: websocat kurulu değil"
+  warn "WebSocket testi atlandı: websocat kurulu değil"
   info "  Kurmak için: cargo install websocat"
 else
 

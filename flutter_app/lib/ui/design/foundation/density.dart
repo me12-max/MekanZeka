@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-/// AetherOS Foundation — Density
+/// MekanZeka Foundation — Density
 ///
 /// Four workbench density modes. Density primarily affects row heights,
 /// tree indentation visual weight, and toolbar padding — not overall scale.
-enum AetherDensityMode {
+enum MekanDensityMode {
   /// Touch-first / mobile.
   comfortable,
 
@@ -18,8 +18,8 @@ enum AetherDensityMode {
   ultraCompact,
 }
 
-/// Density token values resolved per [AetherDensityMode].
-abstract final class AetherDensity {
+/// Density token values resolved per [MekanDensityMode].
+abstract final class MekanDensity {
   // ─── Material bridges ────────────────────────────────────────────────────
 
   static const VisualDensity materialStandard = VisualDensity.standard;
@@ -33,94 +33,94 @@ abstract final class AetherDensity {
 
   // ─── Resolve helpers ─────────────────────────────────────────────────────
 
-  static double rowHeight(AetherDensityMode mode) {
+  static double rowHeight(MekanDensityMode mode) {
     switch (mode) {
-      case AetherDensityMode.comfortable:
+      case MekanDensityMode.comfortable:
         return 40;
-      case AetherDensityMode.standard:
+      case MekanDensityMode.standard:
         return 32;
-      case AetherDensityMode.compact:
+      case MekanDensityMode.compact:
         return 26;
-      case AetherDensityMode.ultraCompact:
+      case MekanDensityMode.ultraCompact:
         return 22;
     }
   }
 
-  static double treeRowHeight(AetherDensityMode mode) => rowHeight(mode);
+  static double treeRowHeight(MekanDensityMode mode) => rowHeight(mode);
 
-  static double toolbarHeight(AetherDensityMode mode) {
+  static double toolbarHeight(MekanDensityMode mode) {
     switch (mode) {
-      case AetherDensityMode.comfortable:
+      case MekanDensityMode.comfortable:
         return 44;
-      case AetherDensityMode.standard:
+      case MekanDensityMode.standard:
         return 36;
-      case AetherDensityMode.compact:
+      case MekanDensityMode.compact:
         return 32;
-      case AetherDensityMode.ultraCompact:
+      case MekanDensityMode.ultraCompact:
         return 28;
     }
   }
 
-  static double tabHeight(AetherDensityMode mode) {
+  static double tabHeight(MekanDensityMode mode) {
     switch (mode) {
-      case AetherDensityMode.comfortable:
+      case MekanDensityMode.comfortable:
         return 40;
-      case AetherDensityMode.standard:
+      case MekanDensityMode.standard:
         return 34;
-      case AetherDensityMode.compact:
+      case MekanDensityMode.compact:
         return 30;
-      case AetherDensityMode.ultraCompact:
+      case MekanDensityMode.ultraCompact:
         return 26;
     }
   }
 
-  static double inputHeight(AetherDensityMode mode) {
+  static double inputHeight(MekanDensityMode mode) {
     switch (mode) {
-      case AetherDensityMode.comfortable:
+      case MekanDensityMode.comfortable:
         return 40;
-      case AetherDensityMode.standard:
+      case MekanDensityMode.standard:
         return 34;
-      case AetherDensityMode.compact:
+      case MekanDensityMode.compact:
         return 30;
-      case AetherDensityMode.ultraCompact:
+      case MekanDensityMode.ultraCompact:
         return 26;
     }
   }
 
-  static double iconSize(AetherDensityMode mode) {
+  static double iconSize(MekanDensityMode mode) {
     switch (mode) {
-      case AetherDensityMode.comfortable:
+      case MekanDensityMode.comfortable:
         return 20;
-      case AetherDensityMode.standard:
+      case MekanDensityMode.standard:
         return 16;
-      case AetherDensityMode.compact:
+      case MekanDensityMode.compact:
         return 14;
-      case AetherDensityMode.ultraCompact:
+      case MekanDensityMode.ultraCompact:
         return 12;
     }
   }
 
-  static double treeIndent(AetherDensityMode mode) {
+  static double treeIndent(MekanDensityMode mode) {
     switch (mode) {
-      case AetherDensityMode.comfortable:
+      case MekanDensityMode.comfortable:
         return 20;
-      case AetherDensityMode.standard:
+      case MekanDensityMode.standard:
         return 16;
-      case AetherDensityMode.compact:
+      case MekanDensityMode.compact:
         return 14;
-      case AetherDensityMode.ultraCompact:
+      case MekanDensityMode.ultraCompact:
         return 12;
     }
   }
 
-  static VisualDensity toVisualDensity(AetherDensityMode mode) {
+  static VisualDensity toVisualDensity(MekanDensityMode mode) {
     switch (mode) {
-      case AetherDensityMode.comfortable:
+      case MekanDensityMode.comfortable:
         return materialComfortable;
-      case AetherDensityMode.standard:
+      case MekanDensityMode.standard:
         return materialStandard;
-      case AetherDensityMode.compact:
-      case AetherDensityMode.ultraCompact:
+      case MekanDensityMode.compact:
+      case MekanDensityMode.ultraCompact:
         return materialCompact;
     }
   }

@@ -2,45 +2,45 @@ import 'package:flutter/widgets.dart';
 
 import '../design/foundation/breakpoints.dart';
 
-// AetherLayoutMode tek yerde (breakpoints.dart) tanımlıdır; bu dosyayı
+// MekanLayoutMode tek yerde (breakpoints.dart) tanımlıdır; bu dosyayı
 // import eden kod eskisi gibi görmeye devam etsin diye yeniden dışa aktarılır.
-export '../design/foundation/breakpoints.dart' show AetherLayoutMode;
+export '../design/foundation/breakpoints.dart' show MekanLayoutMode;
 
-AetherLayoutMode layoutModeForWidth(double width) {
-  if (width < AetherBreakpoints.compactMax) return AetherLayoutMode.mobile;
-  if (width < AetherBreakpoints.mediumMax) return AetherLayoutMode.tablet;
-  if (width < AetherBreakpoints.expandedMax) return AetherLayoutMode.workbench;
-  return AetherLayoutMode.wideWorkbench;
+MekanLayoutMode layoutModeForWidth(double width) {
+  if (width < MekanBreakpoints.compactMax) return MekanLayoutMode.mobile;
+  if (width < MekanBreakpoints.mediumMax) return MekanLayoutMode.tablet;
+  if (width < MekanBreakpoints.expandedMax) return MekanLayoutMode.workbench;
+  return MekanLayoutMode.wideWorkbench;
 }
 
-AetherLayoutMode layoutModeOf(BuildContext context) =>
+MekanLayoutMode layoutModeOf(BuildContext context) =>
     layoutModeForWidth(MediaQuery.sizeOf(context).width);
 
 /// Convenience flags for shell visibility decisions.
-extension AetherLayoutModeX on AetherLayoutMode {
-  bool get showActivityBar => this != AetherLayoutMode.mobile;
+extension MekanLayoutModeX on MekanLayoutMode {
+  bool get showActivityBar => this != MekanLayoutMode.mobile;
   bool get showPrimarySidebar =>
-      this == AetherLayoutMode.tablet ||
-      this == AetherLayoutMode.workbench ||
-      this == AetherLayoutMode.wideWorkbench;
+      this == MekanLayoutMode.tablet ||
+      this == MekanLayoutMode.workbench ||
+      this == MekanLayoutMode.wideWorkbench;
   bool get showSecondarySidebar =>
-      this == AetherLayoutMode.tablet ||
-      this == AetherLayoutMode.workbench ||
-      this == AetherLayoutMode.wideWorkbench;
-  bool get collapseSidebarsByDefault => this == AetherLayoutMode.mobile;
+      this == MekanLayoutMode.tablet ||
+      this == MekanLayoutMode.workbench ||
+      this == MekanLayoutMode.wideWorkbench;
+  bool get collapseSidebarsByDefault => this == MekanLayoutMode.mobile;
 
   /// Mobile uses bottom nav + drawer instead of permanent chrome.
-  bool get useMobileNav => this == AetherLayoutMode.mobile;
+  bool get useMobileNav => this == MekanLayoutMode.mobile;
 
   /// Tablet: permanent primary optional; secondary still gated by width.
-  bool get isTablet => this == AetherLayoutMode.tablet;
+  bool get isTablet => this == MekanLayoutMode.tablet;
 }
 
 /// Kenar çubuklarının fiilen görünürlüğü. Tablette (600–899 px) iki kenar çubuğu
 /// birlikte sığmaz: ikisi de istenirse agent (ikinci panel) kazanır, böylece
 /// düzenleyici + agent yan yana kalır. Diğer modlarda bayraklar aynen uygulanır.
 ({bool primary, bool secondary}) effectiveSidebars(
-  AetherLayoutMode mode, {
+  MekanLayoutMode mode, {
   required bool primaryVisible,
   required bool secondaryVisible,
 }) {

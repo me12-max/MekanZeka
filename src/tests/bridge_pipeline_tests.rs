@@ -58,8 +58,8 @@ fn allowed_or_finished(
 fn bridge_pipeline_register_grant_and_run() {
     // ── Hazırlık: her test çalıştırmasında temiz, izole bir runtime ──
     let db_path = std::env::temp_dir()
-        .join(format!("aetheros_test_{}", uuid::Uuid::new_v4()))
-        .join("aetheros.db");
+        .join(format!("mekanzeka_test_{}", uuid::Uuid::new_v4()))
+        .join("mekanzeka.db");
     std::fs::create_dir_all(db_path.parent().unwrap()).unwrap();
 
     // init_mobile_runtime artık kendi ortamını kendi sağlıyor

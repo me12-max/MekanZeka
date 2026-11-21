@@ -16,7 +16,7 @@ import '../core/app_log.dart';
 /// services and rehydrated on demand. UI layout is local.
 class WorkbenchPersistence {
   WorkbenchPersistence({
-    this.prefsKey = 'aetheros.workbench.v1',
+    this.prefsKey = 'mekanzeka.workbench.v1',
     this.debounce = const Duration(milliseconds: 400),
   });
 

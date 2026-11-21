@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../application/services/git_service.dart';
 import '../../../core/app_error.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
-import '../../design/aether_theme.dart';
-import '../../widgets/aether_state_views.dart';
+import '../../../src/rust/api/mekanzeka.dart' as rust;
+import '../../design/mekan_theme.dart';
+import '../../widgets/mekan_state_views.dart';
 
 /// Shows unified diff for a path (staged or worktree).
 class DiffView extends StatefulWidget {
@@ -66,37 +66,37 @@ class _DiffViewState extends State<DiffView> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const AetherLoadingView();
+    if (_loading) return const MekanLoadingView();
     if (_error != null) {
-      return AetherErrorView(message: _error, onRetry: _load);
+      return MekanErrorView(message: _error, onRetry: _load);
     }
     final files = _diff?.files ?? const [];
     if (files.isEmpty) {
-      return AetherEmptyView(title: context.l10n.noDiff);
+      return MekanEmptyView(title: context.l10n.noDiff);
     }
     return ListView(
-      padding: const EdgeInsets.all(AetherSpacing.sm),
+      padding: const EdgeInsets.all(MekanSpacing.sm),
       children: [
         for (final f in files) ...[
           Text(
             f.path,
-            style: AetherTypography.fileName
-                .copyWith(color: AetherThemeTokens.of(context).accent),
+            style: MekanTypography.fileName
+                .copyWith(color: MekanThemeTokens.of(context).accent),
           ),
           for (final h in f.hunks) ...[
             Text(
               h.header,
-              style: AetherTypography.codeSmall
-                  .copyWith(color: AetherThemeTokens.of(context).textTertiary),
+              style: MekanTypography.codeSmall
+                  .copyWith(color: MekanThemeTokens.of(context).textTertiary),
             ),
             for (final line in h.lines)
               Container(
                 width: double.infinity,
-                color: AetherGit.diffLineBackground(context, line),
+                color: MekanGit.diffLineBackground(context, line),
                 child: Text(
                   line,
-                  style: AetherTypography.diffLine.copyWith(
-                    color: AetherGit.diffLineColor(context, line),
+                  style: MekanTypography.diffLine.copyWith(
+                    color: MekanGit.diffLineColor(context, line),
                   ),
                 ),
               ),

@@ -4,13 +4,13 @@ import '../../application/services/terminal_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/app_state.dart';
 import '../../state/problems_state.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 import '../localized_labels.dart';
 import '../views/terminal/terminal_view.dart';
 import 'problems_list.dart';
 
-class AetherBottomPanel extends StatelessWidget {
-  const AetherBottomPanel({
+class MekanBottomPanel extends StatelessWidget {
+  const MekanBottomPanel({
     super.key,
     required this.state,
     required this.onStateUpdate,
@@ -27,7 +27,7 @@ class AetherBottomPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final height = state.workbench.clampedBottomPanelHeight;
     final panels = state.panel.panels;
     final activeId = state.panel.activePanelId;
@@ -59,7 +59,7 @@ class AetherBottomPanel extends StatelessWidget {
                     ),
                   const Spacer(),
                   IconButton(
-                    icon: const Icon(AetherIcons.close, size: 16),
+                    icon: const Icon(MekanIcons.close, size: 16),
                     color: t.textTertiary,
                     onPressed: () => onStateUpdate((s) => s.copyWith(
                           workbench: s.workbench
@@ -81,22 +81,22 @@ class AetherBottomPanel extends StatelessWidget {
   }
 
   Widget _body(BuildContext context, String id) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     switch (id) {
       case 'terminal':
         return TerminalView(state: state, terminal: terminal);
       case 'problems':
-        return AetherProblemsList(
+        return MekanProblemsList(
           problems: state.problems,
           onOpen: (p) => onOpenProblem?.call(p),
           onFixWithAgent: onFixProblem,
         );
       default:
         return Padding(
-          padding: const EdgeInsets.all(AetherSpacing.sm),
+          padding: const EdgeInsets.all(MekanSpacing.sm),
           child: Text(
             id,
-            style: AetherTypography.uiBody.copyWith(
+            style: MekanTypography.uiBody.copyWith(
               color: t.textSecondary,
             ),
           ),
@@ -120,10 +120,10 @@ class _PanelTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
     final danger =
-        isLight ? AetherLightStatus.danger : AetherStatus.danger;
+        isLight ? MekanLightStatus.danger : MekanStatus.danger;
 
     return InkWell(
       onTap: onTap,
@@ -143,7 +143,7 @@ class _PanelTab extends StatelessWidget {
           children: [
             Text(
               label,
-              style: AetherTypography.uiCaption.copyWith(
+              style: MekanTypography.uiCaption.copyWith(
                 color: selected ? t.textPrimary : t.textSecondary,
                 fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
               ),
@@ -152,7 +152,7 @@ class _PanelTab extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 '$badge',
-                style: AetherTypography.uiMicro.copyWith(
+                style: MekanTypography.uiMicro.copyWith(
                   color: danger,
                 ),
               ),

@@ -6,18 +6,18 @@ class _ChangesPane extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     if (session.changes.isEmpty) {
       return Center(
         child: Text(
           context.l10n.noLinkedFileChanges,
-          style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+          style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
         ),
       );
     }
 
     return ListView.separated(
-      padding: const EdgeInsets.all(AetherSpacing.sm),
+      padding: const EdgeInsets.all(MekanSpacing.sm),
       itemCount: session.changes.length,
       separatorBuilder: (_, __) => const SizedBox(height: 6),
       itemBuilder: (_, i) {
@@ -26,7 +26,7 @@ class _ChangesPane extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: t.panel,
-            borderRadius: AetherRadius.smR,
+            borderRadius: MekanRadius.smR,
             border: Border.all(color: t.border),
           ),
           child: Column(
@@ -39,7 +39,7 @@ class _ChangesPane extends StatelessWidget {
                   Expanded(
                     child: Text(
                       c.path,
-                      style: AetherTypography.uiCaption.copyWith(
+                      style: MekanTypography.uiCaption.copyWith(
                         color: t.textPrimary,
                         fontFamily: 'monospace',
                       ),
@@ -55,11 +55,11 @@ class _ChangesPane extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: t.elevated,
-                    borderRadius: AetherRadius.xsR,
+                    borderRadius: MekanRadius.xsR,
                   ),
                   child: Text(
                     c.diff!,
-                    style: AetherTypography.uiMicro.copyWith(
+                    style: MekanTypography.uiMicro.copyWith(
                       color: t.textSecondary,
                       fontFamily: 'monospace',
                     ),
@@ -83,11 +83,11 @@ class _ChangeKindBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
-    final success = isLight ? AetherLightStatus.success : AetherStatus.success;
-    final danger = isLight ? AetherLightStatus.danger : AetherStatus.danger;
-    final info = isLight ? AetherLightStatus.info : AetherStatus.info;
+    final success = isLight ? MekanLightStatus.success : MekanStatus.success;
+    final danger = isLight ? MekanLightStatus.danger : MekanStatus.danger;
+    final info = isLight ? MekanLightStatus.info : MekanStatus.info;
 
     final color = switch (kind.toUpperCase()) {
       'A' || 'ADDED' => success,
@@ -104,7 +104,7 @@ class _ChangeKindBadge extends StatelessWidget {
       ),
       child: Text(
         kind.length <= 2 ? kind.toUpperCase() : kind,
-        style: AetherTypography.uiMicro.copyWith(
+        style: MekanTypography.uiMicro.copyWith(
           color: color,
           fontWeight: FontWeight.w700,
         ),
@@ -241,7 +241,7 @@ class _ChangeDiffInlineState extends State<_ChangeDiffInline> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final e = _excerpt;
     final rec = _record;
     return Column(
@@ -267,7 +267,7 @@ class _ChangeDiffInlineState extends State<_ChangeDiffInline> {
                     : (e == null || e.isEmpty
                         ? context.l10n.showDiff
                         : context.l10n.showDiffStats(e.added, e.removed)),
-                style: AetherTypography.uiCaption.copyWith(color: t.accent),
+                style: MekanTypography.uiCaption.copyWith(color: t.accent),
               ),
             ),
             const Spacer(),
@@ -282,7 +282,7 @@ class _ChangeDiffInlineState extends State<_ChangeDiffInline> {
                 icon: Icon(Icons.undo, size: 16, color: t.textSecondary),
                 label: Text(
                   context.l10n.undoChange,
-                  style: AetherTypography.uiCaption
+                  style: MekanTypography.uiCaption
                       .copyWith(color: t.textSecondary),
                 ),
               ),
@@ -301,19 +301,19 @@ class _ChangeDiffInlineState extends State<_ChangeDiffInline> {
           else if (_error != null)
             Text(
               _error!,
-              style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+              style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
             )
           else if (_note != null)
             Text(
               _note!,
-              style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+              style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
             )
           else if (e == null || e.isEmpty)
             Text(
               rec != null && rec.reverted
                   ? context.l10n.undoChangeDoneDetail
                   : context.l10n.diffUnavailable,
-              style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+              style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
             )
           else
             _DiffExcerptView(excerpt: e),
@@ -329,12 +329,12 @@ class _DiffExcerptView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
         color: t.elevated,
-        borderRadius: AetherRadius.xsR,
+        borderRadius: MekanRadius.xsR,
       ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -343,15 +343,15 @@ class _DiffExcerptView extends StatelessWidget {
           children: [
             for (final line in excerpt.lines)
               Container(
-                color: AetherGit.diffLineBackground(context, line),
+                color: MekanGit.diffLineBackground(context, line),
                 padding: const EdgeInsets.symmetric(horizontal: 6),
                 child: Text(
                   line,
                   softWrap: false,
-                  style: AetherTypography.diffLine.copyWith(
+                  style: MekanTypography.diffLine.copyWith(
                     color: line.startsWith('@@')
                         ? t.textTertiary
-                        : AetherGit.diffLineColor(context, line),
+                        : MekanGit.diffLineColor(context, line),
                   ),
                 ),
               ),
@@ -360,7 +360,7 @@ class _DiffExcerptView extends StatelessWidget {
                 padding: const EdgeInsets.all(6),
                 child: Text(
                   context.l10n.moreLinesScm(excerpt.hidden),
-                  style: AetherTypography.uiMicro
+                  style: MekanTypography.uiMicro
                       .copyWith(color: t.textTertiary),
                 ),
               ),

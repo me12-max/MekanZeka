@@ -1,4 +1,4 @@
-/// AetherOS Application State — Diagnostics / problems.
+/// MekanZeka Application State — Diagnostics / problems.
 class ProblemsState {
   const ProblemsState({
     this.items = const [],

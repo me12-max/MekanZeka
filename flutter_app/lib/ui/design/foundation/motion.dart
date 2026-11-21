@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-/// AetherOS Foundation — Motion Tokens
+/// MekanZeka Foundation — Motion Tokens
 ///
 /// Workbench motion is restrained. Prefer short, linear-ish transitions
 /// for chrome; reserve longer curves for dialogs and guided flows.
-abstract final class AetherMotion {
+abstract final class MekanMotion {
   // ─── Durations ───────────────────────────────────────────────────────────
 
   static const Duration instant = Duration(milliseconds: 50);

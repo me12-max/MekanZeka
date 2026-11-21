@@ -1,6 +1,6 @@
 import 'command_context.dart';
 
-/// AetherOS Command — declarative action unit.
+/// MekanZeka Command — declarative action unit.
 ///
 /// UI never embeds business logic in onPressed; it dispatches a [Command.id].
 typedef CommandHandler = Future<void> Function(CommandContext context);

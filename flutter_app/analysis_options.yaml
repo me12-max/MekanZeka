@@ -1,7 +1,7 @@
 include: package:flutter_lints/flutter.yaml
 
 # ─────────────────────────────────────────────────────────────
-# AetherOS analyzer policy (kurumsal)
+# MekanZeka analyzer policy (kurumsal)
 #
 # CI kapısı: `tool/check_analyze.sh` (kademeli sıkılaştırma):
 #   error = 0 (sabit), warning ≤ MAX_WARNINGS (0), info ≤ MAX_INFOS (0).
@@ -11,7 +11,7 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - lib/src/rust/frb_generated*.dart
-    - lib/src/rust/api/aetheros.dart
+    - lib/src/rust/api/mekanzeka.dart
     - lib/src/rust/api/bridge_api.dart
     - lib/src/rust/bridge/**
     - lib/src/rust/api/rest/**

@@ -1,4 +1,4 @@
-# AetherOS logging + Sentry
+# MekanZeka logging + Sentry
 
 ## Facade
 
@@ -17,7 +17,7 @@ AppLog.breadcrumb('Opened Settings');
 ```dart
 WidgetsFlutterBinding.ensureInitialized();
 AppLog.install();
-AppLog.setTag('app', 'aetheros');
+AppLog.setTag('app', 'mekanzeka');
 AppLog.setTag('mode', kReleaseMode ? 'release' : 'debug');
 await bootstrapSentry(); // no-op without SENTRY_DSN
 ```
@@ -37,7 +37,7 @@ dependencies:
 flutter run --dart-define=SENTRY_DSN=https://<key>@o<org>.ingest.sentry.io/<project>
 # optional:
 # --dart-define=SENTRY_ENVIRONMENT=staging
-# --dart-define=SENTRY_RELEASE=aetheros@1.0.0+1
+# --dart-define=SENTRY_RELEASE=mekanzeka@1.0.0+1
 ```
 
 CI / release builds: inject the same defines in the workflow.

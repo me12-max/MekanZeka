@@ -1,37 +1,37 @@
 # ============================================================
-# AetherOS — Docker Compose
+# MekanZeka — Docker Compose
 #
 # Servisler:
-#   aetheros   → Ana runtime + API
+#   mekanzeka   → Ana runtime + API
 #   (opsiyonel) prometheus, grafana — Faz 8
 # ============================================================
 
 services:
-  aetheros:
+  mekanzeka:
     build:
       context: .
       dockerfile: Dockerfile
-    image: aetheros:latest
-    container_name: aetheros
+    image: mekanzeka:latest
+    container_name: mekanzeka
     restart: unless-stopped
 
     ports:
       - "8080:8080"
 
     volumes:
-      - aetheros_data:/data/db
-      - aetheros_logs:/data/logs
+      - mekanzeka_data:/data/db
+      - mekanzeka_logs:/data/logs
 
     environment:
-      AETHEROS_ADDR: "0.0.0.0:8080"
-      AETHEROS_DB_PATH: "/data/db/aetheros.db"
-      AETHEROS_WORKERS: "4"
-      AETHEROS_MAX_CONCURRENT: "256"
-      AETHEROS_SHUTDOWN_TIMEOUT: "30"
-      AETHEROS_JSON_LOGS: "true"
-      RUST_LOG: "info,aetheros=debug"
+      MEKANZEKA_ADDR: "0.0.0.0:8080"
+      MEKANZEKA_DB_PATH: "/data/db/mekanzeka.db"
+      MEKANZEKA_WORKERS: "4"
+      MEKANZEKA_MAX_CONCURRENT: "256"
+      MEKANZEKA_SHUTDOWN_TIMEOUT: "30"
+      MEKANZEKA_JSON_LOGS: "true"
+      RUST_LOG: "info,mekanzeka=debug"
       # ANTHROPIC_API_KEY: "sk-ant-..."    ← .env dosyasından
-      # AETHEROS_JWT_SECRET: "..."         ← .env dosyasından
+      # MEKANZEKA_JWT_SECRET: "..."         ← .env dosyasından
 
     # .env.local yoksa da compose çalışsın (Compose v2.24+).
     env_file:
@@ -55,7 +55,7 @@ services:
           cpus: "0.5"
 
 volumes:
-  aetheros_data:
+  mekanzeka_data:
     driver: local
-  aetheros_logs:
+  mekanzeka_logs:
     driver: local

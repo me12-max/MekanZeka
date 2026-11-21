@@ -5,7 +5,7 @@
 A **class body cannot be split across `part` files**. Only additional
 library-level types (widgets, models, helpers) belong in parts.
 
-`AetherApplication` and `FrbAgentService` therefore stay in single files
+`MekanApplication` and `FrbAgentService` therefore stay in single files
 (private fields require same-class methods).
 
 ## Application layer
@@ -28,5 +28,5 @@ library-level types (widgets, models, helpers) belong in parts.
 | `wasm/wasm_module_screen.dart` | Screen |
 | `wasm/wasm_module_model.dart` | Model |
 | `wasm/wasm_module_card.dart` | Card |
-| `aether_code_editor*.dart` | Editor + indicator/find/autocomplete/models |
-| `aether_workbench` + actions/shortcuts | Mixins (not class-body parts) |
+| `mekan_code_editor*.dart` | Editor + indicator/find/autocomplete/models |
+| `mekan_workbench` + actions/shortcuts | Mixins (not class-body parts) |

@@ -1,5 +1,5 @@
 // ============================================================
-// AetherOS — AI provider configuration
+// MekanZeka — AI provider configuration
 //
 // Model selection is runtime-driven:
 //   - OpenAI / Anthropic / Gemini: official provider model catalog is queried
@@ -18,7 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'ai_model.dart';
 import 'ai_model_catalog.dart';
 
-import '../../../src/rust/api/aetheros.dart' as aether;
+import '../../../src/rust/api/mekanzeka.dart' as mekan;
 
 // ── Provider metadata ──────────────────────────────────────
 
@@ -169,7 +169,7 @@ class AiProviderService {
 
     // Önce runtime'a uygula. Böylece bridge başarısız olursa cihazda
     // yarım/kullanılamaz bir provider kaydı bırakmayız.
-    await aether.configureAiProvider(
+    await mekan.configureAiProvider(
       providerId: providerId,
       apiKey: resolvedKey,
       baseUrl: resolvedBaseUrl,
@@ -211,7 +211,7 @@ class AiProviderService {
     }
 
     // Önce Rust router'ı değiştir; başarıdan sonra kalıcı seçimi yaz.
-    await aether.setActiveAiProvider(providerId: providerId);
+    await mekan.setActiveAiProvider(providerId: providerId);
     await prefs.setString(_prefActive, providerId);
   }
 
@@ -233,7 +233,7 @@ class AiProviderService {
     }
 
     try {
-      await aether.removeAiProvider(providerId: providerId);
+      await mekan.removeAiProvider(providerId: providerId);
       _clearErrorsFor(providerId);
     } catch (e) {
       final msg = 'removeAiProvider hatası ($providerId): $e';
@@ -285,7 +285,7 @@ class AiProviderService {
       final cfg = await loadConfig(id);
       if (cfg == null) continue;
       try {
-        await aether.configureAiProvider(
+        await mekan.configureAiProvider(
           providerId: cfg.providerId,
           apiKey: cfg.apiKey,
           baseUrl: cfg.baseUrl,
@@ -301,7 +301,7 @@ class AiProviderService {
     final active = await getActiveProviderId();
     if (active != null && ids.contains(active)) {
       try {
-        await aether.setActiveAiProvider(providerId: active);
+        await mekan.setActiveAiProvider(providerId: active);
       } catch (e) {
         final msg = 'AI aktif provider rehydrate hatası: $e';
         lastRehydrateErrors.add(msg);
@@ -323,12 +323,12 @@ class AiProviderService {
 
   /// Ollama sunucusunda yüklü modelleri listele (Ayarlar dropdown'ı için).
   static Future<List<String>> listOllamaModels(String baseUrl) {
-    return aether.listOllamaModels(baseUrl: baseUrl);
+    return mekan.listOllamaModels(baseUrl: baseUrl);
   }
 
   /// "Bağlantıyı Test Et" — kayıtlı provider'a küçük bir istek gönderir.
   static Future<String> testProvider(String providerId) {
-    return aether.testAiProvider(providerId: providerId);
+    return mekan.testAiProvider(providerId: providerId);
   }
 
   /// Genel amaçlı sohbet isteği — kullanıcının aktif ettiği provider
@@ -338,7 +338,7 @@ class AiProviderService {
     String? systemPrompt,
     int maxTokens = 1024,
   }) {
-    return aether.aiChat(
+    return mekan.aiChat(
       prompt: prompt,
       systemPrompt: systemPrompt,
       maxTokens: maxTokens,

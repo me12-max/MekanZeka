@@ -18,7 +18,7 @@
 // MİGRASYON NOTU:
 //   Eski JSON formatındaki sled DB'ler okunamaz.
 //   Yeni kurulum veya DB migration gerekir.
-//   AETHEROS_DB_PATH değiştirilerek temiz başlangıç yapılır.
+//   MEKANZEKA_DB_PATH değiştirilerek temiz başlangıç yapılır.
 // ============================================================
 
 use std::sync::Arc;
@@ -55,7 +55,7 @@ pub struct PersistenceEngine {
     audit: Tree,
     executions: Tree,
     /// At-rest şifreleme kancası — bkz. src/persistence/encryption.rs.
-    /// `AETHEROS_ENCRYPTION_KEY` (64 hex) ayarlıysa AES-256-GCM; ayarlı
+    /// `MEKANZEKA_ENCRYPTION_KEY` (64 hex) ayarlıysa AES-256-GCM; ayarlı
     /// değilse NoopCipher (değerler düz yazılır, açılışta uyarı loglanır).
     cipher: Box<dyn AtRestCipher>,
 }

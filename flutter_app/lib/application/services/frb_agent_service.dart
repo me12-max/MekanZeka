@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import '../../agent/agent_models.dart';
-import '../../api/aetheros_api.dart';
+import '../../api/mekanzeka_api.dart';
 import '../../core/agent_capabilities.dart';
 import '../../core/agent_context.dart';
 import '../../core/app_log.dart';
 import '../../core/github_connection.dart';
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 import '../../state/agent_state.dart';
 import 'agent_audit_format.dart';
 import 'agent_audit_projection.dart';
@@ -14,7 +14,7 @@ import 'agent_wasm_attachments.dart';
 import 'attachment_naming.dart';
 import 'agent_service.dart';
 
-/// Agent Workbench backend via existing AetherApi → FRB → Rust agent runtime.
+/// Agent Workbench backend via existing MekanApi → FRB → Rust agent runtime.
 ///
 /// Flow:
 ///   User message → startAgent(objective)
@@ -88,7 +88,7 @@ class FrbAgentService implements AgentService {
   Future<void> restoreSessions({int limit = 20}) async {
     if (_state.sessions.isNotEmpty) return;
     try {
-      final list = await AetherApi.listAgents(limit: limit);
+      final list = await MekanApi.listAgents(limit: limit);
       if (list.isEmpty) return;
       // Rust en yeniyi başa koyar; oturum listesi eski → yeni sıralıdır.
       final restored = <AgentSessionState>[
@@ -207,7 +207,7 @@ class FrbAgentService implements AgentService {
         ),
         conversationContext,
       );
-      final started = await AetherApi.startAgent(
+      final started = await MekanApi.startAgent(
         objective: objective,
         maxSteps: maxSteps,
         maxTokens: maxTokens,
@@ -275,7 +275,7 @@ class FrbAgentService implements AgentService {
           ? name
           : withTimestampSuffix(name, DateTime.now().millisecondsSinceEpoch);
       try {
-        return await AetherApi.importFile(
+        return await MekanApi.importFile(
           sourcePath: src,
           destDir: _attachmentDir,
           fileName: fileName,
@@ -329,7 +329,7 @@ class FrbAgentService implements AgentService {
   Future<List<rust.PendingApproval>> _pendingApprovals() {
     final inFlight = _approvalsInFlight;
     if (inFlight != null) return inFlight;
-    final next = AetherApi.listPendingApprovals();
+    final next = MekanApi.listPendingApprovals();
     _approvalsInFlight = next;
     return next.whenComplete(() => _approvalsInFlight = null);
   }
@@ -365,7 +365,7 @@ class FrbAgentService implements AgentService {
   /// Denetim okunamazsa `null`: çağıran son bilinen durumu korur.
   Future<AgentAuditProjection?> _loadProjection(String executionId) async {
     try {
-      final audit = await AetherApi.listAuditEvents(executionId);
+      final audit = await MekanApi.listAuditEvents(executionId);
       return projectAudit([
         for (final e in audit)
           AuditRecord(
@@ -390,7 +390,7 @@ class FrbAgentService implements AgentService {
     _pollInFlight.add(executionId);
     try {
       // status ve audit birbirinden bağımsız: paralel.
-      final statusF = AetherApi.getAgentStatus(executionId);
+      final statusF = MekanApi.getAgentStatus(executionId);
       final projectionF = _loadProjection(executionId);
       final status = await statusF;
       final loaded = await projectionF;
@@ -616,7 +616,7 @@ class FrbAgentService implements AgentService {
 
   @override
   Future<List<AgentChangeRecord>> changeRecords({String? path}) async {
-    final list = await AetherApi.agentChanges(path: path, limit: 50);
+    final list = await MekanApi.agentChanges(path: path, limit: 50);
     return [
       for (final c in list)
         AgentChangeRecord(
@@ -637,7 +637,7 @@ class FrbAgentService implements AgentService {
   @override
   Future<IntentPreview?> previewIntent(String objective) async {
     try {
-      final r = await AetherApi.intentPreview(objective);
+      final r = await MekanApi.intentPreview(objective);
       if (r == null) return null;
       return IntentPreview(
         kind: r.kind,
@@ -653,13 +653,13 @@ class FrbAgentService implements AgentService {
   }
 
   @override
-  Future<void> revertChange(int seq) => AetherApi.agentRevertChange(seq);
+  Future<void> revertChange(int seq) => MekanApi.agentRevertChange(seq);
 
   @override
   Future<void> approve(String approvalId) async {
     _markApprovalLocal(approvalId, ApprovalStatus.approved);
     try {
-      await AetherApi.respondToApproval(approvalId: approvalId, approved: true);
+      await MekanApi.respondToApproval(approvalId: approvalId, approved: true);
     } catch (e) {
       AppLog.warn('[FrbAgentService] approve', e);
       rethrow;
@@ -678,7 +678,7 @@ class FrbAgentService implements AgentService {
   Future<void> reject(String approvalId) async {
     _markApprovalLocal(approvalId, ApprovalStatus.rejected);
     try {
-      await AetherApi.respondToApproval(approvalId: approvalId, approved: false);
+      await MekanApi.respondToApproval(approvalId: approvalId, approved: false);
     } catch (e) {
       AppLog.warn('[FrbAgentService] reject', e);
       rethrow;
@@ -704,7 +704,7 @@ class FrbAgentService implements AgentService {
 
   @override
   Future<List<rust.AgentStatusResponse>> listAgents({int limit = 50}) =>
-      AetherApi.listAgents(limit: limit);
+      MekanApi.listAgents(limit: limit);
 
   @override
   Future<rust.AgentStartResponse> startAgent({
@@ -714,7 +714,7 @@ class FrbAgentService implements AgentService {
     List<String> capabilities = const [],
   }) async {
     AppLog.breadcrumb('agent.start');
-    return AetherApi.startAgent(
+    return MekanApi.startAgent(
       objective: objective,
       maxSteps: maxSteps,
       maxTokens: maxTokens,
@@ -724,11 +724,11 @@ class FrbAgentService implements AgentService {
 
   @override
   Future<List<rust.PendingApproval>> listPendingApprovals() =>
-      AetherApi.listPendingApprovals();
+      MekanApi.listPendingApprovals();
 
   @override
   Future<List<rust.AuditEvent>> listAuditEvents(String executionId) =>
-      AetherApi.listAuditEvents(executionId);
+      MekanApi.listAuditEvents(executionId);
 
   @override
   void dispose() {

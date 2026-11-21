@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-/// AetherOS Foundation — Raw Color Primitives
+/// MekanZeka Foundation — Raw Color Primitives
 ///
 /// Neutral-first palette. Accent (violet) is reserved for intentional
 /// emphasis only — never used as a broad surface fill.
 ///
 /// Consumers should prefer semantic tokens
-/// ([AetherSurfaces], [AetherStatus], [AetherGit], [AetherAgent])
+/// ([MekanSurfaces], [MekanStatus], [MekanGit], [MekanAgent])
 /// over these primitives.
-abstract final class AetherColorPrimitives {
+abstract final class MekanColorPrimitives {
   // ─── Neutrals (dark workbench scale) ─────────────────────────────────────
   // Lower index = deeper. Designed for surface contrast hierarchy,
   // not Material elevation.

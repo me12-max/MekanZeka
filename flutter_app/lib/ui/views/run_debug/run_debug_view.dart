@@ -7,7 +7,7 @@ import '../../../features/tasks/presentation/task_list_screen.dart';
 import '../../../features/wasm/presentation/script_editor_screen.dart';
 import '../../../features/wasm/presentation/wasm_module_screen.dart';
 import '../../../features/workflows/presentation/workflow_screen.dart';
-import '../../design/aether_theme.dart';
+import '../../design/mekan_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
 enum _RunTab { tasks, submit, workflows, logs, wasm, script, remote }
@@ -28,16 +28,16 @@ class _RunDebugViewState extends State<RunDebugView> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(
-            AetherSpacing.sm,
-            AetherSpacing.sm,
-            AetherSpacing.sm,
+            MekanSpacing.sm,
+            MekanSpacing.sm,
+            MekanSpacing.sm,
             0,
           ),
           child: Row(
@@ -50,7 +50,7 @@ class _RunDebugViewState extends State<RunDebugView> {
                     selected: _tab == tab,
                     onSelected: (_) => setState(() => _tab = tab),
                     selectedColor: t.accentMuted,
-                    labelStyle: AetherTypography.uiMicro.copyWith(
+                    labelStyle: MekanTypography.uiMicro.copyWith(
                       color: _tab == tab ? t.accent : t.textSecondary,
                     ),
                     visualDensity: VisualDensity.compact,

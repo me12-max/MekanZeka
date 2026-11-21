@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../application/services/workspace_service.dart';
 import '../../navigation/navigation_item.dart';
 import '../../state/app_state.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 import '../views/explorer/explorer_view.dart';
 import '../views/run_debug/run_debug_view.dart';
 import '../views/search/search_view.dart';
@@ -15,8 +15,8 @@ import '../../application/services/audit_service.dart';
 import '../views/audit/audit_view.dart';
 import '../../l10n/app_localizations.dart';
 
-class AetherPrimarySidebar extends StatelessWidget {
-  const AetherPrimarySidebar({
+class MekanPrimarySidebar extends StatelessWidget {
+  const MekanPrimarySidebar({
     super.key,
     required this.state,
     required this.onStateUpdate,
@@ -49,7 +49,7 @@ class AetherPrimarySidebar extends StatelessWidget {
     final activity = state.navigation.activeId;
 
     final child = Container(
-      color: AetherThemeTokens.of(context).sidebar,
+      color: MekanThemeTokens.of(context).sidebar,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -153,22 +153,22 @@ class _UnsupportedView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(AetherSpacing.md),
+      padding: const EdgeInsets.all(MekanSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: AetherTypography.uiBody.copyWith(
-              color: AetherThemeTokens.of(context).textPrimary,
+            style: MekanTypography.uiBody.copyWith(
+              color: MekanThemeTokens.of(context).textPrimary,
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: AetherSpacing.sm),
+          const SizedBox(height: MekanSpacing.sm),
           Text(
             message,
-            style: AetherTypography.uiCaption.copyWith(
-              color: AetherThemeTokens.of(context).textTertiary,
+            style: MekanTypography.uiCaption.copyWith(
+              color: MekanThemeTokens.of(context).textTertiary,
             ),
           ),
         ],
@@ -185,12 +185,12 @@ class _SidebarHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 36,
-      padding: const EdgeInsets.symmetric(horizontal: AetherSpacing.md),
+      padding: const EdgeInsets.symmetric(horizontal: MekanSpacing.md),
       alignment: Alignment.centerLeft,
       child: Text(
         title,
-        style: AetherTypography.uiMicro.copyWith(
-          color: AetherThemeTokens.of(context).textSecondary,
+        style: MekanTypography.uiMicro.copyWith(
+          color: MekanThemeTokens.of(context).textSecondary,
           letterSpacing: 0.8,
         ),
       ),

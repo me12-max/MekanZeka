@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:aetheros_app/commands/command.dart';
-import 'package:aetheros_app/commands/command_registry.dart';
-import 'package:aetheros_app/commands/keymap_controller.dart';
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/ui/overlays/keybindings_view.dart';
+import 'package:mekanzeka_app/commands/command.dart';
+import 'package:mekanzeka_app/commands/command_registry.dart';
+import 'package:mekanzeka_app/commands/keymap_controller.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/ui/overlays/keybindings_view.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));

@@ -1,9 +1,9 @@
 {
-  "name": "@aetheros/sdk",
+  "name": "@mekanzeka/sdk",
   "version": "0.1.0",
-  "description": "TypeScript SDK for AetherOS Runtime",
+  "description": "TypeScript SDK for MekanZeka Runtime",
   "license": "Apache-2.0",
-  "author": "AetherOS",
+  "author": "MekanZeka",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -20,7 +20,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
-  "keywords": ["aetheros", "wasm", "runtime", "ai", "workflow"],
+  "keywords": ["mekanzeka", "wasm", "runtime", "ai", "workflow"],
   "devDependencies": {
     "tsup": "^8.0.0",
     "typescript": "^5.4.0",

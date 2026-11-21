@@ -1,5 +1,5 @@
-import 'package:aetheros_app/application/services/task_service.dart';
-import 'package:aetheros_app/src/rust/api/aetheros.dart' as rust;
+import 'package:mekanzeka_app/application/services/task_service.dart';
+import 'package:mekanzeka_app/src/rust/api/mekanzeka.dart' as rust;
 
 /// Controllable in-memory [TaskService] for critical-path smoke tests.
 ///

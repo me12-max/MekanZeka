@@ -10,7 +10,7 @@
 // Hata metinleri doğrudan kullanıcıya gösterilir → Türkçe.
 // ============================================================
 
-use aetheros_workspace::{
+use mekanzeka_workspace::{
     EntryKind, Workspace, WorkspaceError, WorkspaceToolRequest, WorkspaceToolResponse,
 };
 
@@ -76,7 +76,7 @@ pub fn join_rel(dir: &str, name: &str) -> String {
     }
 }
 
-fn to_file_response(doc: aetheros_workspace::FileDocument) -> WorkspaceFileResponse {
+fn to_file_response(doc: mekanzeka_workspace::FileDocument) -> WorkspaceFileResponse {
     WorkspaceFileResponse {
         path: doc.path,
         content: doc.content,

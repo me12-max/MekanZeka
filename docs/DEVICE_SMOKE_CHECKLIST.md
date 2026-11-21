@@ -1,4 +1,4 @@
-# AetherOS — Cihaz Smoke Checklist
+# MekanZeka — Cihaz Smoke Checklist
 
 Bu belge CI APK artifact’ı ile birlikte yayınlanır.  
 **Build:** `${BUILD_NUMBER}` · **Branch:** `${BRANCH}` · **FRB hash:** `${FRB_HASH}`

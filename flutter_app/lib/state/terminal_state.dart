@@ -1,4 +1,4 @@
-/// AetherOS Application State — Terminal sessions.
+/// MekanZeka Application State — Terminal sessions.
 class TerminalState {
   const TerminalState({
     this.sessions = const [],

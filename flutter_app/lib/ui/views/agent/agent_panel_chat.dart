@@ -6,17 +6,17 @@ class _ChatPane extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     if (session.messages.isEmpty) {
       return Center(
         child: Text(
           context.l10n.agentHintObjective,
-          style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+          style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
         ),
       );
     }
     return ListView.builder(
-      padding: const EdgeInsets.all(AetherSpacing.sm),
+      padding: const EdgeInsets.all(MekanSpacing.sm),
       itemCount: session.messages.length,
       itemBuilder: (_, i) {
         final m = session.messages[i];
@@ -39,7 +39,7 @@ class _ChatPane extends StatelessWidget {
               children: [
                 Text(
                   isUser ? context.l10n.you : context.l10n.agentTitle,
-                  style: AetherTypography.uiMicro.copyWith(
+                  style: MekanTypography.uiMicro.copyWith(
                     color: isUser ? t.accent : t.textTertiary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -47,7 +47,7 @@ class _ChatPane extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   m.content,
-                  style: AetherTypography.agentMessage.copyWith(
+                  style: MekanTypography.agentMessage.copyWith(
                     color: t.textPrimary,
                   ),
                 ),

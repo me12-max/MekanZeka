@@ -9,7 +9,7 @@ import '../../commands/command_registry.dart';
 import '../../commands/command_search.dart';
 import '../../commands/keymap_controller.dart';
 import '../../l10n/app_localizations.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 import '../localized_labels.dart';
 
 /// Modal command palette (Ctrl/Cmd+Shift+P).
@@ -125,7 +125,7 @@ class _CommandPaletteState extends State<CommandPalette> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Material(
       color: t.overlay,
       child: GestureDetector(
@@ -141,23 +141,23 @@ class _CommandPaletteState extends State<CommandPalette> {
                 child: Container(
                   decoration: BoxDecoration(
                     color: t.popup,
-                    borderRadius: AetherRadius.dialogR,
-                    boxShadow: AetherShadows.commandPalette,
+                    borderRadius: MekanRadius.dialogR,
+                    boxShadow: MekanShadows.commandPalette,
                     border: Border.all(color: t.border),
                   ),
                   child: Column(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.all(AetherSpacing.sm),
+                        padding: const EdgeInsets.all(MekanSpacing.sm),
                         child: TextField(
                           controller: _controller,
                           focusNode: _focus,
-                          style: AetherTypography.uiBody.copyWith(
+                          style: MekanTypography.uiBody.copyWith(
                             color: t.textPrimary,
                           ),
                           decoration: InputDecoration(
                             hintText: context.l10n.commandPaletteHint,
-                            prefixIcon: Icon(AetherIcons.search,
+                            prefixIcon: Icon(MekanIcons.search,
                                 size: 18, color: t.textTertiary),
                             border: InputBorder.none,
                             isDense: true,
@@ -174,7 +174,7 @@ class _CommandPaletteState extends State<CommandPalette> {
                             ? Center(
                                 child: Text(
                                   context.l10n.noMatchingCommand,
-                                  style: AetherTypography.uiCaption.copyWith(
+                                  style: MekanTypography.uiCaption.copyWith(
                                     color: t.textTertiary,
                                   ),
                                 ),
@@ -197,14 +197,14 @@ class _CommandPaletteState extends State<CommandPalette> {
                                       constraints: const BoxConstraints(
                                           minHeight: 48),
                                       color: sel
-                                          ? AetherInteraction.resolve(
-                                              AetherInteractionState.selected,
+                                          ? MekanInteraction.resolve(
+                                              MekanInteractionState.selected,
                                               base: t.popup,
                                             ).background
                                           : null,
                                       padding: const EdgeInsets.symmetric(
-                                        horizontal: AetherSpacing.md,
-                                        vertical: AetherSpacing.sm,
+                                        horizontal: MekanSpacing.md,
+                                        vertical: MekanSpacing.sm,
                                       ),
                                       child: Row(
                                         children: [
@@ -215,7 +215,7 @@ class _CommandPaletteState extends State<CommandPalette> {
                                               children: [
                                                 Text(
                                                   cmd.title,
-                                                  style: AetherTypography
+                                                  style: MekanTypography
                                                       .uiBody
                                                       .copyWith(
                                                     color: on
@@ -227,7 +227,7 @@ class _CommandPaletteState extends State<CommandPalette> {
                                                   recent
                                                       ? context.l10n.recentCommandSubtitle(cmd.category)
                                                       : cmd.category,
-                                                  style: AetherTypography
+                                                  style: MekanTypography
                                                       .uiMicro
                                                       .copyWith(
                                                     color: t.textTertiary,
@@ -250,7 +250,7 @@ class _CommandPaletteState extends State<CommandPalette> {
                                               ),
                                               child: Text(
                                                 chord,
-                                                style: AetherTypography
+                                                style: MekanTypography
                                                     .uiMicro
                                                     .copyWith(
                                                   color: t.textSecondary,

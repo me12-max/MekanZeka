@@ -6,7 +6,7 @@ Bir şey "dondu" demek için kapıların çıktısı gerekir; bu belgenin kendis
 
 ## 1. Dondurma ne demek
 
-Rust çekirdeği (`src/`, `aetheros-terminal`, `aetheros-intent`, `workspace_core`) için **özellik dondurması**:
+Rust çekirdeği (`src/`, `mekanzeka-terminal`, `mekanzeka-intent`, `workspace_core`) için **özellik dondurması**:
 
 - Yeni özellik, API/FRB imza değişikliği, bağımlılık yükseltmesi (güvenlik düzeltmesi hariç) **kabul edilmez**.
 - Kabul edilenler: (a) güvenlik düzeltmesi, (b) hatalı davranış düzeltmesi + regresyon testi, (c) belge düzeltmesi, (d) test ekleme.
@@ -29,7 +29,7 @@ Hepsi tek komutla: `bash scripts/freeze_check.sh` (Termux veya Linux, repo kök�
 | # | Kapı | Nasıl kanıtlanır | Durum |
 |---|---|---|---|
 | G1 | Biçim + lint | `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` | ✓ Termux 2026-11-03: `freeze_check.sh` fmt + clippy `-D warnings` geçti |
-| G2 | Birim/entegrasyon testleri | `cargo test --all-targets` (626 geçti, bağlama öncesi) + `-p aetheros-terminal` + `-p aetheros-intent` | ✓ Termux 2026-11-03: `cargo test` (tüm hedefler), `-p aetheros-terminal`, `-p aetheros-intent` geçti |
+| G2 | Birim/entegrasyon testleri | `cargo test --all-targets` (626 geçti, bağlama öncesi) + `-p mekanzeka-terminal` + `-p mekanzeka-intent` | ✓ Termux 2026-11-03: `cargo test` (tüm hedefler), `-p mekanzeka-terminal`, `-p mekanzeka-intent` geçti |
 | G3 | Android arka ucu | `cargo test --no-default-features --features backend-wasmi` | ✓ Termux 2026-11-03: `cargo test` (backend-wasmi) geçti |
 | G4 | Mimari kuralları | `architecture_tests` (G2 içinde) | ✓ `architecture_tests` G2 içinde geçti (yeni `agents → remote` kenarı döngü yaratmadı) |
 | G5 | Bağımlılık güvenliği | `cargo deny check` + `cargo audit` | ✓ `cargo deny check` geçti (Termux). CI `deny` işinde `continue-on-error` kaldırılmalı |

@@ -1,16 +1,16 @@
 import 'dart:async';
 
-import '../../api/aetheros_api.dart';
+import '../../api/mekanzeka_api.dart';
 import '../../core/app_error.dart';
 import '../../editor/editor_document.dart';
 import '../../state/problems_state.dart';
 import '../../state/workspace_state.dart';
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 import 'lsp_models.dart';
 import 'workspace_service.dart';
 
 import '../../core/app_log.dart';
-/// Production WorkspaceService backed by existing AetherApi → FRB → workspace_core.
+/// Production WorkspaceService backed by existing MekanApi → FRB → workspace_core.
 ///
 /// Does NOT call the filesystem from Dart. Path security stays in Rust path_guard.
 class FrbWorkspaceService implements WorkspaceService {
@@ -51,7 +51,7 @@ class FrbWorkspaceService implements WorkspaceService {
   /// Bind to the runtime workspace root (call once after Rust init).
   Future<void> bindRuntimeRoot() async {
     try {
-      final root = await AetherApi.workspaceRoot();
+      final root = await MekanApi.workspaceRoot();
       _emit(_state.copyWith(
         rootPath: root,
         rootName: root.replaceAll(r'\', '/').split('/').last,
@@ -84,7 +84,7 @@ class FrbWorkspaceService implements WorkspaceService {
 
   /// Shallow list of one directory, mapped to [WorkspaceEntry].
   Future<List<WorkspaceEntry>> _listDir(String dir) async {
-    final items = await AetherApi.listDir(dir, includeHidden: _includeHidden);
+    final items = await MekanApi.listDir(dir, includeHidden: _includeHidden);
     final entries = <WorkspaceEntry>[];
     for (final item in items) {
       entries.add(_toEntry(item));
@@ -118,13 +118,13 @@ class FrbWorkspaceService implements WorkspaceService {
 
   @override
   Future<void> createFile(String relativePath) async {
-    await AetherApi.createEntry(relativePath, isDir: false);
+    await MekanApi.createEntry(relativePath, isDir: false);
     await refresh();
   }
 
   @override
   Future<void> createFolder(String relativePath) async {
-    await AetherApi.createEntry(relativePath, isDir: true);
+    await MekanApi.createEntry(relativePath, isDir: true);
     await refresh();
   }
 
@@ -133,13 +133,13 @@ class FrbWorkspaceService implements WorkspaceService {
     final parts = path.replaceAll(r'\', '/').split('/');
     parts[parts.length - 1] = newName;
     final to = parts.join('/');
-    await AetherApi.renameEntry(path, to);
+    await MekanApi.renameEntry(path, to);
     await refresh();
   }
 
   @override
   Future<void> delete(String path) async {
-    await AetherApi.deleteEntry(path);
+    await MekanApi.deleteEntry(path);
     await refresh();
   }
 
@@ -147,7 +147,7 @@ class FrbWorkspaceService implements WorkspaceService {
   Future<void> move(String path, String newParentPath) async {
     final name = path.replaceAll(r'\', '/').split('/').last;
     final to = newParentPath.isEmpty ? name : '$newParentPath/$name';
-    await AetherApi.renameEntry(path, to);
+    await MekanApi.renameEntry(path, to);
     await refresh();
   }
 
@@ -155,7 +155,7 @@ class FrbWorkspaceService implements WorkspaceService {
 
   @override
   Future<EditorDocument> openFile(String path) async {
-    final f = await AetherApi.readFile(path);
+    final f = await MekanApi.readFile(path);
     return EditorDocument(
       path: f.path,
       content: f.content,
@@ -171,7 +171,7 @@ class FrbWorkspaceService implements WorkspaceService {
     try {
       // Yazma sürerken yazılan karakterler "temiz" sayılmasın.
       final snapshot = document.content;
-      final written = await AetherApi.writeFile(
+      final written = await MekanApi.writeFile(
         document.path,
         snapshot,
         expectedVersion: force ? null : document.workspaceVersion,
@@ -207,7 +207,7 @@ class FrbWorkspaceService implements WorkspaceService {
   }
 
   Future<void> _collectFiles(String dir, List<String> out) async {
-    final items = await AetherApi.listDir(dir, includeHidden: _includeHidden);
+    final items = await MekanApi.listDir(dir, includeHidden: _includeHidden);
     for (final i in items) {
       if (i.isDir) {
         await _collectFiles(i.path, out);
@@ -224,7 +224,7 @@ class FrbWorkspaceService implements WorkspaceService {
     String? exclude,
   }) async {
     if (query.isEmpty) return [];
-    final hits = await AetherApi.workspaceSearch(query, maxResults: 500);
+    final hits = await MekanApi.workspaceSearch(query, maxResults: 500);
     return [
       for (final h in hits)
         SearchHit(
@@ -238,7 +238,7 @@ class FrbWorkspaceService implements WorkspaceService {
 
   Future<void> startWatcher() async {
     try {
-      await AetherApi.workspaceWatchStart();
+      await MekanApi.workspaceWatchStart();
     } catch (e) {
       // Watch may be unavailable; non-fatal.
       AppLog.warn('workspace watch start failed', e);
@@ -247,7 +247,7 @@ class FrbWorkspaceService implements WorkspaceService {
 
   Future<List<WorkspaceChangeEvent>> drainWatchEvents() async {
     try {
-      final hits = await AetherApi.workspaceWatchDrain();
+      final hits = await MekanApi.workspaceWatchDrain();
       return [
         for (final h in hits)
           WorkspaceChangeEvent(
@@ -270,7 +270,7 @@ class FrbWorkspaceService implements WorkspaceService {
   /// Compare open document versions against disk (interim until FRB watcher stream).
   ///
   /// Full [WorkspaceWatcher] lives in workspace_core; streaming over FRB is a
-  /// thin AetherApi addition. Until then, call this on focus / before save /
+  /// thin MekanApi addition. Until then, call this on focus / before save /
   /// on a timer for open tabs.
   Future<List<WorkspaceChangeEvent>> checkVersions(
     Map<String, String> pathToExpectedVersion,
@@ -278,7 +278,7 @@ class FrbWorkspaceService implements WorkspaceService {
     final changes = <WorkspaceChangeEvent>[];
     for (final entry in pathToExpectedVersion.entries) {
       try {
-        final f = await AetherApi.readFile(entry.key);
+        final f = await MekanApi.readFile(entry.key);
         if (f.version != entry.value) {
           changes.add(WorkspaceChangeEvent(
             path: entry.key,
@@ -312,14 +312,14 @@ class FrbWorkspaceService implements WorkspaceService {
   }
 
   @override
-  Future<String> rootPath() => AetherApi.workspaceRoot();
+  Future<String> rootPath() => MekanApi.workspaceRoot();
 
   @override
   Future<List<rust.WsItem>> listDirectory(String dir, {bool includeHidden = false}) =>
-      AetherApi.listDir(dir, includeHidden: includeHidden);
+      MekanApi.listDir(dir, includeHidden: includeHidden);
 
   @override
-  Future<rust.WsFile> readTextFile(String path) => AetherApi.readFile(path);
+  Future<rust.WsFile> readTextFile(String path) => MekanApi.readFile(path);
 
   @override
   Future<rust.WsFile> writeTextFile(
@@ -327,18 +327,18 @@ class FrbWorkspaceService implements WorkspaceService {
     String content, {
     String? expectedVersion,
   }) =>
-      AetherApi.writeFile(path, content, expectedVersion: expectedVersion);
+      MekanApi.writeFile(path, content, expectedVersion: expectedVersion);
 
   @override
   Future<void> createEntry(String path, {required bool isDir}) =>
-      AetherApi.createEntry(path, isDir: isDir);
+      MekanApi.createEntry(path, isDir: isDir);
 
   @override
   Future<void> renameEntry(String from, String to) =>
-      AetherApi.renameEntry(from, to);
+      MekanApi.renameEntry(from, to);
 
   @override
-  Future<void> deleteEntry(String path) => AetherApi.deleteEntry(path);
+  Future<void> deleteEntry(String path) => MekanApi.deleteEntry(path);
 
   @override
   Future<String> importFile({
@@ -346,7 +346,7 @@ class FrbWorkspaceService implements WorkspaceService {
     required String destDir,
     required String fileName,
   }) =>
-      AetherApi.importFile(
+      MekanApi.importFile(
         sourcePath: sourcePath,
         destDir: destDir,
         fileName: fileName,
@@ -380,7 +380,7 @@ class FrbWorkspaceService implements WorkspaceService {
   @override
   Future<List<ProblemItem>> problems(String path) async {
     try {
-      return _mapProblems(await AetherApi.workspaceProblems(path));
+      return _mapProblems(await MekanApi.workspaceProblems(path));
     } catch (e, st) {
       AppLog.fine('Sorunlar alınamadı', e, st);
       return const []; // denetim yardımcıdır; hata editörü etkilemez
@@ -389,7 +389,7 @@ class FrbWorkspaceService implements WorkspaceService {
 
   @override
   Future<List<LspConfigEntry>> lspConfigPreview() async => [
-        for (final c in await AetherApi.lspConfigPreview())
+        for (final c in await MekanApi.lspConfigPreview())
           LspConfigEntry(
             name: c.name,
             commandLine: c.commandLine,
@@ -399,24 +399,24 @@ class FrbWorkspaceService implements WorkspaceService {
 
   @override
   Future<List<LspStartResult>> lspStart() async => [
-        for (final r in await AetherApi.lspStart())
+        for (final r in await MekanApi.lspStart())
           LspStartResult(name: r.name, ok: r.ok, detail: r.detail),
       ];
 
   @override
-  Future<void> lspStop() => AetherApi.lspStop();
+  Future<void> lspStop() => MekanApi.lspStop();
 
   @override
   Future<String?> lspHover(
           String path, String content, int line, int column) =>
-      AetherApi.lspHover(path, content, line, column);
+      MekanApi.lspHover(path, content, line, column);
 
   @override
   Future<List<LspLocation>> lspDefinition(
           String path, String content, int line, int column) async =>
       [
         for (final l
-            in await AetherApi.lspDefinition(path, content, line, column))
+            in await MekanApi.lspDefinition(path, content, line, column))
           LspLocation(path: l.path, line: l.line, column: l.column),
       ];
 
@@ -425,7 +425,7 @@ class FrbWorkspaceService implements WorkspaceService {
           String path, String content, int line, int column) async =>
       [
         for (final c
-            in await AetherApi.lspCompletion(path, content, line, column))
+            in await MekanApi.lspCompletion(path, content, line, column))
           LspCompletion(
             label: c.label,
             detail: c.detail,
@@ -436,7 +436,7 @@ class FrbWorkspaceService implements WorkspaceService {
   @override
   Future<List<ProblemItem>> problemsForText(String path, String content) async {
     try {
-      return _mapProblems(await AetherApi.workspaceProblemsText(path, content));
+      return _mapProblems(await MekanApi.workspaceProblemsText(path, content));
     } catch (e, st) {
       AppLog.fine('Metin sorunları alınamadı', e, st);
       return const [];

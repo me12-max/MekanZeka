@@ -1,13 +1,13 @@
 // ============================================================
-// AetherOS — GitHub ayarları ekranı
+// MekanZeka — GitHub ayarları ekranı
 // Repo, token ve workflow tetikleme için izinli dallar.
 // ============================================================
 
 import 'package:flutter/material.dart';
 
 import '../../../core/app_error.dart';
-import '../../../ui/design/aether_theme.dart';
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../ui/design/mekan_theme.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 import '../data/github_service.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -133,7 +133,7 @@ class _GithubSettingsScreenState extends State<GithubSettingsScreen> {
   @override
   Widget build(BuildContext context) {
 
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Scaffold(
       backgroundColor: t.canvas,
       appBar: AppBar(
@@ -142,17 +142,17 @@ class _GithubSettingsScreenState extends State<GithubSettingsScreen> {
         elevation: 0,
         title: Text(
           context.l10n.githubTitle,
-          style: AetherTypography.uiSubtitle.copyWith(color: t.textPrimary),
+          style: MekanTypography.uiSubtitle.copyWith(color: t.textPrimary),
         ),
       ),
       body: _loading
-          ? const AetherLoadingView()
+          ? const MekanLoadingView()
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
                 Text(
                   context.l10n.githubActionsInfo,
-                  style: AetherTypography.uiCaption.copyWith(
+                  style: MekanTypography.uiCaption.copyWith(
                     color: t.textSecondary,
                     height: 1.5,
                   ),
@@ -208,10 +208,10 @@ class _GithubSettingsScreenState extends State<GithubSettingsScreen> {
                     padding: const EdgeInsets.only(bottom: 14),
                     child: Text(
                       _message!,
-                      style: AetherTypography.uiCaption.copyWith(
+                      style: MekanTypography.uiCaption.copyWith(
                         color: _messageIsError
-                            ? AetherStatus.danger
-                            : AetherStatus.success,
+                            ? MekanStatus.danger
+                            : MekanStatus.success,
                         height: 1.4,
                       ),
                     ),

@@ -7,7 +7,7 @@ Rust tarafı için belgeler. Her belgenin başında **doğrulama durumu** yazar;
 |---|---|---|
 | [`MIMARI.md`](MIMARI.md) | Rust mimarisi: dağıtım biçimleri, modül haritası, katman kuralları, araç çağrısı yolu, mimari borçlar | güncel (2026-11-03) |
 | [`GUVENLIK_MODELI.md`](GUVENLIK_MODELI.md) | Tehdit modeli, katmanlar, GitHub/terminal/dosya sistemi güvenliği, bilinen sınırlar, iddia → test tablosu | güncel (2026-11-01) |
-| [`TERMINAL.md`](TERMINAL.md) | `aetheros-terminal` + host entegrasyonu: kipler, Execute/OpenShell, politika, yol hapsi, `cd` takibi, limitler, audit, köprü uçları | güncel (2026-11-01) |
+| [`TERMINAL.md`](TERMINAL.md) | `mekanzeka-terminal` + host entegrasyonu: kipler, Execute/OpenShell, politika, yol hapsi, `cd` takibi, limitler, audit, köprü uçları | güncel (2026-11-01) |
 | [`GITHUB.md`](GITHUB.md) | Ajanın commit/PR akışı, guard kuralları, token yaşam döngüsü | taslak (2026-11-02, kaynaktan; uçtan uca doğrulanmadı) |
 | [`GELISTIRME_VE_CI.md`](GELISTIRME_VE_CI.md) | Doğrulama komutları, test katmanları, CI işleri, MSRV, sürüm ritüeli | taslak (2026-11-02, komutlar çalıştırılmadı) |
 | [`PERFORMANS.md`](PERFORMANS.md) | Criterion taban çizgisi (ilk Actions ölçümü), okuma kuralları, eylemler | ilk ölçüm (2026-11-02) |

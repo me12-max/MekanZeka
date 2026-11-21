@@ -18,7 +18,7 @@ ok()   { echo -e "${GREEN}  ✓${RESET} $*"; }
 warn() { echo -e "${YELLOW}  ⚠${RESET} $*"; }
 
 echo ""
-log "AetherOS Android geliştirme ortamı kuruluyor..."
+log "MekanZeka Android geliştirme ortamı kuruluyor..."
 echo ""
 
 # ── 1. Rust Android target'ları ───────────────────────────

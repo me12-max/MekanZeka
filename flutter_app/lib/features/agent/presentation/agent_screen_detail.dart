@@ -46,7 +46,7 @@ class _AgentDetailSheetState extends State<_AgentDetailSheet> {
           // Handle
           Center(child: Container(width: 40, height: 4,
               margin: const EdgeInsets.only(bottom: 16),
-              decoration: BoxDecoration(color: AetherAdaptive.hairline,
+              decoration: BoxDecoration(color: MekanAdaptive.hairline,
                   borderRadius: BorderRadius.circular(2)))),
           Text(context.l10n.agentDetail,
               style: TextStyle(
@@ -58,7 +58,7 @@ class _AgentDetailSheetState extends State<_AgentDetailSheet> {
           _DetailRow(context.l10n.statusLabel,        agent.status),
           _DetailRow(context.l10n.objective,        agent.objective),
           if (agent.error != null)
-            _DetailRow(context.l10n.errorLabel, agent.error!, valueColor: AetherStatus.danger),
+            _DetailRow(context.l10n.errorLabel, agent.error!, valueColor: MekanStatus.danger),
 
           if (agent.status == 'pending_approval') ...[
             const SizedBox(height: 8),
@@ -84,7 +84,7 @@ class _AgentDetailSheetState extends State<_AgentDetailSheet> {
             ),
             IconButton(
               tooltip: context.l10n.refresh,
-              icon: const Icon(Icons.refresh, color: AetherAdaptive.tertiary, size: 20),
+              icon: const Icon(Icons.refresh, color: MekanAdaptive.tertiary, size: 20),
               onPressed: _loadEvents,
             ),
           ]),
@@ -99,11 +99,11 @@ class _AgentDetailSheetState extends State<_AgentDetailSheet> {
                   duration: Duration(seconds: 1),
                 ));
               },
-              icon: const Icon(Icons.copy, size: 16, color: AetherAccent.primary),
+              icon: const Icon(Icons.copy, size: 16, color: MekanAccent.primary),
               label: Text(context.l10n.copyExecutionId,
-                  style: TextStyle(color: AetherAccent.primary)),
+                  style: TextStyle(color: MekanAccent.primary)),
               style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AetherAccent.primary)),
+                  side: const BorderSide(color: MekanAccent.primary)),
             ),
           ),
         ]),
@@ -115,7 +115,7 @@ class _AgentDetailSheetState extends State<_AgentDetailSheet> {
     if (_eventsError != null) {
       return [
         Text(context.l10n.eventsReadFailed('$_eventsError'),
-            style: const TextStyle(color: AetherStatus.warning, fontSize: 12)),
+            style: const TextStyle(color: MekanStatus.warning, fontSize: 12)),
       ];
     }
     final events = _events;
@@ -123,14 +123,14 @@ class _AgentDetailSheetState extends State<_AgentDetailSheet> {
       return const [
         Padding(
           padding: EdgeInsets.all(12),
-          child: AetherLoadingView(),
+          child: MekanLoadingView(),
         ),
       ];
     }
     if (events.isEmpty) {
       return [
         Text(context.l10n.noEventsForExecution,
-            style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 12)),
+            style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 12)),
       ];
     }
     return [for (final e in events) AuditTile(event: e)];
@@ -153,12 +153,12 @@ class _StepChip extends StatelessWidget {
       margin: const EdgeInsets.only(left: 6),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: selected ? AetherAccent.primary : AetherColorPrimitives.neutral300,
+        color: selected ? MekanAccent.primary : MekanColorPrimitives.neutral300,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(label,
           style: TextStyle(
-              color: selected ? AetherAccent.onAccent : AetherAdaptive.tertiary,
+              color: selected ? MekanAccent.onAccent : MekanAdaptive.tertiary,
               fontSize: 12, fontWeight: FontWeight.w600)),
     ),
   );
@@ -174,13 +174,13 @@ class _DetailRow extends StatelessWidget {
     margin: const EdgeInsets.only(bottom: 10),
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
-      color: AetherColorPrimitives.neutral300,
+      color: MekanColorPrimitives.neutral300,
       borderRadius: BorderRadius.circular(10),
     ),
     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SizedBox(width: 110,
           child: Text(label,
-              style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 13))),
+              style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 13))),
       Expanded(child: Text(value,
           style: TextStyle(
               color: valueColor,
@@ -192,16 +192,16 @@ class _DetailRow extends StatelessWidget {
 InputDecoration _inputDeco(String label, String hint) => InputDecoration(
   labelText: label,
   hintText: hint,
-  labelStyle: const TextStyle(color: AetherAdaptive.tertiary),
-  hintStyle: const TextStyle(color: AetherAdaptive.tertiary),
+  labelStyle: const TextStyle(color: MekanAdaptive.tertiary),
+  hintStyle: const TextStyle(color: MekanAdaptive.tertiary),
   enabledBorder: OutlineInputBorder(
     borderRadius: BorderRadius.circular(10),
-    borderSide: const BorderSide(color: AetherAdaptive.hairline),
+    borderSide: const BorderSide(color: MekanAdaptive.hairline),
   ),
   focusedBorder: OutlineInputBorder(
     borderRadius: BorderRadius.circular(10),
-    borderSide: const BorderSide(color: AetherAccent.primary),
+    borderSide: const BorderSide(color: MekanAccent.primary),
   ),
   filled: true,
-  fillColor: AetherColorPrimitives.neutral300,
+  fillColor: MekanColorPrimitives.neutral300,
 );

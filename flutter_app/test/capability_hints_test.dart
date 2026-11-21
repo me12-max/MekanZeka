@@ -1,4 +1,4 @@
-import 'package:aetheros_app/agent/capability_hints.dart';
+import 'package:mekanzeka_app/agent/capability_hints.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

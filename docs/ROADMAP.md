@@ -1,4 +1,4 @@
-# AetherOS Yol Haritası
+# MekanZeka Yol Haritası
 
 **Konumlandırma:** denetlenebilir, yönetilen (governed) agent çalışma zamanı.
 Farklılaştırıcı: capability → risk → onay → audit hattı. Genel amaçlı dağıtık
@@ -9,14 +9,14 @@ grafı ve koordinasyon tutulur.
 
 | Crate | Sorumluluk |
 |---|---|
-| `aetheros-core` | tipler, hatalar, olaylar |
-| `aetheros-runtime` | task, worker, wasm, persistence |
-| `aetheros-agents` | governance, planlama, bellek, araçlar, gözlemlenebilirlik |
-| `aetheros-security` | capability, risk, politika, audit, RBAC |
-| `aetheros-ai` | provider'lar ve router |
-| `aetheros-workspace`, `aetheros-terminal` | (mevcut) dosya/git ve PTY |
-| `aetheros-app` | tek servis katmanı (use-case'ler) |
-| `aetheros-api`, `aetheros-bridge`, `aetheros-server` | ince adaptörler |
+| `mekanzeka-core` | tipler, hatalar, olaylar |
+| `mekanzeka-runtime` | task, worker, wasm, persistence |
+| `mekanzeka-agents` | governance, planlama, bellek, araçlar, gözlemlenebilirlik |
+| `mekanzeka-security` | capability, risk, politika, audit, RBAC |
+| `mekanzeka-ai` | provider'lar ve router |
+| `mekanzeka-workspace`, `mekanzeka-terminal` | (mevcut) dosya/git ve PTY |
+| `mekanzeka-app` | tek servis katmanı (use-case'ler) |
+| `mekanzeka-api`, `mekanzeka-bridge`, `mekanzeka-server` | ince adaptörler |
 
 ## Fazlar
 

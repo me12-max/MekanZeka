@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/ui/widgets/aether_state_views.dart';
-import 'package:aetheros_app/ui/widgets/load_error_banner.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/ui/widgets/mekan_state_views.dart';
+import 'package:mekanzeka_app/ui/widgets/load_error_banner.dart';
 
 Widget _host(Widget child, {ThemeData? theme}) =>
     MaterialApp(
@@ -13,17 +13,17 @@ Widget _host(Widget child, {ThemeData? theme}) =>
         theme: theme, home: Scaffold(body: child));
 
 void main() {
-  group('AetherEmptyView', () {
+  group('MekanEmptyView', () {
     testWidgets('eylem yalnızca etiket ve geri çağrı varsa görünür',
         (tester) async {
-      await tester.pumpWidget(_host(const AetherEmptyView(message: 'Boş')));
+      await tester.pumpWidget(_host(const MekanEmptyView(message: 'Boş')));
       expect(find.text('Boş'), findsOneWidget);
       expect(find.byType(FilledButton), findsNothing);
 
       var taps = 0;
       await tester.pumpWidget(
         _host(
-          AetherEmptyView(
+          MekanEmptyView(
             message: 'Boş',
             actionLabel: 'Ekle',
             onAction: () => taps++,
@@ -35,13 +35,13 @@ void main() {
     });
   });
 
-  group('AetherErrorView', () {
+  group('MekanErrorView', () {
     testWidgets('varsayılan başlık ve özel başlık', (tester) async {
-      await tester.pumpWidget(_host(const AetherErrorView(message: 'x')));
+      await tester.pumpWidget(_host(const MekanErrorView(message: 'x')));
       expect(find.text('Bir şeyler ters gitti'), findsOneWidget);
 
       await tester.pumpWidget(
-        _host(const AetherErrorView(title: 'Görevler yüklenemedi', message: 'x')),
+        _host(const MekanErrorView(title: 'Görevler yüklenemedi', message: 'x')),
       );
       expect(find.text('Görevler yüklenemedi'), findsOneWidget);
       expect(find.text('Bir şeyler ters gitti'), findsNothing);
@@ -50,16 +50,16 @@ void main() {
     testWidgets('yeniden dene düğmesi geri çağrıyı tetikler', (tester) async {
       var retries = 0;
       await tester.pumpWidget(
-        _host(AetherErrorView(message: 'x', onRetry: () => retries++)),
+        _host(MekanErrorView(message: 'x', onRetry: () => retries++)),
       );
       await tester.tap(find.text('Yeniden dene'));
       expect(retries, 1);
     });
   });
 
-  testWidgets('AetherLoadingView mesajı gösterir', (tester) async {
+  testWidgets('MekanLoadingView mesajı gösterir', (tester) async {
     await tester.pumpWidget(
-      _host(const AetherLoadingView(message: 'Yükleniyor…')),
+      _host(const MekanLoadingView(message: 'Yükleniyor…')),
     );
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     expect(find.text('Yükleniyor…'), findsOneWidget);

@@ -1,4 +1,4 @@
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 
 /// Bir git diff'inin ekranda gösterilecek kısa özeti.
 class DiffExcerpt {

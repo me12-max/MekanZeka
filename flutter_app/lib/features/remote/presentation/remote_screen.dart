@@ -11,10 +11,10 @@ import '../../../ui/widgets/load_error_banner.dart';
 import '../../../core/lifecycle_poller.dart';
 import '../../../core/app_error.dart';
 import 'package:flutter/material.dart';
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 import '../../../application/service_scope.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
-import '../../../ui/design/aether_theme.dart';
+import '../../../src/rust/api/mekanzeka.dart' as rust;
+import '../../../ui/design/mekan_theme.dart';
 import '../../../l10n/app_localizations.dart';
 part 'remote_widgets.dart';
 
@@ -67,7 +67,7 @@ class _RemoteScreenState extends State<RemoteScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AetherThemeTokens.of(context).panel,
+      backgroundColor: MekanThemeTokens.of(context).panel,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -82,30 +82,30 @@ class _RemoteScreenState extends State<RemoteScreen> {
     final healthColor = _healthColor(health);
 
     return Scaffold(
-      backgroundColor: AetherThemeTokens.of(context).canvas,
+      backgroundColor: MekanThemeTokens.of(context).canvas,
       appBar: widget.embedded ? null : AppBar(
         backgroundColor: Colors.transparent,
         title: Text('Cluster / Remote',
             style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: AetherAdaptive.secondary),
+            icon: const Icon(Icons.refresh, color: MekanAdaptive.secondary),
             onPressed: _load,
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _showRegisterDialog,
-        backgroundColor: AetherColorPrimitives.teal400,
-        icon: const Icon(Icons.add_link, color: AetherAccent.onAccent),
-        label: Text(context.l10n.addNode, style: TextStyle(color: AetherAccent.onAccent)),
+        backgroundColor: MekanColorPrimitives.teal400,
+        icon: const Icon(Icons.add_link, color: MekanAccent.onAccent),
+        label: Text(context.l10n.addNode, style: TextStyle(color: MekanAccent.onAccent)),
       ),
       body: Column(
         children: [
           LoadErrorBannerView(banner: _loadError),
           Expanded(
             child: _loading
-          ? const AetherLoadingView()
+          ? const MekanLoadingView()
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
               children: [
@@ -113,7 +113,7 @@ class _RemoteScreenState extends State<RemoteScreen> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: AetherThemeTokens.of(context).panel,
+                    color: MekanThemeTokens.of(context).panel,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: healthColor.withOpacity(0.4)),
                   ),
@@ -147,12 +147,12 @@ class _RemoteScreenState extends State<RemoteScreen> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
-                              color: AetherStatus.success.withOpacity(0.15),
+                              color: MekanStatus.success.withOpacity(0.15),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: const Text('Quorum ✓',
                                 style: TextStyle(
-                                    color: AetherStatus.success, fontSize: 11)),
+                                    color: MekanStatus.success, fontSize: 11)),
                           ),
                       ]),
                       const SizedBox(height: 12),
@@ -160,13 +160,13 @@ class _RemoteScreenState extends State<RemoteScreen> {
                         _StatPill(
                           label: context.l10n.totalNodes,
                           value: '${_cluster?.total ?? 0}',
-                          color: AetherAdaptive.secondary,
+                          color: MekanAdaptive.secondary,
                         ),
                         const SizedBox(width: 10),
                         _StatPill(
                           label: context.l10n.healthy,
                           value: '${_cluster?.healthy ?? 0}',
-                          color: AetherStatus.success,
+                          color: MekanStatus.success,
                         ),
                         if (_cluster?.leader != null) ...[
                           const SizedBox(width: 10),
@@ -175,7 +175,7 @@ class _RemoteScreenState extends State<RemoteScreen> {
                             value: (_cluster!.leader!)
                                 .substring(0, 8)
                                 .toUpperCase(),
-                            color: AetherColorPrimitives.teal400,
+                            color: MekanColorPrimitives.teal400,
                           ),
                         ],
                       ]),
@@ -186,7 +186,7 @@ class _RemoteScreenState extends State<RemoteScreen> {
 
                 // ── Node listesi ──────────────────────────────
                 Text(context.l10n.nodes,
-                    style: TextStyle(color: AetherAdaptive.secondary,
+                    style: TextStyle(color: MekanAdaptive.secondary,
                         fontSize: 15, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 10),
 
@@ -203,10 +203,10 @@ class _RemoteScreenState extends State<RemoteScreen> {
   }
 
   Color _healthColor(String h) => switch (h) {
-    'Healthy'  => AetherStatus.success,
-    'Degraded' => AetherStatus.warning,
-    'Critical' => AetherStatus.danger,
-    _          => AetherAdaptive.tertiary,
+    'Healthy'  => MekanStatus.success,
+    'Degraded' => MekanStatus.warning,
+    'Critical' => MekanStatus.danger,
+    _          => MekanAdaptive.tertiary,
   };
 
   String _healthLabel(String h) => switch (h) {

@@ -1,7 +1,7 @@
 // ============================================================
 // src/sdk/rust/client.rs
 //
-// Sprint 5: Tam AetherClient SDK
+// Sprint 5: Tam MekanClient SDK
 //
 // ÖNCE: submit_workflow() → let _ = workflow_id (stub)
 //
@@ -88,12 +88,12 @@ pub struct HealthResponse {
 
 // ── Client ────────────────────────────────────────────────
 
-pub struct AetherClient {
+pub struct MekanClient {
     endpoint: String,
     client: reqwest::Client,
 }
 
-impl AetherClient {
+impl MekanClient {
     pub fn new(endpoint: impl Into<String>) -> Self {
         Self {
             endpoint: endpoint

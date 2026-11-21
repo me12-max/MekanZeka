@@ -1,6 +1,6 @@
-import 'package:aetheros_app/application/services/agent_service.dart'
+import 'package:mekanzeka_app/application/services/agent_service.dart'
     show AgentMessageAttachment;
-import 'package:aetheros_app/application/services/agent_wasm_attachments.dart';
+import 'package:mekanzeka_app/application/services/agent_wasm_attachments.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Critical path: .wasm attachment → upload → register tool → objective notes.

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 
 /// Confirmation dialog before running a potentially destructive terminal
 /// command (or any high-impact shell action).
@@ -17,7 +17,7 @@ Future<bool?> showTerminalConfirmDialog(
   String cancelLabel = 'Cancel',
   bool isDestructive = true,
 }) {
-  final tokens = AetherThemeTokens.of(context);
+  final tokens = MekanThemeTokens.of(context);
   final preview = argv.join(' ');
   final resolvedTitle = title ?? 'Confirm command';
 

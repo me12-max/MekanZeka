@@ -1,49 +1,49 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/ui/design/aether_theme.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/ui/design/mekan_theme.dart';
 
 void main() {
   testWidgets('light theme tokens expose plan canvas and accent', (tester) async {
-    late AetherThemeTokens tokens;
+    late MekanThemeTokens tokens;
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('tr'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         
-        theme: buildAetherTheme(brightness: Brightness.light),
+        theme: buildMekanTheme(brightness: Brightness.light),
         home: Builder(
           builder: (context) {
-            tokens = AetherThemeTokens.of(context);
+            tokens = MekanThemeTokens.of(context);
             return const SizedBox();
           },
         ),
       ),
     );
-    expect(tokens.canvas, AetherColorPrimitives.lightCanvas);
-    expect(tokens.accent, AetherColorPrimitives.accentLight);
-    expect(tokens.textPrimary, AetherColorPrimitives.lightTextPrimary);
+    expect(tokens.canvas, MekanColorPrimitives.lightCanvas);
+    expect(tokens.accent, MekanColorPrimitives.accentLight);
+    expect(tokens.textPrimary, MekanColorPrimitives.lightTextPrimary);
   });
 
   testWidgets('dark theme tokens remain non-light canvas', (tester) async {
-    late AetherThemeTokens tokens;
+    late MekanThemeTokens tokens;
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('tr'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         
-        theme: buildAetherTheme(brightness: Brightness.dark),
+        theme: buildMekanTheme(brightness: Brightness.dark),
         home: Builder(
           builder: (context) {
-            tokens = AetherThemeTokens.of(context);
+            tokens = MekanThemeTokens.of(context);
             return const SizedBox();
           },
         ),
       ),
     );
-    expect(tokens.canvas, isNot(AetherColorPrimitives.lightCanvas));
+    expect(tokens.canvas, isNot(MekanColorPrimitives.lightCanvas));
   });
 }

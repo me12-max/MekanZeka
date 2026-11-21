@@ -10,14 +10,14 @@ import '../types.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-/// AetherOS runtime'ı başlat.
+/// MekanZeka runtime'ı başlat.
 ///
 /// Flutter uygulaması açılırken (main() veya splash screen'de)
 /// bir kez çağrılır. İkinci çağrı hata döner.
 ///
 /// `db_path`: SQLite/sled veritabanı konumu
-///   Android: `/data/data/<package>/databases/aetheros.db`
-///   iOS:     `<documents>/aetheros.db`
+///   Android: `/data/data/<package>/databases/mekanzeka.db`
+///   iOS:     `<documents>/mekanzeka.db`
 ///
 /// `worker_count`: paralel WASM worker sayısı
 ///   Mobil için 2-4 önerilir.

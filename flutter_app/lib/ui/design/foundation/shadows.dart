@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-/// AetherOS Foundation — Shadow Tokens
+/// MekanZeka Foundation — Shadow Tokens
 ///
 /// Workbench panels use surface contrast + 1px borders for hierarchy.
 /// Shadows are reserved for floating UI only:
 /// dialogs, menus, command palette, tooltips, hover cards.
-abstract final class AetherShadows {
+abstract final class MekanShadows {
   static const List<BoxShadow> none = [];
 
   /// Tooltip / small popover.

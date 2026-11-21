@@ -1,13 +1,13 @@
 # Değişiklik günlüğü
 
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürüm numaraları `Cargo.toml` ile aynıdır.
-`aetheros-terminal` kendi günlüğünü tutar: [`aetheros-terminal/CHANGELOG.md`](aetheros-terminal/CHANGELOG.md).
+`mekanzeka-terminal` kendi günlüğünü tutar: [`mekanzeka-terminal/CHANGELOG.md`](mekanzeka-terminal/CHANGELOG.md).
 Doğrulama notu: "doğrulandı" yalnız komutun çıktısı görülmüşse yazılır.
 
 ## [Yayımlanmamış] — Rust dondurma adayı
 
 ### Eklendi
-- Agent araçları bağlandı: `cluster_status`, `remote_execute_task` (`agents/tools/remote_tool.rs`) ve `workflow_start`, `workflow_status`, `workflow_list` (`workflows/agent_tool.rs`); `bridge/api/task.rs::append_task_tools` içinde kayıtlı. `remote_execute_task` `AETHEROS_CLUSTER_TOKEN` yoksa reddeder (fail-closed) ve her çağrıda onay ister.
+- Agent araçları bağlandı: `cluster_status`, `remote_execute_task` (`agents/tools/remote_tool.rs`) ve `workflow_start`, `workflow_status`, `workflow_list` (`workflows/agent_tool.rs`); `bridge/api/task.rs::append_task_tools` içinde kayıtlı. `remote_execute_task` `MEKANZEKA_CLUSTER_TOKEN` yoksa reddeder (fail-closed) ve her çağrıda onay ister.
 - FRB köprüsü: `terminal_shell_open`, `terminal_shell_run`, `terminal_shell_close` (Dart tarafı Actions codegen #5 ile üretildi).
 - Belgeler: `docs/MIMARI.md`, `docs/GITHUB.md`, `docs/GELISTIRME_VE_CI.md`, `docs/PERFORMANS.md`, `docs/SURUM_DONDURMA.md`; `scripts/freeze_check.sh`.
 
@@ -17,7 +17,7 @@ Doğrulama notu: "doğrulandı" yalnız komutun çıktısı görülmüşse yazı
 - `bench.yml`: `actions/cache@v5`, `actions/upload-artifact@v5` (Node 20 uyarısı).
 
 ### Düzeltildi
-- `aetheros-terminal/CHANGELOG.md`: 0.8.9 girdisi doğru sıraya taşındı. (0.9.1 girdisi hiç yazılmamış.)
+- `mekanzeka-terminal/CHANGELOG.md`: 0.8.9 girdisi doğru sıraya taşındı. (0.9.1 girdisi hiç yazılmamış.)
 - Kullanılmayan ölü dosya kopyaları temizlendi (`path.confinement.rs`, `*.orig`).
 
 ### Güvenlik

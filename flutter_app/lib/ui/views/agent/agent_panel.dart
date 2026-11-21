@@ -1,4 +1,4 @@
-// AetherOS — Agent Panel (Workbench secondary sidebar).
+// MekanZeka — Agent Panel (Workbench secondary sidebar).
 // Uses [AgentService] only. Sub-widgets live in part files below.
 
 import 'dart:async';
@@ -19,7 +19,7 @@ import '../../../core/app_error.dart';
 import '../../../core/app_log.dart';
 import '../../../state/agent_state.dart';
 import '../../../state/app_state.dart';
-import '../../design/aether_theme.dart';
+import '../../design/mekan_theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../localized_labels.dart';
 

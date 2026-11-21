@@ -19,7 +19,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 ///
 /// Örnek (Dart):
 /// ```dart
-/// final taskId = await AetherApi.submitTask(TaskRequest(
+/// final taskId = await MekanApi.submitTask(TaskRequest(
 ///   wasmModuleHash: hash,
 ///   entrypoint: "run",
 ///   priority: "normal",

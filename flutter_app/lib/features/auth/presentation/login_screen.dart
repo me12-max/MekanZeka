@@ -1,5 +1,5 @@
 // ============================================================
-// AetherOS — Login / SSO screen
+// MekanZeka — Login / SSO screen
 //
 // Google + GitHub + Guest. Theme tokens only (no raw hex Color literals).
 // ============================================================
@@ -7,7 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../ui/design/aether_theme.dart';
+import '../../../ui/design/mekan_theme.dart';
 import '../data/auth_service.dart';
 import 'auth_providers.dart';
 
@@ -18,7 +18,7 @@ class LoginScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authControllerProvider);
     final busy = auth.isBusy;
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -41,9 +41,9 @@ class LoginScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'AetherOS',
+                    'MekanZeka',
                     textAlign: TextAlign.center,
-                    style: AetherTypography.uiSubtitle.copyWith(
+                    style: MekanTypography.uiSubtitle.copyWith(
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.5,
@@ -54,7 +54,7 @@ class LoginScreen extends ConsumerWidget {
                   Text(
                     'Denetlenebilir AI kodlama agent’ı',
                     textAlign: TextAlign.center,
-                    style: AetherTypography.uiBody.copyWith(
+                    style: MekanTypography.uiBody.copyWith(
                       color: t.textSecondary,
                     ),
                   ),
@@ -71,7 +71,7 @@ class LoginScreen extends ConsumerWidget {
                       children: [
                         Text(
                           'Devam etmek için giriş yap',
-                          style: AetherTypography.uiBody.copyWith(
+                          style: MekanTypography.uiBody.copyWith(
                             fontWeight: FontWeight.w600,
                             color: t.textPrimary,
                           ),
@@ -79,7 +79,7 @@ class LoginScreen extends ConsumerWidget {
                         const SizedBox(height: 6),
                         Text(
                           'Hesabın yalnızca bu cihazda tutulur. Sunucu yok.',
-                          style: AetherTypography.uiCaption.copyWith(
+                          style: MekanTypography.uiCaption.copyWith(
                             color: t.textSecondary,
                           ),
                         ),
@@ -112,7 +112,7 @@ class LoginScreen extends ConsumerWidget {
                                   const EdgeInsets.symmetric(horizontal: 12),
                               child: Text(
                                 'veya',
-                                style: AetherTypography.uiCaption.copyWith(
+                                style: MekanTypography.uiCaption.copyWith(
                                   color: t.textSecondary,
                                 ),
                               ),
@@ -150,7 +150,7 @@ class LoginScreen extends ConsumerWidget {
                       ),
                       child: Text(
                         auth.errorMessage!,
-                        style: AetherTypography.uiCaption.copyWith(
+                        style: MekanTypography.uiCaption.copyWith(
                           color: scheme.error,
                         ),
                       ),
@@ -170,7 +170,7 @@ class LoginScreen extends ConsumerWidget {
                   Text(
                     'Misafir modunda tüm özellikler çalışır; kimlik kaydedilmez.',
                     textAlign: TextAlign.center,
-                    style: AetherTypography.uiCaption.copyWith(
+                    style: MekanTypography.uiCaption.copyWith(
                       color: t.textTertiary,
                     ),
                   ),

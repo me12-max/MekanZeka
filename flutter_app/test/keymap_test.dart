@@ -2,10 +2,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/commands/chord.dart';
-import 'package:aetheros_app/commands/keybinding.dart';
-import 'package:aetheros_app/commands/keymap.dart';
-import 'package:aetheros_app/ui/shell/keymap_activators.dart';
+import 'package:mekanzeka_app/commands/chord.dart';
+import 'package:mekanzeka_app/commands/keybinding.dart';
+import 'package:mekanzeka_app/commands/keymap.dart';
+import 'package:mekanzeka_app/ui/shell/keymap_activators.dart';
 
 void main() {
   group('Chord', () {

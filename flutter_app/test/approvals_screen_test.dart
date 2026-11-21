@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/application/service_scope.dart';
-import 'package:aetheros_app/application/services/agent_service.dart';
-import 'package:aetheros_app/application/services/audit_service.dart';
-import 'package:aetheros_app/application/services/git_service.dart';
-import 'package:aetheros_app/application/services/remote_service.dart';
-import 'package:aetheros_app/application/services/service_locator.dart';
-import 'package:aetheros_app/application/services/stub_workspace_service.dart';
-import 'package:aetheros_app/application/services/task_service.dart';
-import 'package:aetheros_app/application/services/terminal_service.dart';
-import 'package:aetheros_app/application/services/wasm_service.dart';
-import 'package:aetheros_app/application/services/workflow_service.dart';
-import 'package:aetheros_app/features/agent/presentation/approvals_screen.dart';
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/src/rust/api/aetheros.dart' as rust;
+import 'package:mekanzeka_app/application/service_scope.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart';
+import 'package:mekanzeka_app/application/services/audit_service.dart';
+import 'package:mekanzeka_app/application/services/git_service.dart';
+import 'package:mekanzeka_app/application/services/remote_service.dart';
+import 'package:mekanzeka_app/application/services/service_locator.dart';
+import 'package:mekanzeka_app/application/services/stub_workspace_service.dart';
+import 'package:mekanzeka_app/application/services/task_service.dart';
+import 'package:mekanzeka_app/application/services/terminal_service.dart';
+import 'package:mekanzeka_app/application/services/wasm_service.dart';
+import 'package:mekanzeka_app/application/services/workflow_service.dart';
+import 'package:mekanzeka_app/features/agent/presentation/approvals_screen.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/src/rust/api/mekanzeka.dart' as rust;
 
 /// Onay listesini ve onay/ret çağrılarını kaydeden sahte agent servisi.
 class _FakeAgent extends StubAgentService {

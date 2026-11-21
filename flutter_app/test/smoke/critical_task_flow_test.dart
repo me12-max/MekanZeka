@@ -1,4 +1,4 @@
-import 'package:aetheros_app/features/tasks/domain/task_state.dart';
+import 'package:mekanzeka_app/features/tasks/domain/task_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_task_service.dart';

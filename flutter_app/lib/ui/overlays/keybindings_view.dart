@@ -6,7 +6,7 @@ import '../../commands/command.dart';
 import '../../commands/command_registry.dart';
 import '../../commands/keymap_controller.dart';
 import '../../l10n/app_localizations.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 import '../localized_labels.dart';
 import '../shell/keymap_activators.dart';
 
@@ -74,7 +74,7 @@ class _KeybindingsViewState extends State<KeybindingsView> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.keyboardShortcuts),
@@ -92,12 +92,12 @@ class _KeybindingsViewState extends State<KeybindingsView> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(AetherSpacing.sm),
+            padding: const EdgeInsets.all(MekanSpacing.sm),
             child: TextField(
               decoration: InputDecoration(
                 hintText: context.l10n.searchCommandOrShortcut,
                 prefixIcon:
-                    Icon(AetherIcons.search, size: 18, color: t.textTertiary),
+                    Icon(MekanIcons.search, size: 18, color: t.textTertiary),
                 isDense: true,
               ),
               onChanged: (v) => setState(() => _query = v),
@@ -112,7 +112,7 @@ class _KeybindingsViewState extends State<KeybindingsView> {
                 if (list.isEmpty) {
                   return Center(
                     child: Text(context.l10n.noMatchingCommand,
-                        style: AetherTypography.uiCaption
+                        style: MekanTypography.uiCaption
                             .copyWith(color: t.textTertiary)),
                   );
                 }
@@ -125,13 +125,13 @@ class _KeybindingsViewState extends State<KeybindingsView> {
                     return ListTile(
                       minVerticalPadding: 8,
                       title: Text(c.title,
-                          style: AetherTypography.uiBody
+                          style: MekanTypography.uiBody
                               .copyWith(color: t.textPrimary)),
                       subtitle: Text(
                         widget.keys.isCustomized(c.id)
                             ? context.l10n.customizedCommandSubtitle(c.category)
                             : c.category,
-                        style: AetherTypography.uiMicro
+                        style: MekanTypography.uiMicro
                             .copyWith(color: t.textTertiary),
                       ),
                       trailing: Row(
@@ -141,7 +141,7 @@ class _KeybindingsViewState extends State<KeybindingsView> {
                             Tooltip(
                               message: context.l10n.shortcutConflict,
                               child: Icon(Icons.warning_amber_rounded,
-                                  size: 18, color: AetherStatus.warning),
+                                  size: 18, color: MekanStatus.warning),
                             ),
                           const SizedBox(width: 6),
                           _ChordBadge(
@@ -181,7 +181,7 @@ class _ChordBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
@@ -190,7 +190,7 @@ class _ChordBadge extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: AetherTypography.uiMicro
+        style: MekanTypography.uiMicro
             .copyWith(color: dim ? t.textTertiary : t.textSecondary),
       ),
     );
@@ -276,7 +276,7 @@ class _EditShortcutDialogState extends State<_EditShortcutDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final cmd = widget.command;
     final c = _chord;
     final valid = c != null && c.isGlobalSafe;
@@ -310,14 +310,14 @@ class _EditShortcutDialogState extends State<_EditShortcutDialog> {
                         : (_capture.hasFocus
                             ? 'Kısayola şimdi bas…'
                             : 'Tuşa basarak atamak için dokun'),
-                    style: AetherTypography.uiBody.copyWith(
+                    style: MekanTypography.uiBody.copyWith(
                       color: valid ? t.textPrimary : t.textTertiary,
                     ),
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: AetherSpacing.sm),
+            const SizedBox(height: MekanSpacing.sm),
             TextField(
               controller: _text,
               autocorrect: false,
@@ -333,14 +333,14 @@ class _EditShortcutDialogState extends State<_EditShortcutDialog> {
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(_problem!,
                     style:
-                        AetherTypography.uiCaption.copyWith(color: AetherStatus.danger)),
+                        MekanTypography.uiCaption.copyWith(color: MekanStatus.danger)),
               ),
             if (conflict != null)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
                   context.l10n.shortcutTakenBy(_titleOf(conflict)),
-                  style: AetherTypography.uiCaption.copyWith(color: AetherStatus.warning),
+                  style: MekanTypography.uiCaption.copyWith(color: MekanStatus.warning),
                 ),
               ),
           ],

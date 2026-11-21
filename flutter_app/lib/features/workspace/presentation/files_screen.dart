@@ -15,14 +15,14 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 
 import '../../../application/service_scope.dart';
 import '../../../core/app_error.dart';
-import '../../../ui/design/aether_theme.dart';
+import '../../../ui/design/mekan_theme.dart';
 import '../domain/files_format.dart';
 import '../../../ui/widgets/load_error_banner.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
+import '../../../src/rust/api/mekanzeka.dart' as rust;
 
 import '../../../core/app_log.dart';
 import 'file_editor_screen.dart';
@@ -92,7 +92,7 @@ class _FilesScreenState extends State<FilesScreen> {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
         content: Text(msg),
-        backgroundColor: error ? AetherStatus.danger : null,
+        backgroundColor: error ? MekanStatus.danger : null,
       ));
   }
 
@@ -103,7 +103,7 @@ class _FilesScreenState extends State<FilesScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setS) => AlertDialog(
-          backgroundColor: AetherThemeTokens.of(context).panel,
+          backgroundColor: MekanThemeTokens.of(context).panel,
           title: Text(title),
           content: TextField(
             controller: ctrl,
@@ -166,7 +166,7 @@ class _FilesScreenState extends State<FilesScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AetherThemeTokens.of(context).panel,
+        backgroundColor: MekanThemeTokens.of(context).panel,
         title: Text(item.isDir ? 'Klasör silinsin mi?' : 'Dosya silinsin mi?'),
         content: Text(
           item.isDir
@@ -176,7 +176,7 @@ class _FilesScreenState extends State<FilesScreen> {
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.l10n.dialogDismiss)),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: AetherStatus.danger),
+            style: FilledButton.styleFrom(backgroundColor: MekanStatus.danger),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(context.l10n.delete),
           ),
@@ -244,7 +244,7 @@ class _FilesScreenState extends State<FilesScreen> {
   void _showAddSheet() {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AetherThemeTokens.of(context).panel,
+      backgroundColor: MekanThemeTokens.of(context).panel,
       builder: (ctx) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(
@@ -294,7 +294,7 @@ class _FilesScreenState extends State<FilesScreen> {
         if (!didPop) _open(parentOf(_dir));
       },
       child: Scaffold(
-        backgroundColor: AetherThemeTokens.of(context).canvas,
+        backgroundColor: MekanThemeTokens.of(context).canvas,
         appBar: AppBar(
           title: Text(context.l10n.files),
           actions: [
@@ -324,7 +324,7 @@ class _FilesScreenState extends State<FilesScreen> {
           LoadErrorBannerView(banner: _banner),
           Expanded(
             child: _loading && _items.isEmpty
-                ? const AetherLoadingView()
+                ? const MekanLoadingView()
                 : RefreshIndicator(
                     onRefresh: _load,
                     child: _items.isEmpty
@@ -341,18 +341,18 @@ class _FilesScreenState extends State<FilesScreen> {
                               return ListTile(
                                 leading: Icon(
                                   _icon(item),
-                                  color: item.isDir ? AetherStatus.warning : AetherAdaptive.secondary,
+                                  color: item.isDir ? MekanStatus.warning : MekanAdaptive.secondary,
                                 ),
                                 title: Text(
                                   item.name,
                                   style: TextStyle(
-                                    color: item.hidden ? AetherAdaptive.tertiary : null,
+                                    color: item.hidden ? MekanAdaptive.tertiary : null,
                                   ),
                                 ),
                                 subtitle: item.isDir
                                     ? null
                                     : Text(formatSize(item.size),
-                                        style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 12)),
+                                        style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 12)),
                                 onTap: () => item.isDir ? _open(item.path) : _openFile(item.path),
                                 trailing: PopupMenuButton<String>(
                                   onSelected: (v) {
@@ -387,16 +387,16 @@ class _Crumbs extends StatelessWidget {
       height: 44,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: AetherSpacing.md),
+        padding: const EdgeInsets.symmetric(horizontal: MekanSpacing.md),
         children: [
           for (var i = 0; i < crumbs.length; i++) ...[
-            if (i > 0) const Icon(Icons.chevron_right, size: 18, color: AetherAdaptive.tertiary),
+            if (i > 0) const Icon(Icons.chevron_right, size: 18, color: MekanAdaptive.tertiary),
             TextButton(
               onPressed: i == crumbs.length - 1 ? null : () => onTap(crumbs[i].path),
               child: Text(
                 crumbs[i].label,
                 style: TextStyle(
-                  color: i == crumbs.length - 1 ? null : AetherAccent.primary,
+                  color: i == crumbs.length - 1 ? null : MekanAccent.primary,
                   fontWeight: i == crumbs.length - 1 ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
@@ -425,16 +425,16 @@ class _EmptyHint extends StatelessWidget {
 
     if (compact) {
       return Padding(
-        padding: const EdgeInsets.all(AetherSpacing.lg),
+        padding: const EdgeInsets.all(MekanSpacing.lg),
         child: Text(
           hint ?? 'Bu klasör boş.',
           textAlign: TextAlign.center,
-          style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 12),
+          style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 12),
         ),
       );
     }
 
-    return AetherEmptyView(
+    return MekanEmptyView(
       icon: Icons.folder_open_outlined,
       title: context.l10n.folderEmpty,
       message: hint,

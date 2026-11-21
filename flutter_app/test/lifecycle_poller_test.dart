@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:aetheros_app/core/lifecycle_poller.dart';
+import 'package:mekanzeka_app/core/lifecycle_poller.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

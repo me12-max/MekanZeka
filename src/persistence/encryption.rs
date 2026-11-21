@@ -1,6 +1,6 @@
 // Authenticated at-rest encryption for sled values.
 //
-// AETHEROS_ENCRYPTION_KEY: exactly 32 bytes encoded as 64 hex characters.
+// MEKANZEKA_ENCRYPTION_KEY: exactly 32 bytes encoded as 64 hex characters.
 // Stored format: 12-byte random nonce || AES-256-GCM ciphertext+tag.
 // If the key is absent, plaintext compatibility is retained for local/dev
 // use, with an explicit warning. Production must configure the key.
@@ -80,19 +80,19 @@ impl AtRestCipher for Aes256GcmCipher {
 }
 
 pub fn cipher_from_env() -> Box<dyn AtRestCipher> {
-    match std::env::var("AETHEROS_ENCRYPTION_KEY") {
+    match std::env::var("MEKANZEKA_ENCRYPTION_KEY") {
         Ok(key) if !key.is_empty() => match Aes256GcmCipher::from_hex(&key) {
             Ok(cipher) => {
                 tracing::info!("sled at-rest AES-256-GCM encryption enabled");
                 Box::new(cipher)
             }
             Err(_) => {
-                panic!("AETHEROS_ENCRYPTION_KEY must be exactly 32 bytes / 64 hex characters")
+                panic!("MEKANZEKA_ENCRYPTION_KEY must be exactly 32 bytes / 64 hex characters")
             }
         },
         _ => {
             tracing::warn!(
-                "AETHEROS_ENCRYPTION_KEY unset — sled values are NOT encrypted. \
+                "MEKANZEKA_ENCRYPTION_KEY unset — sled values are NOT encrypted. \
                  Configure a 32-byte hex key for production."
             );
             Box::new(NoopCipher)

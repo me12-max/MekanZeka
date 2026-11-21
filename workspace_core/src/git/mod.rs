@@ -70,7 +70,7 @@ mod tests {
 
     #[test]
     fn git_command_has_scrubbed_environment_and_safe_overrides() {
-        std::env::set_var("AETHEROS_TEST_SECRET_API_KEY", "sirr");
+        std::env::set_var("MEKANZEKA_TEST_SECRET_API_KEY", "sirr");
         let c = git(Path::new("."));
         let envs: Vec<_> = c.get_envs().collect();
         assert!(!envs

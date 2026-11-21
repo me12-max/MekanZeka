@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/ui/shell/mobile_nav_handle.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/ui/shell/mobile_nav_handle.dart';
 
 Widget _host(Widget child) => MaterialApp(
         locale: const Locale('tr'),
@@ -17,32 +17,32 @@ void main() {
       (tester) async {
     var taps = 0;
     await tester.pumpWidget(_host(
-      AetherMobileNavHandle(collapsed: false, onToggle: () => taps++),
+      MekanMobileNavHandle(collapsed: false, onToggle: () => taps++),
     ));
     expect(find.bySemanticsLabel('Hide bottom menu'), findsOneWidget);
-    await tester.tap(find.byType(AetherMobileNavHandle));
+    await tester.tap(find.byType(MekanMobileNavHandle));
     expect(taps, 1);
 
     await tester.pumpWidget(_host(
-      AetherMobileNavHandle(collapsed: true, onToggle: () => taps++),
+      MekanMobileNavHandle(collapsed: true, onToggle: () => taps++),
     ));
     expect(find.bySemanticsLabel('Show bottom menu'), findsOneWidget);
     expect(find.byIcon(Icons.keyboard_arrow_up_rounded), findsOneWidget);
   });
 
-  testWidgets('AetherCollapsibleNav: tutamak alt menüyü gizler/açar; notifier paylaşılır',
+  testWidgets('MekanCollapsibleNav: tutamak alt menüyü gizler/açar; notifier paylaşılır',
       (tester) async {
     final collapsed = ValueNotifier(false);
     addTearDown(collapsed.dispose);
     await tester.pumpWidget(_host(
-      AetherCollapsibleNav(
+      MekanCollapsibleNav(
         collapsed: collapsed,
         child: const SizedBox(key: Key('nav'), height: 56, width: 100),
       ),
     ));
     expect(find.byKey(const Key('nav')), findsOneWidget);
 
-    await tester.tap(find.byType(AetherMobileNavHandle));
+    await tester.tap(find.byType(MekanMobileNavHandle));
     await tester.pumpAndSettle();
     expect(collapsed.value, isTrue);
     expect(find.byKey(const Key('nav')), findsNothing);
@@ -53,11 +53,11 @@ void main() {
     expect(find.byKey(const Key('nav')), findsOneWidget);
   });
 
-  testWidgets('AetherKeyboardAware: klavye kapalıyken keyboardOpen=false',
+  testWidgets('MekanKeyboardAware: klavye kapalıyken keyboardOpen=false',
       (tester) async {
     bool? seen;
     await tester.pumpWidget(_host(
-      AetherKeyboardAware(builder: (_, open) {
+      MekanKeyboardAware(builder: (_, open) {
         seen = open;
         return const SizedBox.shrink();
       }),

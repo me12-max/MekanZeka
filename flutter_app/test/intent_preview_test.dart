@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/agent/agent_models.dart';
-import 'package:aetheros_app/application/services/agent_service.dart';
+import 'package:mekanzeka_app/agent/agent_models.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart';
 
 void main() {
   test('IntentPreview.hasQuestion boş/boşluk soruyu yok sayar', () {

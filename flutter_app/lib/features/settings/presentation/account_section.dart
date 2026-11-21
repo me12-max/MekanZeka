@@ -1,5 +1,5 @@
 // ============================================================
-// AetherOS — Settings: account / session card
+// MekanZeka — Settings: account / session card
 // ============================================================
 
 import 'package:flutter/material.dart';
@@ -8,7 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../auth/domain/auth_state.dart';
 import '../../auth/domain/auth_user.dart';
 import '../../auth/presentation/auth_providers.dart';
-import '../../../ui/design/aether_theme.dart';
+import '../../../ui/design/mekan_theme.dart';
 
 /// Ayarlar ekranındaki hesap özeti + çıkış.
 class AccountSection extends ConsumerWidget {
@@ -17,17 +17,17 @@ class AccountSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authControllerProvider);
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final user = auth.user;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.only(bottom: AetherSpacing.sm),
+          padding: const EdgeInsets.only(bottom: MekanSpacing.sm),
           child: Text(
             'HESAP',
-            style: AetherTypography.uiMicro.copyWith(
+            style: MekanTypography.uiMicro.copyWith(
               color: t.textSecondary,
               letterSpacing: 0.7,
               fontWeight: FontWeight.w600,
@@ -35,11 +35,11 @@ class AccountSection extends ConsumerWidget {
           ),
         ),
         Container(
-          margin: const EdgeInsets.only(bottom: AetherSpacing.md),
-          padding: const EdgeInsets.all(AetherSpacing.md),
+          margin: const EdgeInsets.only(bottom: MekanSpacing.md),
+          padding: const EdgeInsets.all(MekanSpacing.md),
           decoration: BoxDecoration(
             color: t.panel,
-            borderRadius: AetherRadius.cardR,
+            borderRadius: MekanRadius.cardR,
             border: Border.all(color: t.border),
           ),
           child: Column(
@@ -55,7 +55,7 @@ class AccountSection extends ConsumerWidget {
                       children: [
                         Text(
                           user?.label ?? 'Oturum yok',
-                          style: AetherTypography.uiBody.copyWith(
+                          style: MekanTypography.uiBody.copyWith(
                             color: t.textPrimary,
                             fontWeight: FontWeight.w600,
                           ),
@@ -63,7 +63,7 @@ class AccountSection extends ConsumerWidget {
                         const SizedBox(height: 2),
                         Text(
                           _subtitleFor(auth),
-                          style: AetherTypography.uiCaption
+                          style: MekanTypography.uiCaption
                               .copyWith(color: t.textTertiary),
                         ),
                       ],
@@ -140,7 +140,7 @@ class _UserAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final photo = user?.photoUrl;
     if (photo != null && photo.isNotEmpty) {
       return CircleAvatar(

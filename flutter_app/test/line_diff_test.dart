@@ -1,4 +1,4 @@
-import 'package:aetheros_app/application/services/line_diff.dart';
+import 'package:mekanzeka_app/application/services/line_diff.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

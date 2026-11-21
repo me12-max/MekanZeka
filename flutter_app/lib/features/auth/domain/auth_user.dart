@@ -1,5 +1,5 @@
 // ============================================================
-// AetherOS — Auth user model
+// MekanZeka — Auth user model
 //
 // Client-side identity only (no server yet).
 // Provider tokens live in flutter_secure_storage; this model

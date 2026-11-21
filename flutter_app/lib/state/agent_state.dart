@@ -1,6 +1,6 @@
 import '../agent/agent_models.dart';
 
-/// AetherOS Application State — Agent sessions & activity.
+/// MekanZeka Application State — Agent sessions & activity.
 class AgentWorkbenchState {
   const AgentWorkbenchState({
     this.sessions = const [],

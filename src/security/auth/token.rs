@@ -83,7 +83,7 @@ impl ApiKeyStore {
         }
     }
     pub fn from_env() -> Self {
-        let raw = std::env::var("AETHEROS_API_KEYS").unwrap_or_default();
+        let raw = std::env::var("MEKANZEKA_API_KEYS").unwrap_or_default();
         let keys = raw
             .split(',')
             .map(str::trim)
@@ -125,18 +125,18 @@ impl TokenManager {
 
     pub fn from_env() -> Self {
         static EPHEMERAL_SECRET: OnceLock<String> = OnceLock::new();
-        let secret = match std::env::var("AETHEROS_JWT_SECRET") {
+        let secret = match std::env::var("MEKANZEKA_JWT_SECRET") {
             Ok(s) if !s.is_empty() => s,
             _ => EPHEMERAL_SECRET.get_or_init(|| {
                 let bytes: [u8; 32] = rand::random();
                 tracing::error!(
-                    "AETHEROS_JWT_SECRET ayarlanmamış — süreç başına rastgele JWT secret kullanılıyor. \
+                    "MEKANZEKA_JWT_SECRET ayarlanmamış — süreç başına rastgele JWT secret kullanılıyor. \
                      Production'da kalıcı bir secret tanımlayın."
                 );
                 hex::encode(bytes)
             }).clone(),
         };
-        let ttl = std::env::var("AETHEROS_JWT_TTL_SECONDS")
+        let ttl = std::env::var("MEKANZEKA_JWT_TTL_SECONDS")
             .ok()
             .and_then(|v| v.parse().ok())
             .filter(|v: &u64| *v > 0)

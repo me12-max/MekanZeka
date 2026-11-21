@@ -1,4 +1,4 @@
-// AetherOS — Workbench Settings (Faz 5 / Operasyon)
+// MekanZeka — Workbench Settings (Faz 5 / Operasyon)
 // Operational chrome settings are separate from AI model/provider settings.
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
@@ -11,11 +11,11 @@ import '../../../features/ai_providers/presentation/ai_settings_screen.dart';
 import '../../../features/github/presentation/github_settings_screen.dart';
 import '../../../features/settings/presentation/backup_screen.dart';
 import '../../../navigation/navigation_item.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
+import '../../../src/rust/api/mekanzeka.dart' as rust;
 import '../../../state/app_state.dart';
 import '../../../state/editor_state.dart';
 import '../../../state/workbench_state.dart';
-import '../../design/aether_theme.dart';
+import '../../design/mekan_theme.dart';
 import '../../shell/responsive.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -53,28 +53,28 @@ class SettingsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return ListView(
-      padding: const EdgeInsets.all(AetherSpacing.md),
+      padding: const EdgeInsets.all(MekanSpacing.md),
       children: [
         Text(
           context.l10n.settings,
-          style: AetherTypography.uiSubtitle.copyWith(
+          style: MekanTypography.uiSubtitle.copyWith(
             color: t.textPrimary,
             fontWeight: FontWeight.w600,
           ),
         ),
-        const SizedBox(height: AetherSpacing.xs),
+        const SizedBox(height: MekanSpacing.xs),
         Text(
           context.l10n.settingsIntro,
-          style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+          style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
         ),
-        const SizedBox(height: AetherSpacing.lg),
+        const SizedBox(height: MekanSpacing.lg),
 
         // ── Runtime ──────────────────────────────────────────────────────
         _SectionHeader(label: context.l10n.sectionRuntime),
         const _RuntimeInfoCard(),
-        const SizedBox(height: AetherSpacing.lg),
+        const SizedBox(height: MekanSpacing.lg),
 
         // ── Operasyon: Workbench chrome ──────────────────────────────────
         _SectionHeader(label: context.l10n.sectionWorkbench),
@@ -97,17 +97,17 @@ class SettingsView extends StatelessWidget {
           contentPadding: EdgeInsets.zero,
           title: Text(
             context.l10n.density,
-            style: AetherTypography.uiBody.copyWith(color: t.textPrimary),
+            style: MekanTypography.uiBody.copyWith(color: t.textPrimary),
           ),
           subtitle: Text(
             context.l10n.densitySubtitle,
-            style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+            style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
           ),
           trailing: DropdownButton<String>(
             value: _wb.density,
             dropdownColor: t.popup,
             underline: const SizedBox.shrink(),
-            style: AetherTypography.uiBody.copyWith(color: t.textPrimary),
+            style: MekanTypography.uiBody.copyWith(color: t.textPrimary),
             items: [
               DropdownMenuItem(value: 'compact', child: Text(context.l10n.densityCompact)),
               DropdownMenuItem(value: 'standard', child: Text(context.l10n.densityStandard)),
@@ -118,23 +118,23 @@ class SettingsView extends StatelessWidget {
             },
           ),
         ),
-        const SizedBox(height: AetherSpacing.sm),
+        const SizedBox(height: MekanSpacing.sm),
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: AetherSpacing.sm),
+          padding: const EdgeInsets.symmetric(vertical: MekanSpacing.sm),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 context.l10n.theme,
-                style: AetherTypography.uiBody.copyWith(color: t.textPrimary),
+                style: MekanTypography.uiBody.copyWith(color: t.textPrimary),
               ),
               const SizedBox(height: 2),
               Text(
                 context.l10n.themeSubtitle,
                 style:
-                    AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+                    MekanTypography.uiCaption.copyWith(color: t.textTertiary),
               ),
-              const SizedBox(height: AetherSpacing.sm),
+              const SizedBox(height: MekanSpacing.sm),
               SizedBox(
                 width: double.infinity,
                 child: SegmentedButton<String>(
@@ -170,7 +170,7 @@ class SettingsView extends StatelessWidget {
           ),
         ),
 
-        const SizedBox(height: AetherSpacing.lg),
+        const SizedBox(height: MekanSpacing.lg),
 
         // ── Editor ───────────────────────────────────────────────────────
         Builder(builder: (context) {
@@ -227,11 +227,11 @@ class SettingsView extends StatelessWidget {
                   title: Text(
                     context.l10n.keyboardShortcuts,
                     style:
-                        AetherTypography.uiBody.copyWith(color: t.textPrimary),
+                        MekanTypography.uiBody.copyWith(color: t.textPrimary),
                   ),
                   subtitle: Text(
                     context.l10n.assignShortcutsHint,
-                    style: AetherTypography.uiCaption
+                    style: MekanTypography.uiCaption
                         .copyWith(color: t.textTertiary),
                   ),
                   trailing: Icon(Icons.chevron_right, color: t.textTertiary),
@@ -239,10 +239,10 @@ class SettingsView extends StatelessWidget {
                 ),
               if (defaultTargetPlatform == TargetPlatform.android)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: AetherSpacing.sm),
+                  padding: const EdgeInsets.only(bottom: MekanSpacing.sm),
                   child: Text(
                     context.l10n.gboardTip,
-                    style: AetherTypography.uiCaption
+                    style: MekanTypography.uiCaption
                         .copyWith(color: t.textTertiary),
                   ),
                 ),
@@ -250,14 +250,14 @@ class SettingsView extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 title: Text(
                   context.l10n.fontSize,
-                  style: AetherTypography.uiBody.copyWith(color: t.textPrimary),
+                  style: MekanTypography.uiBody.copyWith(color: t.textPrimary),
                 ),
                 subtitle: Text(
                   _editorPrefs.fontSize == null
                       ? context.l10n.fontSizeThemeDefault(fontSize.toStringAsFixed(1))
                       : fontSize.toStringAsFixed(1),
                   style:
-                      AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+                      MekanTypography.uiCaption.copyWith(color: t.textTertiary),
                 ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -273,7 +273,7 @@ class SettingsView extends StatelessWidget {
                     ),
                     Text(
                       fontSize.toStringAsFixed(1),
-                      style: AetherTypography.uiBody.copyWith(
+                      style: MekanTypography.uiBody.copyWith(
                         color: t.textPrimary,
                         fontFeatures: const [FontFeature.tabularFigures()],
                       ),
@@ -294,18 +294,18 @@ class SettingsView extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 title: Text(
                   context.l10n.tabSize,
-                  style: AetherTypography.uiBody.copyWith(color: t.textPrimary),
+                  style: MekanTypography.uiBody.copyWith(color: t.textPrimary),
                 ),
                 subtitle: Text(
                   context.l10n.tabSizeSubtitle,
                   style:
-                      AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+                      MekanTypography.uiCaption.copyWith(color: t.textTertiary),
                 ),
                 trailing: DropdownButton<int>(
                   value: tabSize,
                   dropdownColor: t.popup,
                   underline: const SizedBox.shrink(),
-                  style: AetherTypography.uiBody.copyWith(color: t.textPrimary),
+                  style: MekanTypography.uiBody.copyWith(color: t.textPrimary),
                   items: const [
                     DropdownMenuItem(value: 2, child: Text('2')),
                     DropdownMenuItem(value: 4, child: Text('4')),
@@ -328,11 +328,11 @@ class SettingsView extends StatelessWidget {
                     child: Text(
                       context.l10n.resetEditorDefaults,
                       style:
-                          AetherTypography.uiCaption.copyWith(color: t.accent),
+                          MekanTypography.uiCaption.copyWith(color: t.accent),
                     ),
                   ),
                 ),
-              const SizedBox(height: AetherSpacing.lg),
+              const SizedBox(height: MekanSpacing.lg),
             ],
           );
         }),
@@ -410,13 +410,13 @@ class SettingsView extends StatelessWidget {
         ),
 
         if (onOpenLegacy != null) ...[
-          const SizedBox(height: AetherSpacing.md),
+          const SizedBox(height: MekanSpacing.md),
           OutlinedButton(
             onPressed: onOpenLegacy,
             child: Text(context.l10n.legacySettings),
           ),
         ],
-        const SizedBox(height: AetherSpacing.xl),
+        const SizedBox(height: MekanSpacing.xl),
       ],
     );
   }

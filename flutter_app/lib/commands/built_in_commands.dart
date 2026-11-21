@@ -33,7 +33,7 @@ List<Command> builtInCommands() => [
         category: 'View',
         description: 'Mobilde alt gezinme çubuğunu gizleyerek editöre alan açar',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run (oturumluk görünüm durumu).
+          // Intercepted by MekanWorkbench._run (oturumluk görünüm durumu).
         },
       ),
       Command(
@@ -42,7 +42,7 @@ List<Command> builtInCommands() => [
         category: 'Preferences',
         description: 'Komutlara kısayol ata, çakışmaları gör, varsayılana dön',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run (ekran açmak için BuildContext gerekir).
+          // Intercepted by MekanWorkbench._run (ekran açmak için BuildContext gerekir).
         },
       ),
       Command(
@@ -133,7 +133,7 @@ List<Command> builtInCommands() => [
         category: 'View',
         description: 'Open the command palette (shell-owned overlay)',
         handler: (ctx) async {
-          // Intentionally empty: AetherWorkbench._run intercepts this id
+          // Intentionally empty: MekanWorkbench._run intercepts this id
           // and opens the overlay. Registered so palette search lists it.
         },
       ),
@@ -143,7 +143,7 @@ List<Command> builtInCommands() => [
         category: 'View',
         description: 'Open file by name (shell-owned overlay)',
         handler: (ctx) async {
-          // Intentionally empty: intercepted by AetherWorkbench._run.
+          // Intentionally empty: intercepted by MekanWorkbench._run.
         },
       ),
       Command(
@@ -152,7 +152,7 @@ List<Command> builtInCommands() => [
         category: 'Editor',
         description: 'Close active tab with dirty protection (shell-owned)',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run for unsaved-changes dialog.
+          // Intercepted by MekanWorkbench._run for unsaved-changes dialog.
           // Fallback if executed without shell:
           ctx.updateState(
               (s) => s.copyWith(editor: s.editor.closeActiveTab()));
@@ -200,7 +200,7 @@ List<Command> builtInCommands() => [
         category: 'Editor',
         description: 'Save active editor (shell-owned; conflict UI)',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run for path + conflict dialog.
+          // Intercepted by MekanWorkbench._run for path + conflict dialog.
         },
       ),
       Command(
@@ -208,7 +208,7 @@ List<Command> builtInCommands() => [
         title: 'Sorunları göster',
         category: 'View',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run (mobil: alt sayfa, masaüstü: panel).
+          // Intercepted by MekanWorkbench._run (mobil: alt sayfa, masaüstü: panel).
         },
       ),
       Command(
@@ -217,7 +217,7 @@ List<Command> builtInCommands() => [
         category: 'Editor',
         description: '.yoza/lsp.json içindeki dil sunucularını onayla ve başlat',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run (onay ekranı).
+          // Intercepted by MekanWorkbench._run (onay ekranı).
         },
       ),
       Command(
@@ -225,8 +225,8 @@ List<Command> builtInCommands() => [
         title: 'Dil sunucularını durdur',
         category: 'Editor',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run (lspActive + zamanlayıcılar
-          // yalnızca AetherApplication.stopLanguageServers ile sıfırlanır).
+          // Intercepted by MekanWorkbench._run (lspActive + zamanlayıcılar
+          // yalnızca MekanApplication.stopLanguageServers ile sıfırlanır).
         },
       ),
       Command(
@@ -235,7 +235,7 @@ List<Command> builtInCommands() => [
         category: 'Editor',
         description: 'Etkin dosyada imleçten sonraki hata/uyarıya git',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run.
+          // Intercepted by MekanWorkbench._run.
         },
       ),
       Command(
@@ -244,7 +244,7 @@ List<Command> builtInCommands() => [
         category: 'Editor',
         description: 'Etkin dosyada imleçten önceki hata/uyarıya git',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run.
+          // Intercepted by MekanWorkbench._run.
         },
       ),
       Command(
@@ -253,7 +253,7 @@ List<Command> builtInCommands() => [
         category: 'Editor',
         description: 'Dil sunucusu: imlecin altındaki sembolün tanımına git',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run (imleç + dosya açma).
+          // Intercepted by MekanWorkbench._run (imleç + dosya açma).
         },
       ),
       Command(
@@ -262,7 +262,7 @@ List<Command> builtInCommands() => [
         category: 'Editor',
         description: 'Dil sunucusu: imlecin altındaki sembolün bilgisi',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run.
+          // Intercepted by MekanWorkbench._run.
         },
       ),
       Command(
@@ -271,7 +271,7 @@ List<Command> builtInCommands() => [
         category: 'Editor',
         description: 'Undo last edit in active editor (shell-owned)',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run → EditorController.undo
+          // Intercepted by MekanWorkbench._run → EditorController.undo
         },
       ),
       Command(
@@ -280,7 +280,7 @@ List<Command> builtInCommands() => [
         category: 'Editor',
         description: 'Redo in active editor (shell-owned)',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run → EditorController.redo
+          // Intercepted by MekanWorkbench._run → EditorController.redo
         },
       ),
       Command(
@@ -289,7 +289,7 @@ List<Command> builtInCommands() => [
         category: 'Editor',
         description: 'Save all dirty editors (shell-owned)',
         handler: (ctx) async {
-          // Intercepted by AetherWorkbench._run
+          // Intercepted by MekanWorkbench._run
         },
       ),
       Command(

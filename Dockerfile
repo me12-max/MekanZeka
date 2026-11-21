@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1.7
 # ============================================================
-# AetherOS — Multi-stage Production Dockerfile
+# MekanZeka — Multi-stage Production Dockerfile
 #
 # Stage 1 (builder): Rust + cargo build --release
 # Stage 2 (runtime): Minimal debian-slim image
 #
-# Not: workspace path bağımlılıkları (aetheros-terminal, workspace_core, aetheros-intent)
+# Not: workspace path bağımlılıkları (mekanzeka-terminal, workspace_core, mekanzeka-intent)
 # ve benches/ build context'ine dahil edilmelidir; aksi halde Cargo
 # manifest'i çözemez. .dockerignore bunları dışarıda BIRAKMAZ.
 # ============================================================
@@ -20,9 +20,9 @@ FROM rust:${RUST_VERSION}-slim-bookworm AS builder
 WORKDIR /build
 
 COPY Cargo.toml Cargo.lock ./
-COPY aetheros-terminal ./aetheros-terminal
+COPY mekanzeka-terminal ./mekanzeka-terminal
 COPY workspace_core ./workspace_core
-COPY aetheros-intent ./aetheros-intent
+COPY mekanzeka-intent ./mekanzeka-intent
 COPY benches ./benches
 COPY src ./src
 
@@ -31,10 +31,10 @@ COPY src ./src
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/usr/local/cargo/git \
     --mount=type=cache,target=/build/target \
-    cargo build --release --locked --bin aetheros && \
+    cargo build --release --locked --bin mekanzeka && \
     mkdir -p /out && \
-    cp target/release/aetheros /out/aetheros && \
-    strip /out/aetheros
+    cp target/release/mekanzeka /out/mekanzeka && \
+    strip /out/mekanzeka
 
 # ── Stage 2: Runtime ─────────────────────────────────────
 FROM debian:bookworm-slim AS runtime
@@ -48,25 +48,25 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Non-root kullanıcı
-RUN useradd -r -s /bin/false -u 1001 aetheros
+RUN useradd -r -s /bin/false -u 1001 mekanzeka
 
 WORKDIR /app
 
-COPY --from=builder /out/aetheros .
+COPY --from=builder /out/mekanzeka .
 
 # DB ve log dizinleri
 RUN mkdir -p /data/db /data/logs && \
-    chown -R aetheros:aetheros /app /data
+    chown -R mekanzeka:mekanzeka /app /data
 
-USER aetheros
+USER mekanzeka
 
 # ── Ortam değişkeni varsayılanları ───────────────────────
-ENV AETHEROS_ADDR=0.0.0.0:8080 \
-    AETHEROS_DB_PATH=/data/db/aetheros.db \
-    AETHEROS_WORKERS=4 \
-    AETHEROS_MAX_CONCURRENT=256 \
-    AETHEROS_SHUTDOWN_TIMEOUT=30 \
-    AETHEROS_JSON_LOGS=true \
+ENV MEKANZEKA_ADDR=0.0.0.0:8080 \
+    MEKANZEKA_DB_PATH=/data/db/mekanzeka.db \
+    MEKANZEKA_WORKERS=4 \
+    MEKANZEKA_MAX_CONCURRENT=256 \
+    MEKANZEKA_SHUTDOWN_TIMEOUT=30 \
+    MEKANZEKA_JSON_LOGS=true \
     RUST_LOG=info
 
 EXPOSE 8080
@@ -74,4 +74,4 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD curl -fsS http://localhost:8080/health || exit 1
 
-ENTRYPOINT ["./aetheros"]
+ENTRYPOINT ["./mekanzeka"]

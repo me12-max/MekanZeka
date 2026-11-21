@@ -44,7 +44,7 @@ abstract class AppLogSink {
 
 /// Default sink: DevTools / logcat via `dart:developer`.
 class ConsoleLogSink implements AppLogSink {
-  const ConsoleLogSink({this.name = 'aetheros'});
+  const ConsoleLogSink({this.name = 'mekanzeka'});
 
   final String name;
 
@@ -100,7 +100,7 @@ class MultiLogSink implements AppLogSink {
       } catch (e, st) {
         dev.log(
           'AppLog sink failed: $e',
-          name: 'aetheros',
+          name: 'mekanzeka',
           level: 1000,
           error: e,
           stackTrace: st,

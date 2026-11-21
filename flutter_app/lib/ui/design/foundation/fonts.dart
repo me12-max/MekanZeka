@@ -1,4 +1,4 @@
-/// AetherOS Foundation — Font Family Tokens
+/// MekanZeka Foundation — Font Family Tokens
 ///
 /// Font strategy is intentional and overridable.
 /// Do NOT hardcode platform fonts that may be missing from the bundle.
@@ -18,7 +18,7 @@
 /// Until custom fonts are bundled, [ui] / [code] / [terminal] resolve to
 /// null (system default) / monospace fallback chain so the app never
 /// crashes on a missing family.
-abstract final class AetherFonts {
+abstract final class MekanFonts {
   /// UI chrome, panels, dialogs, agent prose.
   /// Prefer a humanist sans (Inter, SF Pro, Roboto).
   static const String? ui = null; // system default until bundled

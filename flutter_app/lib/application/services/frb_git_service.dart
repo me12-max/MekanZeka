@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import '../../api/aetheros_api.dart';
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../api/mekanzeka_api.dart';
+import '../../src/rust/api/mekanzeka.dart' as rust;
 import '../../state/git_state.dart';
 import 'git_service.dart';
 
 import '../../core/app_error.dart';
-/// Git via workspace_core only: AetherApi.gitStatus / stage / unstage / commit / diff.
+/// Git via workspace_core only: MekanApi.gitStatus / stage / unstage / commit / diff.
 class FrbGitService implements GitService {
   GitState _state = const GitState();
   final _controller = StreamController<GitState>.broadcast();
@@ -26,7 +26,7 @@ class FrbGitService implements GitService {
   Future<void> refresh() async {
     _emit(_state.copyWith(isLoading: true, clearError: true));
     try {
-      final s = await AetherApi.gitStatus();
+      final s = await MekanApi.gitStatus();
       _emit(GitState(
         branch: s.branch,
         isDirty: s.entries.isNotEmpty,
@@ -65,12 +65,12 @@ class FrbGitService implements GitService {
 
   @override
   Future<rust.GitDiffDto> diff({bool staged = false, String? path}) =>
-      AetherApi.gitDiff(staged: staged, path: path);
+      MekanApi.gitDiff(staged: staged, path: path);
 
   @override
   Future<void> stage(String path) async {
     try {
-      await AetherApi.gitStage(path);
+      await MekanApi.gitStage(path);
       await refresh();
     } catch (e) {
       _emit(_state.copyWith(error: userFacingError(e), isLoading: false));
@@ -80,7 +80,7 @@ class FrbGitService implements GitService {
   @override
   Future<void> unstage(String path) async {
     try {
-      await AetherApi.gitUnstage(path);
+      await MekanApi.gitUnstage(path);
       await refresh();
     } catch (e) {
       _emit(_state.copyWith(error: userFacingError(e), isLoading: false));
@@ -92,7 +92,7 @@ class FrbGitService implements GitService {
     try {
       // Önceki hata kalıntısı başarıyı yanlış yansıtmasın.
       _emit(_state.copyWith(clearError: true));
-      await AetherApi.gitCommit(message);
+      await MekanApi.gitCommit(message);
       await refresh();
     } catch (e) {
       _emit(_state.copyWith(error: userFacingError(e), isLoading: false));

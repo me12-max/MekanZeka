@@ -2,7 +2,7 @@
 ///
 /// Mobil klavye aksesuar çubuğu ve (ileride) komut paleti bunları
 /// [EditorController.runAction] ile çalıştırır; gerçek uygulama editör
-/// widget'ındadır (bkz. `AetherCodeEditor`).
+/// widget'ındadır (bkz. `MekanCodeEditor`).
 enum EditorAction {
   indent,
   outdent,

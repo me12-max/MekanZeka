@@ -1,11 +1,11 @@
-// AetherOS — Submit Task (token-aware, AOS-UI ops polish)
+// MekanZeka — Submit Task (token-aware, AOS-UI ops polish)
 
 import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
 
 import '../../../application/service_scope.dart';
 import '../../../core/app_error.dart';
-import '../../../ui/design/aether_theme.dart';
+import '../../../ui/design/mekan_theme.dart';
 import 'task_list_screen.dart';
 
 class SubmitTaskScreen extends StatefulWidget {
@@ -70,11 +70,11 @@ class _SubmitTaskScreenState extends State<SubmitTaskScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
     final success =
-        isLight ? AetherLightStatus.success : AetherStatus.success;
-    final danger = isLight ? AetherLightStatus.danger : AetherStatus.danger;
+        isLight ? MekanLightStatus.success : MekanStatus.success;
+    final danger = isLight ? MekanLightStatus.danger : MekanStatus.danger;
 
     return Scaffold(
       backgroundColor: t.canvas,
@@ -84,7 +84,7 @@ class _SubmitTaskScreenState extends State<SubmitTaskScreen> {
         elevation: 0,
         title: Text(
           context.l10n.newTask,
-          style: AetherTypography.uiSubtitle.copyWith(color: t.textPrimary),
+          style: MekanTypography.uiSubtitle.copyWith(color: t.textPrimary),
         ),
       ),
       body: SingleChildScrollView(
@@ -194,12 +194,12 @@ class _SubmitTaskScreenState extends State<SubmitTaskScreen> {
   }
 
   Widget _label(BuildContext context, String text) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Text(
         text,
-        style: AetherTypography.uiCaption.copyWith(
+        style: MekanTypography.uiCaption.copyWith(
           color: t.textSecondary,
           letterSpacing: 0.4,
         ),
@@ -212,25 +212,25 @@ class _SubmitTaskScreenState extends State<SubmitTaskScreen> {
     required TextEditingController controller,
     required String hint,
   }) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return TextField(
       controller: controller,
-      style: AetherTypography.uiBody.copyWith(color: t.textPrimary),
+      style: MekanTypography.uiBody.copyWith(color: t.textPrimary),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+        hintStyle: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
         filled: true,
         fillColor: t.input,
         border: OutlineInputBorder(
-          borderRadius: AetherRadius.inputR,
+          borderRadius: MekanRadius.inputR,
           borderSide: BorderSide(color: t.border),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: AetherRadius.inputR,
+          borderRadius: MekanRadius.inputR,
           borderSide: BorderSide(color: t.border),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: AetherRadius.inputR,
+          borderRadius: MekanRadius.inputR,
           borderSide: BorderSide(color: t.accent, width: 1.5),
         ),
       ),
@@ -243,19 +243,19 @@ class _SubmitTaskScreenState extends State<SubmitTaskScreen> {
     required List<int> options,
     required ValueChanged<int> onChanged,
   }) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
         color: t.input,
-        borderRadius: AetherRadius.inputR,
+        borderRadius: MekanRadius.inputR,
         border: Border.all(color: t.border),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<int>(
           value: options.contains(value) ? value : options.first,
           dropdownColor: t.popup,
-          style: AetherTypography.uiBody.copyWith(color: t.textPrimary),
+          style: MekanTypography.uiBody.copyWith(color: t.textPrimary),
           items: options
               .map((o) => DropdownMenuItem(value: o, child: Text('$o')))
               .toList(),
@@ -276,14 +276,14 @@ class _PrioritySelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
-    final danger = isLight ? AetherLightStatus.danger : AetherStatus.danger;
+    final danger = isLight ? MekanLightStatus.danger : MekanStatus.danger;
     final warning =
-        isLight ? AetherLightStatus.warning : AetherStatus.warning;
+        isLight ? MekanLightStatus.warning : MekanStatus.warning;
     final success =
-        isLight ? AetherLightStatus.success : AetherStatus.success;
-    final info = isLight ? AetherLightStatus.info : AetherStatus.info;
+        isLight ? MekanLightStatus.success : MekanStatus.success;
+    final info = isLight ? MekanLightStatus.info : MekanStatus.info;
 
     final opts = <(String, String, Color)>[
       ('critical', 'Critical', danger),
@@ -301,18 +301,18 @@ class _PrioritySelector extends StatelessWidget {
             padding: const EdgeInsets.only(right: 6),
             child: InkWell(
               onTap: () => onChanged(key),
-              borderRadius: AetherRadius.smR,
+              borderRadius: MekanRadius.smR,
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(
                   color: sel ? color.withOpacity(0.12) : t.elevated,
-                  borderRadius: AetherRadius.smR,
+                  borderRadius: MekanRadius.smR,
                   border: Border.all(color: sel ? color : t.border),
                 ),
                 child: Text(
                   label,
                   textAlign: TextAlign.center,
-                  style: AetherTypography.uiCaption.copyWith(
+                  style: MekanTypography.uiCaption.copyWith(
                     color: sel ? color : t.textSecondary,
                     fontWeight: sel ? FontWeight.w700 : FontWeight.w500,
                   ),
@@ -339,13 +339,13 @@ class _ResultBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: color.withOpacity(0.08),
-        borderRadius: AetherRadius.cardR,
+        borderRadius: MekanRadius.cardR,
         border: Border.all(color: color.withOpacity(0.35)),
       ),
       child: Column(
@@ -353,7 +353,7 @@ class _ResultBox extends StatelessWidget {
         children: [
           Text(
             label,
-            style: AetherTypography.uiLabel.copyWith(
+            style: MekanTypography.uiLabel.copyWith(
               color: color,
               fontWeight: FontWeight.w700,
             ),
@@ -361,7 +361,7 @@ class _ResultBox extends StatelessWidget {
           const SizedBox(height: 6),
           SelectableText(
             content,
-            style: AetherTypography.codeSmall.copyWith(
+            style: MekanTypography.codeSmall.copyWith(
               color: t.textPrimary,
             ),
           ),

@@ -3,11 +3,11 @@
 Oturum görev listesi kapanınca kaybolur; bu dosya repoda kalır. Bir iş bitince `[x]` yapın.
 Öncelik: **mobil önce, desktop birlikte adım adım**. Sıra: A → B → C → D.
 
-Durum notu (2026-10-31): `aetheros-terminal` 0.9.5 + adaptörler Termux'ta doğrulandı
+Durum notu (2026-10-31): `mekanzeka-terminal` 0.9.5 + adaptörler Termux'ta doğrulandı
 (crate 48+3 test, `cargo test --lib terminal` 40 test, `cargo clippy --all-targets -D warnings` temiz).
 Flutter/FRB/CI doğrulaması Actions limiti nedeniyle **bekliyor**.
 
-## A. aetheros-terminal — Flutter tarafı
+## A. mekanzeka-terminal — Flutter tarafı
 - [x] `terminal_menu.dart` (surface → menü) + `terminal_menu_test.dart`
 - [x] Terminal ekranı hızlı komut çipleri menüden (mobilde yalnız builtin + git)
 - [ ] **FRB yeniden üretimi** (`scripts/generate_bridge.sh` / `frb_codegen.yml`) ve üretilen dosyaların commit'i
@@ -61,7 +61,7 @@ Durum: kod var (`github/{client,extras,guard,util}.rs`, araçlar `github_push_to
 - [ ] Windows terminal-matrix: 9 test düşüyor (`echo` çıktısı `\r\n`, ConPTY `The handle is invalid (os error 6)`). Normalizasyon ya da `#[cfg(unix)]`
 - [ ] Windows'ta cd hedefi \ içerdiği için şimdilik reddediliyor. Desktop Windows işinde çözülmeli.
 ## E. Hijyen
-- [x] `aetheros-terminal/CHANGELOG.md` girdi sırası düzeltildi (0.8.9 bloğu 0.8.8'in üstüne taşındı, 2026-11-02). Not: 0.9.1 girdisi hiç yok
+- [x] `mekanzeka-terminal/CHANGELOG.md` girdi sırası düzeltildi (0.8.9 bloğu 0.8.8'in üstüne taşındı, 2026-11-02). Not: 0.9.1 girdisi hiç yok
 - [ ] Release notu `docs/TERMINAL_RELEASE.md` her terminal sürümünde güncellenir; `version_sync` testi korunur
 - [x] `src/security/path.confinement.rs` ve `path_confinement.rs.orig` kopyaları (ölü dosya) temizlensin (2026-11-02, `cleanup.sh`)
 - [x] Bağlanmamış modüller bağlandı (2026-11-02, **Termux'ta derleme/clippy bekliyor**): `remote_tool` (`cluster_status`, `remote_execute_task`) ve `workflows::agent_tool` (`workflow_start/status/list`) `bridge/api/task.rs::append_task_tools`'a kayıtlı; `WorkflowEntry/WorkflowRegistry` tek tanım (workflows), `bridge::agent` yeniden dışa açar; `HttpTransport::send_to` `pub(crate)`; remote testleri `set_var`'sız (edition 2024'te unsafe)

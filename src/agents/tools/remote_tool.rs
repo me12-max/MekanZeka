@@ -40,7 +40,7 @@ impl RemoteToolKind {
         match self {
             RemoteToolKind::ClusterStatus => "Cluster durumu ve node listesi. Argümanlar: yok.",
             RemoteToolKind::ExecuteTask => {
-                "Uzak node'a ExecuteTask HTTP komutu gönder (yalnızca teslim; uzak tamamlanma garantisi YOK). Argümanlar: [task_id, (ops.) node_id]. AETHEROS_CLUSTER_TOKEN her iki uçta zorunlu."
+                "Uzak node'a ExecuteTask HTTP komutu gönder (yalnızca teslim; uzak tamamlanma garantisi YOK). Argümanlar: [task_id, (ops.) node_id]. MEKANZEKA_CLUSTER_TOKEN her iki uçta zorunlu."
             }
         }
     }
@@ -53,9 +53,9 @@ impl RemoteToolKind {
     }
 }
 
-/// `AETHEROS_CLUSTER_TOKEN` ayarlı mı (boş değer = ayarsız).
+/// `MEKANZEKA_CLUSTER_TOKEN` ayarlı mı (boş değer = ayarsız).
 fn cluster_token_set() -> bool {
-    std::env::var("AETHEROS_CLUSTER_TOKEN")
+    std::env::var("MEKANZEKA_CLUSTER_TOKEN")
         .map(|s| !s.is_empty())
         .unwrap_or(false)
 }
@@ -74,7 +74,7 @@ fn assess_execute(arguments: &[String], token_set: bool) -> CallVerdict {
     // Token yoksa agent onayla bile güvenli remote sınırını kanıtlayamaz.
     if !token_set {
         return CallVerdict::Deny {
-            reason: "remote_execute_task: AETHEROS_CLUSTER_TOKEN ayarlı değil — uzak uç kimlik doğrulamasız kalabilir; fail-closed".into(),
+            reason: "remote_execute_task: MEKANZEKA_CLUSTER_TOKEN ayarlı değil — uzak uç kimlik doğrulamasız kalabilir; fail-closed".into(),
         };
     }
     CallVerdict::Ask {

@@ -4,7 +4,7 @@ import '../foundation/colors.dart';
 import '../foundation/icons.dart';
 
 /// Agent lifecycle states — drives Agent Activity, status bar, thread headers.
-enum AetherAgentState {
+enum MekanAgentState {
   idle,
   thinking,
   planning,
@@ -17,7 +17,7 @@ enum AetherAgentState {
 }
 
 /// Task lifecycle states — TaskGraph, task list, approval queues.
-enum AetherTaskState {
+enum MekanTaskState {
   queued,
   ready,
   running,
@@ -27,7 +27,7 @@ enum AetherTaskState {
   cancelled,
 }
 
-/// AetherOS Semantic — Agent & Task State Tokens
+/// MekanZeka Semantic — Agent & Task State Tokens
 ///
 /// Visual principle:
 ///   "Color communicates state; it does not decorate the interface."
@@ -37,175 +37,175 @@ enum AetherTaskState {
 ///   - state badges
 ///   - critical status indicators
 ///   - active-agent pulse
-abstract final class AetherAgent {
-  static const Color idle = AetherColorPrimitives.neutral600;
-  static const Color thinking = AetherColorPrimitives.accent400;
-  static const Color planning = AetherColorPrimitives.blue400;
-  static const Color executing = AetherColorPrimitives.teal400;
-  static const Color waitingApproval = AetherColorPrimitives.amber400;
-  static const Color verifying = AetherColorPrimitives.cyan400;
-  static const Color completed = AetherColorPrimitives.green400;
-  static const Color failed = AetherColorPrimitives.red400;
-  static const Color cancelled = AetherColorPrimitives.neutral600;
+abstract final class MekanAgent {
+  static const Color idle = MekanColorPrimitives.neutral600;
+  static const Color thinking = MekanColorPrimitives.accent400;
+  static const Color planning = MekanColorPrimitives.blue400;
+  static const Color executing = MekanColorPrimitives.teal400;
+  static const Color waitingApproval = MekanColorPrimitives.amber400;
+  static const Color verifying = MekanColorPrimitives.cyan400;
+  static const Color completed = MekanColorPrimitives.green400;
+  static const Color failed = MekanColorPrimitives.red400;
+  static const Color cancelled = MekanColorPrimitives.neutral600;
 
-  static Color colorOf(AetherAgentState state) {
+  static Color colorOf(MekanAgentState state) {
     switch (state) {
-      case AetherAgentState.idle:
+      case MekanAgentState.idle:
         return idle;
-      case AetherAgentState.thinking:
+      case MekanAgentState.thinking:
         return thinking;
-      case AetherAgentState.planning:
+      case MekanAgentState.planning:
         return planning;
-      case AetherAgentState.executing:
+      case MekanAgentState.executing:
         return executing;
-      case AetherAgentState.waitingApproval:
+      case MekanAgentState.waitingApproval:
         return waitingApproval;
-      case AetherAgentState.verifying:
+      case MekanAgentState.verifying:
         return verifying;
-      case AetherAgentState.completed:
+      case MekanAgentState.completed:
         return completed;
-      case AetherAgentState.failed:
+      case MekanAgentState.failed:
         return failed;
-      case AetherAgentState.cancelled:
+      case MekanAgentState.cancelled:
         return cancelled;
     }
   }
 
   /// Subtle tint for row/card backgrounds (low alpha — does not decorate).
-  static Color tintOf(AetherAgentState state) =>
-      AetherColorPrimitives.withAlpha(colorOf(state), 0.10);
+  static Color tintOf(MekanAgentState state) =>
+      MekanColorPrimitives.withAlpha(colorOf(state), 0.10);
 
-  static Color containerOf(AetherAgentState state) =>
-      AetherColorPrimitives.withAlpha(colorOf(state), 0.14);
+  static Color containerOf(MekanAgentState state) =>
+      MekanColorPrimitives.withAlpha(colorOf(state), 0.14);
 
-  static String labelOf(AetherAgentState state) {
+  static String labelOf(MekanAgentState state) {
     switch (state) {
-      case AetherAgentState.idle:
+      case MekanAgentState.idle:
         return 'Idle';
-      case AetherAgentState.thinking:
+      case MekanAgentState.thinking:
         return 'Thinking';
-      case AetherAgentState.planning:
+      case MekanAgentState.planning:
         return 'Planning';
-      case AetherAgentState.executing:
+      case MekanAgentState.executing:
         return 'Executing';
-      case AetherAgentState.waitingApproval:
+      case MekanAgentState.waitingApproval:
         return 'Waiting for approval';
-      case AetherAgentState.verifying:
+      case MekanAgentState.verifying:
         return 'Verifying';
-      case AetherAgentState.completed:
+      case MekanAgentState.completed:
         return 'Completed';
-      case AetherAgentState.failed:
+      case MekanAgentState.failed:
         return 'Failed';
-      case AetherAgentState.cancelled:
+      case MekanAgentState.cancelled:
         return 'Cancelled';
     }
   }
 
   /// Semantic icon — primary signal; color is secondary.
-  static IconData iconOf(AetherAgentState state) {
+  static IconData iconOf(MekanAgentState state) {
     switch (state) {
-      case AetherAgentState.idle:
-        return AetherIcons.pending;
-      case AetherAgentState.thinking:
-        return AetherIcons.ai;
-      case AetherAgentState.planning:
-        return AetherIcons.workflow;
-      case AetherAgentState.executing:
-        return AetherIcons.running;
-      case AetherAgentState.waitingApproval:
-        return AetherIcons.approval;
-      case AetherAgentState.verifying:
-        return AetherIcons.info;
-      case AetherAgentState.completed:
-        return AetherIcons.success;
-      case AetherAgentState.failed:
-        return AetherIcons.error;
-      case AetherAgentState.cancelled:
-        return AetherIcons.cancelled;
+      case MekanAgentState.idle:
+        return MekanIcons.pending;
+      case MekanAgentState.thinking:
+        return MekanIcons.ai;
+      case MekanAgentState.planning:
+        return MekanIcons.workflow;
+      case MekanAgentState.executing:
+        return MekanIcons.running;
+      case MekanAgentState.waitingApproval:
+        return MekanIcons.approval;
+      case MekanAgentState.verifying:
+        return MekanIcons.info;
+      case MekanAgentState.completed:
+        return MekanIcons.success;
+      case MekanAgentState.failed:
+        return MekanIcons.error;
+      case MekanAgentState.cancelled:
+        return MekanIcons.cancelled;
     }
   }
 }
 
-abstract final class AetherTask {
-  static const Color queued = AetherColorPrimitives.neutral600;
-  static const Color ready = AetherColorPrimitives.blue400;
-  static const Color running = AetherColorPrimitives.teal400;
-  static const Color blocked = AetherColorPrimitives.amber400;
-  static const Color completed = AetherColorPrimitives.green400;
-  static const Color failed = AetherColorPrimitives.red400;
-  static const Color cancelled = AetherColorPrimitives.neutral600;
+abstract final class MekanTask {
+  static const Color queued = MekanColorPrimitives.neutral600;
+  static const Color ready = MekanColorPrimitives.blue400;
+  static const Color running = MekanColorPrimitives.teal400;
+  static const Color blocked = MekanColorPrimitives.amber400;
+  static const Color completed = MekanColorPrimitives.green400;
+  static const Color failed = MekanColorPrimitives.red400;
+  static const Color cancelled = MekanColorPrimitives.neutral600;
 
-  static Color colorOf(AetherTaskState state) {
+  static Color colorOf(MekanTaskState state) {
     switch (state) {
-      case AetherTaskState.queued:
+      case MekanTaskState.queued:
         return queued;
-      case AetherTaskState.ready:
+      case MekanTaskState.ready:
         return ready;
-      case AetherTaskState.running:
+      case MekanTaskState.running:
         return running;
-      case AetherTaskState.blocked:
+      case MekanTaskState.blocked:
         return blocked;
-      case AetherTaskState.completed:
+      case MekanTaskState.completed:
         return completed;
-      case AetherTaskState.failed:
+      case MekanTaskState.failed:
         return failed;
-      case AetherTaskState.cancelled:
+      case MekanTaskState.cancelled:
         return cancelled;
     }
   }
 
-  static Color tintOf(AetherTaskState state) =>
-      AetherColorPrimitives.withAlpha(colorOf(state), 0.10);
+  static Color tintOf(MekanTaskState state) =>
+      MekanColorPrimitives.withAlpha(colorOf(state), 0.10);
 
-  static Color containerOf(AetherTaskState state) =>
-      AetherColorPrimitives.withAlpha(colorOf(state), 0.14);
+  static Color containerOf(MekanTaskState state) =>
+      MekanColorPrimitives.withAlpha(colorOf(state), 0.14);
 
-  static String labelOf(AetherTaskState state) {
+  static String labelOf(MekanTaskState state) {
     switch (state) {
-      case AetherTaskState.queued:
+      case MekanTaskState.queued:
         return 'Queued';
-      case AetherTaskState.ready:
+      case MekanTaskState.ready:
         return 'Ready';
-      case AetherTaskState.running:
+      case MekanTaskState.running:
         return 'Running';
-      case AetherTaskState.blocked:
+      case MekanTaskState.blocked:
         return 'Blocked';
-      case AetherTaskState.completed:
+      case MekanTaskState.completed:
         return 'Completed';
-      case AetherTaskState.failed:
+      case MekanTaskState.failed:
         return 'Failed';
-      case AetherTaskState.cancelled:
+      case MekanTaskState.cancelled:
         return 'Cancelled';
     }
   }
 
-  static IconData iconOf(AetherTaskState state) {
+  static IconData iconOf(MekanTaskState state) {
     switch (state) {
-      case AetherTaskState.queued:
-        return AetherIcons.pending;
-      case AetherTaskState.ready:
-        return AetherIcons.task;
-      case AetherTaskState.running:
-        return AetherIcons.running;
-      case AetherTaskState.blocked:
-        return AetherIcons.blocked;
-      case AetherTaskState.completed:
-        return AetherIcons.success;
-      case AetherTaskState.failed:
-        return AetherIcons.error;
-      case AetherTaskState.cancelled:
-        return AetherIcons.cancelled;
+      case MekanTaskState.queued:
+        return MekanIcons.pending;
+      case MekanTaskState.ready:
+        return MekanIcons.task;
+      case MekanTaskState.running:
+        return MekanIcons.running;
+      case MekanTaskState.blocked:
+        return MekanIcons.blocked;
+      case MekanTaskState.completed:
+        return MekanIcons.success;
+      case MekanTaskState.failed:
+        return MekanIcons.error;
+      case MekanTaskState.cancelled:
+        return MekanIcons.cancelled;
     }
   }
 }
 
-abstract final class AetherApproval {
-  static const Color pending = AetherColorPrimitives.amber400;
-  static const Color approved = AetherColorPrimitives.green400;
-  static const Color rejected = AetherColorPrimitives.red400;
-  static const Color expired = AetherColorPrimitives.neutral600;
+abstract final class MekanApproval {
+  static const Color pending = MekanColorPrimitives.amber400;
+  static const Color approved = MekanColorPrimitives.green400;
+  static const Color rejected = MekanColorPrimitives.red400;
+  static const Color expired = MekanColorPrimitives.neutral600;
 
-  static IconData get pendingIcon => AetherIcons.approval;
-  static IconData get approvedIcon => AetherIcons.success;
-  static IconData get rejectedIcon => AetherIcons.error;
+  static IconData get pendingIcon => MekanIcons.approval;
+  static IconData get approvedIcon => MekanIcons.success;
+  static IconData get rejectedIcon => MekanIcons.error;
 }

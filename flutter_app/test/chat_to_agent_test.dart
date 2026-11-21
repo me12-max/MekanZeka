@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/core/agent_capabilities.dart';
-import 'package:aetheros_app/features/agent/domain/chat_to_agent.dart';
+import 'package:mekanzeka_app/core/agent_capabilities.dart';
+import 'package:mekanzeka_app/features/agent/domain/chat_to_agent.dart';
 
 void main() {
   test('boşluklar ve satır sonları tek boşluğa iner', () {

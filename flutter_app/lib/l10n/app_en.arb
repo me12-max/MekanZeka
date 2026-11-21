@@ -42,8 +42,8 @@
   "apiKeyHint": "Enter API key",
   "apiKeyRequired": "API key required",
   "apiKeyStored": "•••••••• saved — enter a new key to change",
-  "appInitFailed": "AetherApplication failed to start.",
-  "appTitle": "AetherOS",
+  "appInitFailed": "MekanApplication failed to start.",
+  "appTitle": "MekanZeka",
   "apply": "Apply",
   "approvalDenied": "Approval denied",
   "approvalsEmptyHint": "Appears here when a risky command is about to run.",
@@ -71,9 +71,9 @@
   "backupImport": "Restore backup",
   "backupRestore": "Backup and restore",
   "backupRestoreSubtitle": "WASM modules and script cache — API keys are not included in backups",
-  "backupSaveDialog": "Save AetherOS backup",
+  "backupSaveDialog": "Save MekanZeka backup",
   "backupTitle": "Backup",
-  "backupV2Note": "AetherOS v2 backups store real WASM binaries inside the ZIP.",
+  "backupV2Note": "MekanZeka v2 backups store real WASM binaries inside the ZIP.",
   "bottomPanel": "Bottom panel",
   "builtinMode": "Built-in mode",
   "builtinOnlyInfo": "This device has no real process/PTY; only built-in commands work (type help).",
@@ -654,7 +654,7 @@
       }
     }
   },
-  "backupInfo": "An AetherOS v2 backup bundles the real WASM binary files into a ZIP. {note}",
+  "backupInfo": "An MekanZeka v2 backup bundles the real WASM binary files into a ZIP. {note}",
   "@backupInfo": {
     "placeholders": {
       "note": {

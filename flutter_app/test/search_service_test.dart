@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/application/services/stub_workspace_service.dart';
+import 'package:mekanzeka_app/application/services/stub_workspace_service.dart';
 
 void main() {
   late StubWorkspaceService ws;
@@ -12,7 +12,7 @@ void main() {
   tearDown(() => ws.dispose());
 
   test('successful search returns hits', () async {
-    final hits = await ws.search('AetherOS');
+    final hits = await ws.search('MekanZeka');
     expect(hits, isNotEmpty);
     expect(hits.first.path, isNotEmpty);
   });

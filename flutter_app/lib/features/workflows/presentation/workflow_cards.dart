@@ -24,7 +24,7 @@ class _WorkflowCard extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: AetherThemeTokens.of(context).panel,
+          color: MekanThemeTokens.of(context).panel,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: color.withOpacity(0.3)),
         ),
@@ -45,7 +45,7 @@ class _WorkflowCard extends StatelessWidget {
                   style: const TextStyle(
                       fontWeight: FontWeight.bold)),
               Text(workflow.workflowId.substring(0, 8).toUpperCase(),
-                  style: const TextStyle(color: AetherAdaptive.tertiary,
+                  style: const TextStyle(color: MekanAdaptive.tertiary,
                       fontSize: 11, fontFamily: 'monospace')),
             ],
           )),
@@ -54,7 +54,7 @@ class _WorkflowCard extends StatelessWidget {
           // tetiklemek anlamsız olduğu için sadece bitmişlerde çıkar.
           if (status != 'running')
             IconButton(
-              icon: const Icon(Icons.replay, color: AetherAdaptive.tertiary, size: 20),
+              icon: const Icon(Icons.replay, color: MekanAdaptive.tertiary, size: 20),
               tooltip: context.l10n.restartWorkflowAction,
               onPressed: onRetry,
             ),
@@ -70,7 +70,7 @@ class _WorkflowCard extends StatelessWidget {
                       fontWeight: FontWeight.w600)),
             ),
             const SizedBox(height: 4),
-            Text(dur, style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 11)),
+            Text(dur, style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 11)),
           ]),
         ]),
       ),
@@ -78,10 +78,10 @@ class _WorkflowCard extends StatelessWidget {
   }
 
   Color _statusColor(String s) => switch (s) {
-    'completed' => AetherStatus.success,
-    'failed'    => AetherStatus.danger,
-    'running'   => AetherStatus.warning,
-    _           => AetherAdaptive.tertiary,
+    'completed' => MekanStatus.success,
+    'failed'    => MekanStatus.danger,
+    'running'   => MekanStatus.warning,
+    _           => MekanAdaptive.tertiary,
   };
 
   String _fmt(Duration d) {
@@ -109,7 +109,7 @@ class _WorkflowDetailSheet extends StatelessWidget {
         child: ListView(controller: ctrl, children: [
           Center(child: Container(width: 40, height: 4,
               margin: const EdgeInsets.only(bottom: 16),
-              decoration: BoxDecoration(color: AetherAdaptive.hairline,
+              decoration: BoxDecoration(color: MekanAdaptive.hairline,
                   borderRadius: BorderRadius.circular(2)))),
           Text(context.l10n.workflowDetail,
               style: TextStyle(
@@ -129,7 +129,7 @@ class _WorkflowDetailSheet extends StatelessWidget {
                 label: Text(context.l10n.restartWorkflow,
                     style: TextStyle()),
                 style: ElevatedButton.styleFrom(
-                    backgroundColor: AetherStatus.warning),
+                    backgroundColor: MekanStatus.warning),
               ),
             ),
           const SizedBox(height: 10),
@@ -141,11 +141,11 @@ class _WorkflowDetailSheet extends StatelessWidget {
                   duration: Duration(seconds: 1),
                 ));
               },
-              icon: const Icon(Icons.copy, size: 16, color: AetherStatus.warning),
+              icon: const Icon(Icons.copy, size: 16, color: MekanStatus.warning),
               label: Text(context.l10n.copyId,
-                  style: TextStyle(color: AetherStatus.warning)),
+                  style: TextStyle(color: MekanStatus.warning)),
               style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AetherStatus.warning)),
+                  side: const BorderSide(color: MekanStatus.warning)),
             ),
           ),
         ]),
@@ -168,14 +168,14 @@ class _KindChip extends StatelessWidget {
       margin: const EdgeInsets.only(left: 6),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: selected ? AetherStatus.warning : AetherThemeTokens.of(context).panel,
+        color: selected ? MekanStatus.warning : MekanThemeTokens.of(context).panel,
         borderRadius: BorderRadius.circular(6),
         border: Border.all(
-          color: selected ? AetherStatus.warning : AetherAdaptive.hairline),
+          color: selected ? MekanStatus.warning : MekanAdaptive.hairline),
       ),
       child: Text(label,
           style: TextStyle(
-              color: selected ? AetherThemeTokens.of(context).onAccent : AetherAdaptive.tertiary,
+              color: selected ? MekanThemeTokens.of(context).onAccent : MekanAdaptive.tertiary,
               fontSize: 11, fontWeight: FontWeight.w600)),
     ),
   );
@@ -191,16 +191,16 @@ class _Row extends StatelessWidget {
     margin: const EdgeInsets.only(bottom: 10),
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
-      color: AetherColorPrimitives.neutral300,
+      color: MekanColorPrimitives.neutral300,
       borderRadius: BorderRadius.circular(10),
     ),
     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SizedBox(width: 110,
           child: Text(label,
-              style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 13))),
+              style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 13))),
       Expanded(child: Text(value,
           style: TextStyle(
-              color: errorColor ? AetherStatus.danger : null,
+              color: errorColor ? MekanStatus.danger : null,
               fontSize: 13))),
     ]),
   );
@@ -209,16 +209,16 @@ class _Row extends StatelessWidget {
 InputDecoration _inputDeco(String label, String hint) => InputDecoration(
   labelText: label,
   hintText: hint,
-  labelStyle: const TextStyle(color: AetherAdaptive.tertiary),
-  hintStyle: const TextStyle(color: AetherAdaptive.tertiary),
+  labelStyle: const TextStyle(color: MekanAdaptive.tertiary),
+  hintStyle: const TextStyle(color: MekanAdaptive.tertiary),
   enabledBorder: OutlineInputBorder(
     borderRadius: BorderRadius.circular(10),
-    borderSide: const BorderSide(color: AetherAdaptive.hairline),
+    borderSide: const BorderSide(color: MekanAdaptive.hairline),
   ),
   focusedBorder: OutlineInputBorder(
     borderRadius: BorderRadius.circular(10),
-    borderSide: const BorderSide(color: AetherStatus.warning),
+    borderSide: const BorderSide(color: MekanStatus.warning),
   ),
   filled: true,
-  fillColor: AetherColorPrimitives.neutral300,
+  fillColor: MekanColorPrimitives.neutral300,
 );

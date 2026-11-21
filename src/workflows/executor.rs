@@ -207,7 +207,7 @@ impl WorkflowExecutor {
 
             ExecutionNodeKind::AiInference => {
                 let request = InferenceRequest::new(name, 1024)
-                    .with_system("You are an AetherOS workflow assistant.");
+                    .with_system("You are an MekanZeka workflow assistant.");
 
                 let response = self.ai_router.infer_active(request).await.map_err(|e| {
                     RuntimeError::TaskExecutionFailed {

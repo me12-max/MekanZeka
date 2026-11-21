@@ -13,10 +13,10 @@ import '../../state/app_state.dart';
 import '../../state/editor_state.dart';
 import '../../state/problem_navigation.dart';
 import '../../state/problems_state.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 import '../overlays/unsaved_changes_dialog.dart';
 import 'line_problems_dialog.dart';
-import '../widgets/aether_code_editor.dart';
+import '../widgets/mekan_code_editor.dart';
 import '../widgets/problem_squiggles.dart';
 
 /// Bir dosyanın sorunlarını satır işaretine çevirir (0 tabanlı satır).
@@ -41,8 +41,8 @@ Map<int, ProblemLineKind>? problemLinesFor(
   return out;
 }
 
-class AetherEditorArea extends StatelessWidget {
-  const AetherEditorArea({
+class MekanEditorArea extends StatelessWidget {
+  const MekanEditorArea({
     super.key,
     required this.state,
     required this.onStateUpdate,
@@ -71,7 +71,7 @@ class AetherEditorArea extends StatelessWidget {
     return Row(
       children: [
         for (var i = 0; i < groups.length; i++) ...[
-          if (i > 0) Container(width: 1, color: AetherThemeTokens.of(context).chrome),
+          if (i > 0) Container(width: 1, color: MekanThemeTokens.of(context).chrome),
           Expanded(
             child: _EditorGroupView(
               group: groups[i],
@@ -161,12 +161,12 @@ class _EditorGroupView extends StatelessWidget {
         Expanded(
           child: controller == null
               ? Container(
-                  color: AetherThemeTokens.of(context).editor,
+                  color: MekanThemeTokens.of(context).editor,
                   alignment: Alignment.center,
                   child: Text(
                     context.l10n.openFileFromExplorer,
-                    style: AetherTypography.uiBody.copyWith(
-                      color: AetherThemeTokens.of(context).textTertiary,
+                    style: MekanTypography.uiBody.copyWith(
+                      color: MekanThemeTokens.of(context).textTertiary,
                     ),
                   ),
                 )
@@ -182,12 +182,12 @@ class _EditorGroupView extends StatelessWidget {
                     state.problems.items,
                     controller.path,
                     errorColor: Theme.of(context).brightness == Brightness.light
-                        ? AetherLightStatus.danger
-                        : AetherStatus.danger,
+                        ? MekanLightStatus.danger
+                        : MekanStatus.danger,
                     warningColor:
                         Theme.of(context).brightness == Brightness.light
-                            ? AetherLightStatus.warning
-                            : AetherStatus.warning,
+                            ? MekanLightStatus.warning
+                            : MekanStatus.warning,
                   ),
                   onProblemLineTap: (line) => showLineProblems(
                     context,
@@ -230,7 +230,7 @@ class _TabStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final active = group.activeTab;
     // Telefonda Ctrl+S yok: aktif sekme değiştiyse görünür bir Kaydet düğmesi.
     final canSave = onSave != null &&
@@ -269,7 +269,7 @@ class _TabStrip extends StatelessWidget {
             onTap: () => onSelect(index),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              color: selected ? AetherThemeTokens.of(context).tabActive : null,
+              color: selected ? MekanThemeTokens.of(context).tabActive : null,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -279,25 +279,25 @@ class _TabStrip extends StatelessWidget {
                       height: 6,
                       margin: const EdgeInsets.only(right: 6),
                       decoration: BoxDecoration(
-                        color: AetherThemeTokens.of(context).accent,
+                        color: MekanThemeTokens.of(context).accent,
                         shape: BoxShape.circle,
                       ),
                     ),
                   Text(
                     tab.fileName,
-                    style: AetherTypography.fileName.copyWith(
+                    style: MekanTypography.fileName.copyWith(
                       color: selected
-                          ? AetherThemeTokens.of(context).textPrimary
-                          : AetherThemeTokens.of(context).textSecondary,
+                          ? MekanThemeTokens.of(context).textPrimary
+                          : MekanThemeTokens.of(context).textSecondary,
                     ),
                   ),
                   const SizedBox(width: 8),
                   InkWell(
                     onTap: () => onClose(index),
                     child: Icon(
-                      AetherIcons.close,
+                      MekanIcons.close,
                       size: 14,
-                      color: AetherThemeTokens.of(context).textTertiary,
+                      color: MekanThemeTokens.of(context).textTertiary,
                     ),
                   ),
                 ],
@@ -312,7 +312,7 @@ class _TabStrip extends StatelessWidget {
 
 
 /// Thin adapter that keeps the existing call-site API while delegating
-/// all editing to the professional [AetherCodeEditor].
+/// all editing to the professional [MekanCodeEditor].
 ///
 /// Agent bu dosyayı değiştirdiyse (değişiklik günlüğü, git GEREKMEZ) kenar
 /// çubuğunda eklenen/değişen/silinen satırları işaretler. İşaretler yalnızca
@@ -416,7 +416,7 @@ class _EditorSurfaceState extends State<_EditorSurface> {
   @override
   Widget build(BuildContext context) {
     final prefs = widget.preferences;
-    return AetherCodeEditor(
+    return MekanCodeEditor(
       controller: widget.controller,
       onSave: widget.onSave,
       onDirtyChanged: widget.onDirtyChanged,

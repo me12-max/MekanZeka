@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:aetheros_app/application/application.dart';
-import 'package:aetheros_app/application/application_lsp.dart';
-import 'package:aetheros_app/application/services/agent_service.dart';
-import 'package:aetheros_app/application/services/git_service.dart';
-import 'package:aetheros_app/application/services/lsp_models.dart';
-import 'package:aetheros_app/application/services/stub_workspace_service.dart';
-import 'package:aetheros_app/application/services/terminal_service.dart';
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/state/problems_state.dart';
-import 'package:aetheros_app/ui/design/aether_theme.dart';
-import 'package:aetheros_app/ui/overlays/lsp_start_dialog.dart';
+import 'package:mekanzeka_app/application/application.dart';
+import 'package:mekanzeka_app/application/application_lsp.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart';
+import 'package:mekanzeka_app/application/services/git_service.dart';
+import 'package:mekanzeka_app/application/services/lsp_models.dart';
+import 'package:mekanzeka_app/application/services/stub_workspace_service.dart';
+import 'package:mekanzeka_app/application/services/terminal_service.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/state/problems_state.dart';
+import 'package:mekanzeka_app/ui/design/mekan_theme.dart';
+import 'package:mekanzeka_app/ui/overlays/lsp_start_dialog.dart';
 
 class _LspWs extends StubWorkspaceService {
   List<LspConfigEntry> config = const [];
@@ -58,7 +58,7 @@ class _LspWs extends StubWorkspaceService {
   }
 }
 
-AetherApplication _app(StubWorkspaceService ws) => AetherApplication(
+MekanApplication _app(StubWorkspaceService ws) => MekanApplication(
       workspace: ws,
       git: StubGitService(),
       agent: StubAgentService(),
@@ -195,7 +195,7 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         
-        theme: buildAetherTheme(brightness: Brightness.light),
+        theme: buildMekanTheme(brightness: Brightness.light),
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(

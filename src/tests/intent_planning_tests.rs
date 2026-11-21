@@ -1,6 +1,6 @@
 //! `AgentPlanner::plan_with_intent`: AI → intent → fallback sırası.
 
-use aetheros_intent::Constraints;
+use mekanzeka_intent::Constraints;
 
 use crate::agents::planning::AgentPlanner;
 

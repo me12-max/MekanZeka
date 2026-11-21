@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// AetherOS Foundation — Window Size Classes
+/// MekanZeka Foundation — Window Size Classes
 ///
 /// Width-based, device-agnostic. Prefer these over isMobile/isDesktop thinking.
-enum AetherWindowClass {
+enum MekanWindowClass {
   /// < 600 — single-column, bottom nav or drawer.
   compact,
 
@@ -21,7 +21,7 @@ enum AetherWindowClass {
 }
 
 /// High-level layout mode derived from window class.
-enum AetherLayoutMode {
+enum MekanLayoutMode {
   /// Compact phone-like shell.
   mobile,
 
@@ -36,7 +36,7 @@ enum AetherLayoutMode {
 }
 
 /// Breakpoint thresholds and helpers.
-abstract final class AetherBreakpoints {
+abstract final class MekanBreakpoints {
   static const double compactMax = 600;
   static const double mediumMax = 900;
   static const double expandedMax = 1200;
@@ -45,26 +45,26 @@ abstract final class AetherBreakpoints {
   static double widthOf(BuildContext context) =>
       MediaQuery.sizeOf(context).width;
 
-  static AetherWindowClass windowClassOf(BuildContext context) {
+  static MekanWindowClass windowClassOf(BuildContext context) {
     final w = widthOf(context);
-    if (w < compactMax) return AetherWindowClass.compact;
-    if (w < mediumMax) return AetherWindowClass.medium;
-    if (w < expandedMax) return AetherWindowClass.expanded;
-    if (w < wideMax) return AetherWindowClass.wide;
-    return AetherWindowClass.ultraWide;
+    if (w < compactMax) return MekanWindowClass.compact;
+    if (w < mediumMax) return MekanWindowClass.medium;
+    if (w < expandedMax) return MekanWindowClass.expanded;
+    if (w < wideMax) return MekanWindowClass.wide;
+    return MekanWindowClass.ultraWide;
   }
 
-  static AetherLayoutMode layoutModeOf(BuildContext context) {
+  static MekanLayoutMode layoutModeOf(BuildContext context) {
     switch (windowClassOf(context)) {
-      case AetherWindowClass.compact:
-        return AetherLayoutMode.mobile;
-      case AetherWindowClass.medium:
-        return AetherLayoutMode.tablet;
-      case AetherWindowClass.expanded:
-        return AetherLayoutMode.workbench;
-      case AetherWindowClass.wide:
-      case AetherWindowClass.ultraWide:
-        return AetherLayoutMode.wideWorkbench;
+      case MekanWindowClass.compact:
+        return MekanLayoutMode.mobile;
+      case MekanWindowClass.medium:
+        return MekanLayoutMode.tablet;
+      case MekanWindowClass.expanded:
+        return MekanLayoutMode.workbench;
+      case MekanWindowClass.wide:
+      case MekanWindowClass.ultraWide:
+        return MekanLayoutMode.wideWorkbench;
     }
   }
 
@@ -99,7 +99,7 @@ abstract final class AetherBreakpoints {
   }
 }
 
-extension AetherBreakpointX on BuildContext {
-  AetherWindowClass get windowClass => AetherBreakpoints.windowClassOf(this);
-  AetherLayoutMode get layoutMode => AetherBreakpoints.layoutModeOf(this);
+extension MekanBreakpointX on BuildContext {
+  MekanWindowClass get windowClass => MekanBreakpoints.windowClassOf(this);
+  MekanLayoutMode get layoutMode => MekanBreakpoints.layoutModeOf(this);
 }

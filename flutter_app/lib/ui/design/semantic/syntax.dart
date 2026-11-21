@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 /// Kod editörü sözdizimi renkleri (highlight.js token adları).
 ///
 /// Ham renkler yalnızca `ui/design/` altında durabilir (bkz. architecture_test).
-abstract final class AetherSyntax {
+abstract final class MekanSyntax {
 
   static const Map<String, TextStyle> dark = {
     'root': TextStyle(color: Color(0xFFE6E6E6)),

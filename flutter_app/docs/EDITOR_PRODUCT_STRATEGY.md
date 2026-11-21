@@ -1,4 +1,4 @@
-# AetherOS Code Editor — Product Strategy
+# MekanZeka Code Editor — Product Strategy
 
 **Scope:** In-app code editor (workbench + standalone file views)  
 **Platforms:** Mobile (compact), Tablet, Desktop / Web  
@@ -10,7 +10,7 @@
 
 | Principle | Meaning in the editor |
 |-----------|------------------------|
-| **Single surface** | All code editing goes through `AetherCodeEditor`. No parallel `TextField` paths for source files. |
+| **Single surface** | All code editing goes through `MekanCodeEditor`. No parallel `TextField` paths for source files. |
 | **Progressive capability** | Core editing is excellent on every form factor. Advanced power features appear only when the platform can support them cleanly. |
 | **Touch-first defaults, keyboard-first power** | Mobile gets larger targets, simpler chrome, word-wrap on by default. Desktop gets multi-cursor, richer find, denser gutters. |
 | **Performance budget** | Debounced document sync remains. No full-string rebuilds on every keystroke for UI state. Large files degrade gracefully. |
@@ -40,11 +40,11 @@
 
 ## 3. Architecture decisions
 
-1. **`EditorCapabilities`** — pure value object computed from `AetherLayoutMode` + `defaultTargetPlatform`. Injected into `AetherCodeEditor`. No `MediaQuery` deep inside the editing logic beyond the initial resolution.
+1. **`EditorCapabilities`** — pure value object computed from `MekanLayoutMode` + `defaultTargetPlatform`. Injected into `MekanCodeEditor`. No `MediaQuery` deep inside the editing logic beyond the initial resolution.
 2. **Hooks remain** — `flushHook` / `undoHook` / `redoHook` / `revealHook` stay the contract between controller and widget. This keeps headless tests and command palette working.
 3. **No second editor** — `FileEditorScreen` and `ScriptEditorScreen` migrate to the same surface (or become thin routes into the workbench editor session).
 4. **Find panel** — adaptive layout: compact height + larger touch targets on mobile; classic toolbar on desktop.
-5. **Settings surface** — font size, tab size, word wrap, show line numbers live in workbench settings and flow into `AetherCodeEditor` as constructor params. No hard-coded magic numbers inside the widget.
+5. **Settings surface** — font size, tab size, word wrap, show line numbers live in workbench settings and flow into `MekanCodeEditor` as constructor params. No hard-coded magic numbers inside the widget.
 
 ---
 
@@ -66,4 +66,4 @@ These are deliberately deferred so the core remains stable and shippable.
 - Save / dirty / conflict UX is identical whether the user is on phone or desktop.
 - No code path uses a plain `TextField` for source content.
 - Capability matrix is unit-testable without a full widget pump.
-- Design tokens (`AetherEditor`, density, typography) are the only source of visual decisions.
+- Design tokens (`MekanEditor`, density, typography) are the only source of visual decisions.

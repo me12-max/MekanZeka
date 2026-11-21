@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 
 /// Controller + listenable for recoverable load failures.
 ///
@@ -151,7 +151,7 @@ class _LoadErrorBannerBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = AetherThemeTokens.of(context);
+    final tokens = MekanThemeTokens.of(context);
     final errorColor = Theme.of(context).colorScheme.error;
     return Material(
       color: errorColor.withOpacity(0.12),

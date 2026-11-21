@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/state/app_state.dart';
-import 'package:aetheros_app/state/workbench_state.dart';
+import 'package:mekanzeka_app/state/app_state.dart';
+import 'package:mekanzeka_app/state/workbench_state.dart';
 
 void main() {
   test('status bar toggle via workbench copyWith', () {

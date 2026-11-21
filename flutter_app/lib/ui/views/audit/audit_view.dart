@@ -1,4 +1,4 @@
-// AetherOS — Denetim görünümü (Workbench)
+// MekanZeka — Denetim görünümü (Workbench)
 //
 // Agent'ın "tam olarak ne yaptığı" kaydı + hash zincirinin bütünlük durumu.
 // Zincir bozulmuşsa kayıtlar değiştirilmiş, silinmiş veya araya eklenmiş olabilir.
@@ -9,9 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/app_error.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
-import '../../design/aether_theme.dart';
-import '../../widgets/aether_state_views.dart';
+import '../../../src/rust/api/mekanzeka.dart' as rust;
+import '../../design/mekan_theme.dart';
+import '../../widgets/mekan_state_views.dart';
 import '../../../l10n/app_localizations.dart';
 
 part 'audit_view_integrity.dart';
@@ -80,10 +80,10 @@ class _AuditViewState extends State<AuditView> {
       future: _future,
       builder: (context, snap) {
         if (snap.connectionState != ConnectionState.done) {
-          return const AetherLoadingView();
+          return const MekanLoadingView();
         }
         if (snap.hasError) {
-          return AetherErrorView(
+          return MekanErrorView(
             title: context.l10n.auditLoadFailed,
             message: '${snap.error}',
             onRetry: _refresh,
@@ -101,7 +101,7 @@ class _AuditViewState extends State<AuditView> {
             ),
             Expanded(
               child: newestFirst.isEmpty
-                  ? AetherEmptyView(
+                  ? MekanEmptyView(
                       icon: Icons.fact_check_outlined,
                       message: context.l10n.auditEmpty,
                     )

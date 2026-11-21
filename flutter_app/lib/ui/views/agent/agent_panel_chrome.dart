@@ -16,21 +16,21 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Container(
       height: 40,
-      padding: const EdgeInsets.symmetric(horizontal: AetherSpacing.sm),
+      padding: const EdgeInsets.symmetric(horizontal: MekanSpacing.sm),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: t.border)),
       ),
       child: Row(
         children: [
-          Icon(AetherIcons.agent, size: 16, color: t.accent),
+          Icon(MekanIcons.agent, size: 16, color: t.accent),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               session?.title ?? context.l10n.agentTitle,
-              style: AetherTypography.uiLabel.copyWith(
+              style: MekanTypography.uiLabel.copyWith(
                 color: t.textPrimary,
                 fontWeight: FontWeight.w600,
               ),
@@ -39,7 +39,7 @@ class _Header extends StatelessWidget {
           ),
           if (onStop != null)
             IconButton(
-              icon: const Icon(AetherIcons.stop, size: 18),
+              icon: const Icon(MekanIcons.stop, size: 18),
               color: t.textSecondary,
               tooltip: context.l10n.stop,
               onPressed: onStop,
@@ -47,7 +47,7 @@ class _Header extends StatelessWidget {
               constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
             ),
           IconButton(
-            icon: const Icon(AetherIcons.add, size: 18),
+            icon: const Icon(MekanIcons.add, size: 18),
             color: t.textSecondary,
             tooltip: context.l10n.newSession,
             onPressed: onNew,
@@ -68,11 +68,11 @@ class _StatusStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final visual = _sessionVisual(context, session.status);
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AetherSpacing.sm,
+        horizontal: MekanSpacing.sm,
         vertical: 6,
       ),
       color: t.elevated,
@@ -82,7 +82,7 @@ class _StatusStrip extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             visual.label,
-            style: AetherTypography.uiCaption.copyWith(
+            style: MekanTypography.uiCaption.copyWith(
               color: visual.color,
               fontWeight: FontWeight.w600,
             ),
@@ -94,7 +94,7 @@ class _StatusStrip extends StatelessWidget {
                 session.intent!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AetherTypography.uiCaption.copyWith(
+                style: MekanTypography.uiCaption.copyWith(
                   color: t.textTertiary,
                 ),
               ),
@@ -114,11 +114,11 @@ class _SessionVisual {
 }
 
 _SessionVisual _sessionVisual(BuildContext context, String status) {
-  final t = AetherThemeTokens.of(context);
+  final t = MekanThemeTokens.of(context);
   final isLight = Theme.of(context).brightness == Brightness.light;
-  final success = isLight ? AetherLightStatus.success : AetherStatus.success;
-  final danger = isLight ? AetherLightStatus.danger : AetherStatus.danger;
-  final warning = isLight ? AetherLightStatus.warning : AetherStatus.warning;
+  final success = isLight ? MekanLightStatus.success : MekanStatus.success;
+  final danger = isLight ? MekanLightStatus.danger : MekanStatus.danger;
+  final warning = isLight ? MekanLightStatus.warning : MekanStatus.warning;
 
   return switch (status) {
     'idle' => _SessionVisual(t.textTertiary, Icons.radio_button_unchecked, 'Beklemede'),
@@ -152,7 +152,7 @@ class _TabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     Widget chip(_AgentTab value, String label, {int badge = 0}) {
       final sel = tab == value;
       return Expanded(
@@ -173,7 +173,7 @@ class _TabBar extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: AetherTypography.uiCaption.copyWith(
+                  style: MekanTypography.uiCaption.copyWith(
                     color: sel ? t.textPrimary : t.textSecondary,
                     fontWeight: sel ? FontWeight.w600 : FontWeight.w500,
                   ),
@@ -189,7 +189,7 @@ class _TabBar extends StatelessWidget {
                     ),
                     child: Text(
                       '$badge',
-                      style: AetherTypography.uiMicro.copyWith(
+                      style: MekanTypography.uiMicro.copyWith(
                         color: t.accent,
                         fontWeight: FontWeight.w700,
                       ),
@@ -231,25 +231,25 @@ class _EmptySession extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(AetherIcons.agent, size: 40, color: t.textTertiary),
+            Icon(MekanIcons.agent, size: 40, color: t.textTertiary),
             const SizedBox(height: 12),
             Text(
               context.l10n.agentNoSession,
-              style: AetherTypography.uiBody.copyWith(color: t.textSecondary),
+              style: MekanTypography.uiBody.copyWith(color: t.textSecondary),
             ),
             const SizedBox(height: 8),
             Text(
               context.l10n.agentPanelEmptyHint,
               textAlign: TextAlign.center,
               style:
-                  AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+                  MekanTypography.uiCaption.copyWith(color: t.textTertiary),
             ),
             const SizedBox(height: 16),
             FilledButton.icon(

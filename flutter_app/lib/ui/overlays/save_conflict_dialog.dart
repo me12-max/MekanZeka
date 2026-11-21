@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../editor/editor_document.dart';
 import '../../l10n/app_localizations.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 
 enum ConflictResolution { reload, overwrite, keepLocal, cancel }
 
@@ -41,7 +41,7 @@ class SaveConflictDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final String title;
     final String body;
     if (isRemoved) {
@@ -62,11 +62,11 @@ class SaveConflictDialog extends StatelessWidget {
       backgroundColor: t.popup,
       title: Text(
         title,
-        style: AetherTypography.uiTitle.copyWith(color: t.textPrimary),
+        style: MekanTypography.uiTitle.copyWith(color: t.textPrimary),
       ),
       content: Text(
         body.trim(),
-        style: AetherTypography.uiBody.copyWith(color: t.textSecondary),
+        style: MekanTypography.uiBody.copyWith(color: t.textSecondary),
       ),
       actions: isRemoved
           ? [

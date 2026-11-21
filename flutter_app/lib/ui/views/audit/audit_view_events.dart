@@ -44,17 +44,17 @@ class _EventTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final hash = event.hash;
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
-        tilePadding: const EdgeInsets.symmetric(horizontal: AetherSpacing.sm),
+        tilePadding: const EdgeInsets.symmetric(horizontal: MekanSpacing.sm),
         childrenPadding: const EdgeInsets.fromLTRB(
-          AetherSpacing.md,
+          MekanSpacing.md,
           0,
-          AetherSpacing.sm,
-          AetherSpacing.sm,
+          MekanSpacing.sm,
+          MekanSpacing.sm,
         ),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         leading: Icon(_kindIcon(event.kindLabel),
@@ -65,23 +65,23 @@ class _EventTile extends StatelessWidget {
               : auditKindLabel(event.kindLabel),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: AetherTypography.uiBody.copyWith(color: t.textPrimary),
+          style: MekanTypography.uiBody.copyWith(color: t.textPrimary),
         ),
         subtitle: Text(
           '${auditKindLabel(event.kindLabel)} · ${_clock(event.createdAt)}',
-          style: AetherTypography.uiCaption.copyWith(color: t.textTertiary),
+          style: MekanTypography.uiCaption.copyWith(color: t.textTertiary),
         ),
         children: [
           SelectableText(
             _prettyJson(event.detailsJson),
-            style: AetherTypography.code
+            style: MekanTypography.code
                 .copyWith(color: t.textSecondary, fontSize: 11),
           ),
           if (hash.isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(
               'hash: ${hash.substring(0, hash.length < 16 ? hash.length : 16)}…',
-              style: AetherTypography.uiMicro.copyWith(color: t.textTertiary),
+              style: MekanTypography.uiMicro.copyWith(color: t.textTertiary),
             ),
           ],
         ],

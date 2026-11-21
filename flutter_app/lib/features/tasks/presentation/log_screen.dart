@@ -19,10 +19,10 @@ import '../../../core/lifecycle_poller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../application/service_scope.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
-import '../../../ui/design/aether_theme.dart';
+import '../../../src/rust/api/mekanzeka.dart' as rust;
+import '../../../ui/design/mekan_theme.dart';
 
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 class LogScreen extends StatefulWidget {
   /// Opsiyonel: belirli bir task için filtreli açılış
   final String? filterTaskId;
@@ -110,11 +110,11 @@ class _LogScreenState extends State<LogScreen> {
     final entries = _filtered;
 
     return Scaffold(
-      backgroundColor: AetherColorPrimitives.neutral0,
+      backgroundColor: MekanColorPrimitives.neutral0,
       appBar: widget.embedded ? null : AppBar(
-        backgroundColor: AetherColorPrimitives.neutral0,
+        backgroundColor: MekanColorPrimitives.neutral0,
         title: Row(children: [
-          const Icon(Icons.terminal, color: AetherAccent.primary, size: 18),
+          const Icon(Icons.terminal, color: MekanAccent.primary, size: 18),
           const SizedBox(width: 8),
           Text(context.l10n.runtimeLogs,
               style: TextStyle(fontSize: 16)),
@@ -123,25 +123,25 @@ class _LogScreenState extends State<LogScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
             decoration: BoxDecoration(
-              color: AetherAccent.primary.withOpacity(0.2),
+              color: MekanAccent.primary.withOpacity(0.2),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Text(
               '${_all.length}',
               style: const TextStyle(
-                  color: AetherAccent.primary, fontSize: 11,
+                  color: MekanAccent.primary, fontSize: 11,
                   fontWeight: FontWeight.bold),
             ),
           ),
         ]),
-        iconTheme: const IconThemeData(color: AetherAdaptive.secondary),
+        iconTheme: const IconThemeData(color: MekanAdaptive.secondary),
         actions: [
           // Auto-scroll toggle
           IconButton(
             icon: Icon(
               _autoScroll ? Icons.lock : Icons.lock_open,
               color: _autoScroll
-                  ? AetherAccent.primary : AetherAdaptive.tertiary,
+                  ? MekanAccent.primary : MekanAdaptive.tertiary,
               size: 18,
             ),
             tooltip: _autoScroll ? 'Otomatik kaydır: Açık' : 'Otomatik kaydır: Kapalı',
@@ -149,7 +149,7 @@ class _LogScreenState extends State<LogScreen> {
           ),
           // Temizle (geçici)
           IconButton(
-            icon: const Icon(Icons.clear_all, color: AetherAdaptive.tertiary, size: 20),
+            icon: const Icon(Icons.clear_all, color: MekanAdaptive.tertiary, size: 20),
             tooltip: context.l10n.clearView,
             onPressed: () {
               setState(() { _hidden = true; });
@@ -164,7 +164,7 @@ class _LogScreenState extends State<LogScreen> {
 
         // ── Filtre bar ──────────────────────────────────
         Container(
-          color: AetherThemeTokens.of(context).canvas,
+          color: MekanThemeTokens.of(context).canvas,
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
           child: Column(children: [
 
@@ -187,16 +187,16 @@ class _LogScreenState extends State<LogScreen> {
               _loading
                   ? const SizedBox(width: 10, height: 10,
                       child: CircularProgressIndicator(
-                          strokeWidth: 1.5, color: AetherAdaptive.tertiary))
+                          strokeWidth: 1.5, color: MekanAdaptive.tertiary))
                   : Row(children: [
                       Container(width: 6, height: 6,
                           decoration: const BoxDecoration(
-                              color: AetherStatus.success,
+                              color: MekanStatus.success,
                               shape: BoxShape.circle)),
                       const SizedBox(width: 4),
                       Text(context.l10n.live,
                           style: TextStyle(
-                              color: AetherStatus.success, fontSize: 10)),
+                              color: MekanStatus.success, fontSize: 10)),
                     ]),
             ]),
             const SizedBox(height: 8),
@@ -207,14 +207,14 @@ class _LogScreenState extends State<LogScreen> {
               child: TextField(
                 controller: _searchCtrl,
                 style: const TextStyle(
-                    color: AetherAdaptive.secondary, fontSize: 12,
+                    color: MekanAdaptive.secondary, fontSize: 12,
                     fontFamily: 'monospace'),
                 decoration: InputDecoration(
                   hintText: context.l10n.filterByTaskId,
                   hintStyle: const TextStyle(
-                      color: AetherAdaptive.tertiary, fontSize: 12),
+                      color: MekanAdaptive.tertiary, fontSize: 12),
                   prefixIcon: const Icon(Icons.search,
-                      color: AetherAdaptive.tertiary, size: 16),
+                      color: MekanAdaptive.tertiary, size: 16),
                   suffixIcon: _taskSearch.isNotEmpty
                       ? InkWell(
                           onTap: () {
@@ -223,11 +223,11 @@ class _LogScreenState extends State<LogScreen> {
                             _fetch();
                           },
                           child: const Icon(Icons.close,
-                              color: AetherAdaptive.tertiary, size: 16),
+                              color: MekanAdaptive.tertiary, size: 16),
                         )
                       : null,
                   filled: true,
-                  fillColor: AetherAdaptive.wash,
+                  fillColor: MekanAdaptive.wash,
                   contentPadding: const EdgeInsets.symmetric(vertical: 0),
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -261,7 +261,7 @@ class _LogScreenState extends State<LogScreen> {
                         SnackBar(
                           content: Text(context.l10n.taskIdCopied),
                           duration: Duration(seconds: 1),
-                          backgroundColor: AetherAccent.primary,
+                          backgroundColor: MekanAccent.primary,
                         ),
                       );
                     },
@@ -287,10 +287,10 @@ class _LevelChip extends StatelessWidget {
 
   static Color _color(String lvl) {
     switch (lvl) {
-      case 'ERROR': return AetherStatus.danger;
-      case 'WARN':  return AetherStatus.warning;
-      case 'INFO':  return AetherStatus.info;
-      default:      return AetherAccent.primary;
+      case 'ERROR': return MekanStatus.danger;
+      case 'WARN':  return MekanStatus.warning;
+      case 'INFO':  return MekanStatus.info;
+      default:      return MekanAccent.primary;
     }
   }
 
@@ -306,11 +306,11 @@ class _LevelChip extends StatelessWidget {
           color: selected ? c.withOpacity(0.18) : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
           border: Border.all(
-              color: selected ? c.withOpacity(0.6) : AetherAdaptive.faint),
+              color: selected ? c.withOpacity(0.6) : MekanAdaptive.faint),
         ),
         child: Text(label,
             style: TextStyle(
-                color: selected ? c : AetherAdaptive.tertiary,
+                color: selected ? c : MekanAdaptive.tertiary,
                 fontSize: 11,
                 fontWeight: selected
                     ? FontWeight.bold : FontWeight.normal)),
@@ -328,9 +328,9 @@ class _LogRow extends StatelessWidget {
 
   Color get _levelColor {
     switch (entry.level) {
-      case 'ERROR': return AetherStatus.danger;
-      case 'WARN':  return AetherStatus.warning;
-      default:      return AetherStatus.info;
+      case 'ERROR': return MekanStatus.danger;
+      case 'WARN':  return MekanStatus.warning;
+      default:      return MekanStatus.info;
     }
   }
 
@@ -361,7 +361,7 @@ class _LogRow extends StatelessWidget {
         // Zaman damgası
         Text(_timeStr,
             style: const TextStyle(
-                color: AetherAdaptive.tertiary, fontSize: 10,
+                color: MekanAdaptive.tertiary, fontSize: 10,
                 fontFamily: 'monospace')),
         const SizedBox(width: 8),
 
@@ -383,7 +383,7 @@ class _LogRow extends StatelessWidget {
             children: [
               Text(entry.message,
                   style: const TextStyle(
-                      color: AetherAdaptive.secondary, fontSize: 12)),
+                      color: MekanAdaptive.secondary, fontSize: 12)),
               if (short != null) ...[
                 const SizedBox(height: 2),
                 InkWell(
@@ -391,7 +391,7 @@ class _LogRow extends StatelessWidget {
                   child: Text(
                     short,
                     style: const TextStyle(
-                        color: AetherColorPrimitives.teal400,
+                        color: MekanColorPrimitives.teal400,
                         fontFamily: 'monospace',
                         fontSize: 10),
                   ),
@@ -420,15 +420,15 @@ class _EmptyLog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (hidden) {
-      return AetherEmptyView(
+      return MekanEmptyView(
         icon: Icons.visibility_off_outlined,
         message: context.l10n.viewCleared,
         actionLabel: context.l10n.show,
         onAction: onShow,
       );
     }
-    if (loading) return AetherLoadingView(message: context.l10n.loading);
-    return AetherEmptyView(
+    if (loading) return MekanLoadingView(message: context.l10n.loading);
+    return MekanEmptyView(
       icon: Icons.receipt_long_outlined,
       message: context.l10n.noLogsYet,
     );

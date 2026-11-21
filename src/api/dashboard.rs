@@ -1,7 +1,7 @@
 // ============================================================
 // src/api/dashboard.rs  (YENİ)
 //
-// Sprint 8: AetherOS Realtime Dashboard
+// Sprint 8: MekanZeka Realtime Dashboard
 //
 // /dashboard → tek sayfalık HTML (inline CSS + JS)
 // /ws        → WebSocket → EventBus stream
@@ -34,7 +34,7 @@ pub const DASHBOARD_HTML: &str = r#"<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AetherOS Dashboard</title>
+<title>MekanZeka Dashboard</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -213,7 +213,7 @@ pub const DASHBOARD_HTML: &str = r#"<!DOCTYPE html>
 <body>
 
 <header>
-  <div class="logo">Aether<span>OS</span></div>
+  <div class="logo">Mekan<span>OS</span></div>
   <div class="ws-status">
     <div class="ws-dot" id="ws-dot"></div>
     <span id="ws-label">Bağlanıyor...</span>

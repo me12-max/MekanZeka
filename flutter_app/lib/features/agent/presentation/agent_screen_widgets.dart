@@ -50,7 +50,7 @@ class _NewAgentSheetState extends State<_NewAgentSheet> {
         Navigator.pop(context);
         widget.onCreated();
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.agentStarted),
-          backgroundColor: AetherAccent.primary,
+          backgroundColor: MekanAccent.primary,
         ));
       }
     } catch (e) {
@@ -69,7 +69,7 @@ class _NewAgentSheetState extends State<_NewAgentSheet> {
         Container(width: 40, height: 4,
             margin: const EdgeInsets.only(bottom: 20),
             decoration: BoxDecoration(
-                color: AetherAdaptive.hairline,
+                color: MekanAdaptive.hairline,
                 borderRadius: BorderRadius.circular(2))),
         Text(context.l10n.newAgentStart,
             style: TextStyle(
@@ -88,7 +88,7 @@ class _NewAgentSheetState extends State<_NewAgentSheet> {
 
         // Max Steps
         Row(children: [
-          Text(context.l10n.maxSteps, style: TextStyle(color: AetherAdaptive.secondary)),
+          Text(context.l10n.maxSteps, style: TextStyle(color: MekanAdaptive.secondary)),
           const Spacer(),
           _StepChip(label: '5',  value: 5,  selected: _maxSteps == 5,
               onTap: () => setState(() => _maxSteps = 5)),
@@ -103,7 +103,7 @@ class _NewAgentSheetState extends State<_NewAgentSheet> {
 
         // Max Tokens
         Row(children: [
-          Text(context.l10n.maxTokens, style: TextStyle(color: AetherAdaptive.secondary)),
+          Text(context.l10n.maxTokens, style: TextStyle(color: MekanAdaptive.secondary)),
           const Spacer(),
           _StepChip(label: '1K',  value: 1024,  selected: _maxTokens == 1024,
               onTap: () => setState(() => _maxTokens = 1024)),
@@ -120,7 +120,7 @@ class _NewAgentSheetState extends State<_NewAgentSheet> {
         // Yetkiler (B11) — agent başlamadan ÖNCE, atomik verilir.
         Align(
           alignment: Alignment.centerLeft,
-          child: Text(context.l10n.capabilitiesLabel, style: const TextStyle(color: AetherAdaptive.secondary)),
+          child: Text(context.l10n.capabilitiesLabel, style: const TextStyle(color: MekanAdaptive.secondary)),
         ),
         const SizedBox(height: 6),
         Align(
@@ -144,19 +144,19 @@ class _NewAgentSheetState extends State<_NewAgentSheet> {
               padding: const EdgeInsets.only(top: 8),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Icon(Icons.warning_amber_rounded,
-                    size: 16, color: AetherStatus.warning),
+                    size: 16, color: MekanStatus.warning),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text('${localizedCapabilityLabel(c, context.l10n)}: ${localizedCapabilityDescription(c, context.l10n)}',
                       style: const TextStyle(
-                          color: AetherStatus.warning, fontSize: 11.5)),
+                          color: MekanStatus.warning, fontSize: 11.5)),
                 ),
               ]),
             ),
 
         if (_error != null) ...[
           const SizedBox(height: 12),
-          Text(_error!, style: const TextStyle(color: AetherStatus.danger, fontSize: 12)),
+          Text(_error!, style: const TextStyle(color: MekanStatus.danger, fontSize: 12)),
         ],
         const SizedBox(height: 20),
 
@@ -165,12 +165,12 @@ class _NewAgentSheetState extends State<_NewAgentSheet> {
             onPressed: _submitting ? null : _submit,
             icon: _submitting
                 ? SizedBox(width: 16, height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: AetherThemeTokens.of(context).onAccent))
-                : const Icon(Icons.play_arrow, color: AetherAccent.onAccent),
+                    child: CircularProgressIndicator(strokeWidth: 2, color: MekanThemeTokens.of(context).onAccent))
+                : const Icon(Icons.play_arrow, color: MekanAccent.onAccent),
             label: Text(_submitting ? context.l10n.starting : context.l10n.start,
-                style: const TextStyle(color: AetherAccent.onAccent, fontSize: 16)),
+                style: const TextStyle(color: MekanAccent.onAccent, fontSize: 16)),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AetherAccent.primary,
+              backgroundColor: MekanAccent.primary,
               padding: const EdgeInsets.symmetric(vertical: 14),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -201,7 +201,7 @@ class _AgentCard extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: AetherThemeTokens.of(context).panel,
+          color: MekanThemeTokens.of(context).panel,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: color.withOpacity(0.3)),
         ),
@@ -228,7 +228,7 @@ class _AgentCard extends StatelessWidget {
                 agent.objective.length > 60
                     ? '${agent.objective.substring(0, 60)}…'
                     : agent.objective,
-                style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 12),
+                style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 12),
               ),
             ],
           )),
@@ -245,7 +245,7 @@ class _AgentCard extends StatelessWidget {
                       fontWeight: FontWeight.w600)),
             ),
             const SizedBox(height: 4),
-            Text(elapsed, style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 11)),
+            Text(elapsed, style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 11)),
           ]),
         ]),
       ),
@@ -253,10 +253,10 @@ class _AgentCard extends StatelessWidget {
   }
 
   Color _statusColor(String s) => switch (s) {
-    'completed' => AetherStatus.success,
-    'failed'    => AetherStatus.danger,
-    'running'   => AetherAccent.primary,
-    _           => AetherAdaptive.tertiary,
+    'completed' => MekanStatus.success,
+    'failed'    => MekanStatus.danger,
+    'running'   => MekanAccent.primary,
+    _           => MekanAdaptive.tertiary,
   };
 
   IconData _statusIcon(String s) => switch (s) {

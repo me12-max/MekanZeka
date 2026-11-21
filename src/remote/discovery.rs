@@ -196,9 +196,9 @@ impl DiscoveryService {
 pub struct StaticDiscovery;
 
 impl StaticDiscovery {
-    /// AETHEROS_SEEDS="addr1:9000,addr2:9000,addr3:9000"
+    /// MEKANZEKA_SEEDS="addr1:9000,addr2:9000,addr3:9000"
     pub fn from_env() -> Vec<String> {
-        std::env::var("AETHEROS_SEEDS")
+        std::env::var("MEKANZEKA_SEEDS")
             .unwrap_or_default()
             .split(',')
             .map(|s| s.trim().to_string())

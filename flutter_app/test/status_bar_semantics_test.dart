@@ -1,8 +1,8 @@
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/state/app_state.dart';
-import 'package:aetheros_app/state/problems_state.dart';
-import 'package:aetheros_app/ui/design/aether_theme.dart';
-import 'package:aetheros_app/ui/shell/status_bar.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/state/app_state.dart';
+import 'package:mekanzeka_app/state/problems_state.dart';
+import 'package:mekanzeka_app/ui/design/mekan_theme.dart';
+import 'package:mekanzeka_app/ui/shell/status_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -14,13 +14,13 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         
-        theme: buildAetherTheme(brightness: Brightness.light),
+        theme: buildMekanTheme(brightness: Brightness.light),
         home: const Scaffold(
-          body: AetherStatusBar(state: AppState()),
+          body: MekanStatusBar(state: AppState()),
         ),
       ),
     );
-    final semantics = tester.getSemantics(find.byType(AetherStatusBar));
+    final semantics = tester.getSemantics(find.byType(MekanStatusBar));
     expect(semantics.label, contains('Status bar'));
   });
 
@@ -32,9 +32,9 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         
-        theme: buildAetherTheme(brightness: Brightness.light),
+        theme: buildMekanTheme(brightness: Brightness.light),
         home: Scaffold(
-          body: AetherStatusBar(
+          body: MekanStatusBar(
             state: const AppState(
               problems: ProblemsState(items: [
                 ProblemItem(
@@ -51,7 +51,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.byIcon(AetherIcons.error));
+    await tester.tap(find.byIcon(MekanIcons.error));
     expect(taps, 1);
   });
 }

@@ -6,14 +6,14 @@ import '../../features/auth/presentation/auth_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../../navigation/navigation_item.dart';
 import '../../state/app_state.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 import '../localized_labels.dart';
 import 'responsive.dart';
 
 /// Activity bar — vertical icon rail (explorer, search, scm, …).
-/// Surfaces and accents resolve from [AetherThemeTokens] so light/dark stay in sync.
-class AetherActivityBar extends ConsumerWidget {
-  const AetherActivityBar({
+/// Surfaces and accents resolve from [MekanThemeTokens] so light/dark stay in sync.
+class MekanActivityBar extends ConsumerWidget {
+  const MekanActivityBar({
     super.key,
     required this.state,
     required this.onStateUpdate,
@@ -26,7 +26,7 @@ class AetherActivityBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final items = state.navigation.items;
     final activeId = state.navigation.activeId;
     final auth = ref.watch(authControllerProvider);
@@ -86,7 +86,7 @@ class AetherActivityBar extends ConsumerWidget {
             item: NavigationItem(
               id: BuiltInActivities.settings,
               title: context.l10n.settings,
-              icon: AetherIcons.settings,
+              icon: MekanIcons.settings,
             ),
             selected: activeId == BuiltInActivities.settings,
             onTap: () {
@@ -119,7 +119,7 @@ class _AccountChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final photo = user.photoUrl;
     final raw = user.label.trim();
     final letter = raw.isNotEmpty ? raw[0].toUpperCase() : '?';
@@ -182,7 +182,7 @@ class _ActivityButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final color = selected ? t.accent : t.textSecondary;
 
     return Semantics(
@@ -207,7 +207,7 @@ class _ActivityButton extends StatelessWidget {
                     ),
                   )
                 : null,
-            child: Icon(item.icon, size: AetherIcons.sizeLg, color: color),
+            child: Icon(item.icon, size: MekanIcons.sizeLg, color: color),
           ),
         ),
       ),

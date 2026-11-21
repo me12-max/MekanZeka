@@ -30,7 +30,7 @@ class SavedViewsStore {
   final String scope;
   final int max;
 
-  String get _key => 'aether.views.$scope';
+  String get _key => 'mekan.views.$scope';
 
   Future<List<SavedView>> load() async {
     try {

@@ -3,31 +3,31 @@ import 'dart:async';
 import '../l10n/app_localizations.dart';
 import 'app_log.dart';
 
-sealed class AetherAppException implements Exception {
+sealed class MekanAppException implements Exception {
   final String message;
   final Object? cause;
-  const AetherAppException(this.message, [this.cause]);
+  const MekanAppException(this.message, [this.cause]);
   @override
   String toString() => message;
 }
 
-final class AetherNetworkException extends AetherAppException {
-  const AetherNetworkException(super.message, [super.cause]);
+final class MekanNetworkException extends MekanAppException {
+  const MekanNetworkException(super.message, [super.cause]);
 }
 
-final class AetherValidationException extends AetherAppException {
-  const AetherValidationException(super.message, [super.cause]);
+final class MekanValidationException extends MekanAppException {
+  const MekanValidationException(super.message, [super.cause]);
 }
 
-final class AetherBackendException extends AetherAppException {
-  const AetherBackendException(super.message, [super.cause]);
+final class MekanBackendException extends MekanAppException {
+  const MekanBackendException(super.message, [super.cause]);
 }
 
 /// Maps exceptions to a short user-visible string.
 ///
 /// Pass [l10n] from UI (`context.l10n`) when available so messages follow locale.
 String userFacingError(Object error, [AppLocalizations? l10n]) {
-  if (error is AetherAppException) return error.message;
+  if (error is MekanAppException) return error.message;
   if (error is TimeoutException) {
     return l10n?.errorTimeout ??
         'İşlem zaman aşımına uğradı. Lütfen tekrar dene.';

@@ -1,47 +1,47 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/ui/shell/responsive.dart';
-import 'package:aetheros_app/ui/design/foundation/breakpoints.dart'
-    show AetherBreakpoints;
+import 'package:mekanzeka_app/ui/shell/responsive.dart';
+import 'package:mekanzeka_app/ui/design/foundation/breakpoints.dart'
+    show MekanBreakpoints;
 
 void main() {
   test('layoutModeForWidth breakpoints', () {
-    expect(layoutModeForWidth(360), AetherLayoutMode.mobile);
-    expect(layoutModeForWidth(390), AetherLayoutMode.mobile);
-    expect(layoutModeForWidth(599), AetherLayoutMode.mobile);
-    expect(layoutModeForWidth(600), AetherLayoutMode.tablet);
-    expect(layoutModeForWidth(768), AetherLayoutMode.tablet);
-    expect(layoutModeForWidth(899), AetherLayoutMode.tablet);
-    expect(layoutModeForWidth(900), AetherLayoutMode.workbench);
-    expect(layoutModeForWidth(1024), AetherLayoutMode.workbench);
-    expect(layoutModeForWidth(1199), AetherLayoutMode.workbench);
-    expect(layoutModeForWidth(1200), AetherLayoutMode.wideWorkbench);
-    expect(layoutModeForWidth(1440), AetherLayoutMode.wideWorkbench);
-    expect(layoutModeForWidth(1920), AetherLayoutMode.wideWorkbench);
+    expect(layoutModeForWidth(360), MekanLayoutMode.mobile);
+    expect(layoutModeForWidth(390), MekanLayoutMode.mobile);
+    expect(layoutModeForWidth(599), MekanLayoutMode.mobile);
+    expect(layoutModeForWidth(600), MekanLayoutMode.tablet);
+    expect(layoutModeForWidth(768), MekanLayoutMode.tablet);
+    expect(layoutModeForWidth(899), MekanLayoutMode.tablet);
+    expect(layoutModeForWidth(900), MekanLayoutMode.workbench);
+    expect(layoutModeForWidth(1024), MekanLayoutMode.workbench);
+    expect(layoutModeForWidth(1199), MekanLayoutMode.workbench);
+    expect(layoutModeForWidth(1200), MekanLayoutMode.wideWorkbench);
+    expect(layoutModeForWidth(1440), MekanLayoutMode.wideWorkbench);
+    expect(layoutModeForWidth(1920), MekanLayoutMode.wideWorkbench);
   });
 
   test('chrome visibility flags', () {
-    expect(AetherLayoutMode.mobile.showActivityBar, isFalse);
-    expect(AetherLayoutMode.mobile.showPrimarySidebar, isFalse);
-    expect(AetherLayoutMode.mobile.useMobileNav, isTrue);
+    expect(MekanLayoutMode.mobile.showActivityBar, isFalse);
+    expect(MekanLayoutMode.mobile.showPrimarySidebar, isFalse);
+    expect(MekanLayoutMode.mobile.useMobileNav, isTrue);
 
-    expect(AetherLayoutMode.tablet.showActivityBar, isTrue);
-    expect(AetherLayoutMode.tablet.showPrimarySidebar, isTrue);
-    expect(AetherLayoutMode.tablet.showSecondarySidebar, isTrue);
+    expect(MekanLayoutMode.tablet.showActivityBar, isTrue);
+    expect(MekanLayoutMode.tablet.showPrimarySidebar, isTrue);
+    expect(MekanLayoutMode.tablet.showSecondarySidebar, isTrue);
 
-    expect(AetherLayoutMode.workbench.showSecondarySidebar, isTrue);
-    expect(AetherLayoutMode.wideWorkbench.showSecondarySidebar, isTrue);
+    expect(MekanLayoutMode.workbench.showSecondarySidebar, isTrue);
+    expect(MekanLayoutMode.wideWorkbench.showSecondarySidebar, isTrue);
   });
 
-  test('AetherBreakpoints thresholds match shell helper', () {
-    expect(AetherBreakpoints.compactMax, 600);
-    expect(AetherBreakpoints.mediumMax, 900);
-    expect(AetherBreakpoints.expandedMax, 1200);
+  test('MekanBreakpoints thresholds match shell helper', () {
+    expect(MekanBreakpoints.compactMax, 600);
+    expect(MekanBreakpoints.mediumMax, 900);
+    expect(MekanBreakpoints.expandedMax, 1200);
   });
 
   test('tablette ikisi birden istenirse agent kazanır, düzenleyici korunur', () {
     final t = effectiveSidebars(
-      AetherLayoutMode.tablet,
+      MekanLayoutMode.tablet,
       primaryVisible: true,
       secondaryVisible: true,
     );
@@ -49,7 +49,7 @@ void main() {
     expect(t.primary, isFalse);
 
     final onlyPrimary = effectiveSidebars(
-      AetherLayoutMode.tablet,
+      MekanLayoutMode.tablet,
       primaryVisible: true,
       secondaryVisible: false,
     );
@@ -57,14 +57,14 @@ void main() {
     expect(onlyPrimary.secondary, isFalse);
 
     final desktop = effectiveSidebars(
-      AetherLayoutMode.workbench,
+      MekanLayoutMode.workbench,
       primaryVisible: true,
       secondaryVisible: true,
     );
     expect(desktop.primary && desktop.secondary, isTrue);
 
     final mobile = effectiveSidebars(
-      AetherLayoutMode.mobile,
+      MekanLayoutMode.mobile,
       primaryVisible: true,
       secondaryVisible: true,
     );

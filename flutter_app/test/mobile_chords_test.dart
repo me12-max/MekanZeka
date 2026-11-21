@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/commands/built_in_commands.dart';
-import 'package:aetheros_app/commands/mobile_chords.dart';
-import 'package:aetheros_app/editor/editor_actions.dart';
-import 'package:aetheros_app/editor/editor_controller.dart';
-import 'package:aetheros_app/editor/editor_document.dart';
+import 'package:mekanzeka_app/commands/built_in_commands.dart';
+import 'package:mekanzeka_app/commands/mobile_chords.dart';
+import 'package:mekanzeka_app/editor/editor_actions.dart';
+import 'package:mekanzeka_app/editor/editor_controller.dart';
+import 'package:mekanzeka_app/editor/editor_document.dart';
 
 void main() {
   final ids = builtInCommands().map((c) => c.id).toSet();

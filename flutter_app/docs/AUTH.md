@@ -14,7 +14,7 @@ Mobil öncelikli, sunucusuz kimlik. Desteklenen yöntemler:
 2. Oturum yoksa `LoginScreen` gösterilir.
 3. Google / GitHub / Misafir seçilir.
 4. Profil → `SharedPreferences`; access/id/refresh token → `flutter_secure_storage`.
-5. `AuthStatus.authenticated` → `AetherWorkbench`.
+5. `AuthStatus.authenticated` → `MekanWorkbench`.
 
 Çıkış: Ayarlar → Hesap → **Çıkış yap**, veya
 `ref.read(authControllerProvider.notifier).signOut()`.
@@ -40,13 +40,13 @@ flutter run --dart-define=GOOGLE_SERVER_CLIENT_ID=xxx.apps.googleusercontent.com
 ### GitHub
 
 1. GitHub → Settings → Developer settings → OAuth Apps → New OAuth App.
-2. **Authorization callback URL:** `com.aetheros.app://oauth/callback`
+2. **Authorization callback URL:** `com.mekanzeka.app://oauth/callback`
 3. Client ID’yi al (secret gerekmez; public client + PKCE).
 
 ```bash
 flutter run \
   --dart-define=GITHUB_OAUTH_CLIENT_ID=Iv1.xxxxxxxxxxxx \
-  --dart-define=GITHUB_OAUTH_REDIRECT_URI=com.aetheros.app://oauth/callback
+  --dart-define=GITHUB_OAUTH_REDIRECT_URI=com.mekanzeka.app://oauth/callback
 ```
 
 Android `AndroidManifest.xml` içinde redirect activity tanımlı.
@@ -61,7 +61,7 @@ Android `AndroidManifest.xml` içinde redirect activity tanımlı.
   <dict>
     <key>CFBundleURLSchemes</key>
     <array>
-      <string>com.aetheros.app</string>
+      <string>com.mekanzeka.app</string>
     </array>
   </dict>
 </array>

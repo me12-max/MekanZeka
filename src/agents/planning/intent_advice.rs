@@ -1,5 +1,5 @@
 //! Niyet YÖNLENDİRMESİ: kullanıcının hedefini planlayıcıya gitmeden önce
-//! `aetheros-intent` (yalnızca sezgisel, ağsız) ile çözümler ve planlayıcı
+//! `mekanzeka-intent` (yalnızca sezgisel, ağsız) ile çözümler ve planlayıcı
 //! prompt'una kısa bir not ekler.
 //!
 //! Neden: otonom döngü hedefi tek bir düz metin olarak görüyordu. Çok parçalı
@@ -15,7 +15,7 @@
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
-use aetheros_intent::{
+use mekanzeka_intent::{
     AmbiguityReport, IntentExtractor, IntentKind, RecommendedAction, RiskLevel, UserIntent,
     analyze_ambiguity,
 };
@@ -167,7 +167,7 @@ pub fn advise(objective: &str) -> Option<IntentAdvice> {
         return None;
     }
     let result = catch_unwind(AssertUnwindSafe(|| {
-        let intent = aetheros_intent::HeuristicExtractor
+        let intent = mekanzeka_intent::HeuristicExtractor
             .extract(objective)
             .ok()?;
         let ambiguity = analyze_ambiguity(&intent);

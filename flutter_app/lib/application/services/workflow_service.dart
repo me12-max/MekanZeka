@@ -1,8 +1,8 @@
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 
 /// Workflow start, status, and listing.
 ///
-/// UI must not call [AetherApi] for workflows; use this boundary instead.
+/// UI must not call [MekanApi] for workflows; use this boundary instead.
 abstract class WorkflowService {
   Future<rust.WorkflowStartResponse> start({
     required String name,

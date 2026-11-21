@@ -54,14 +54,14 @@ class _ProviderForm extends StatelessWidget {
   Color _statusColor(BuildContext context, {required bool ok}) {
     final light = Theme.of(context).brightness == Brightness.light;
     if (ok) {
-      return light ? AetherLightStatus.success : AetherStatus.success;
+      return light ? MekanLightStatus.success : MekanStatus.success;
     }
-    return light ? AetherLightStatus.danger : AetherStatus.danger;
+    return light ? MekanLightStatus.danger : MekanStatus.danger;
   }
 
   @override
   Widget build(BuildContext context) {
-    final tokens = AetherThemeTokens.of(context);
+    final tokens = MekanThemeTokens.of(context);
     final l10n = context.l10n;
 
     return Column(
@@ -336,7 +336,7 @@ class _ProviderForm extends StatelessWidget {
     return Text(
       t,
       style: TextStyle(
-        color: AetherThemeTokens.of(context).textSecondary,
+        color: MekanThemeTokens.of(context).textSecondary,
         fontSize: 12,
         letterSpacing: 0.8,
       ),
@@ -348,7 +348,7 @@ class _ProviderForm extends StatelessWidget {
     required String hint,
     Widget? suffixIcon,
   }) {
-    final tokens = AetherThemeTokens.of(context);
+    final tokens = MekanThemeTokens.of(context);
     return InputDecoration(
       hintText: hint,
       hintStyle: TextStyle(color: tokens.textTertiary),

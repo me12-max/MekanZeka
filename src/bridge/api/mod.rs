@@ -5,14 +5,14 @@
 //
 // flutter_rust_bridge_codegen bu modülü ve alt modüllerini tarar;
 // her alt modül için flutter_app/lib/src/rust/bridge/api/<modül>.dart
-// üretilir. Ekranların kullandığı adaptör (api/aetheros.dart) bunları
+// üretilir. Ekranların kullandığı adaptör (api/mekanzeka.dart) bunları
 // api/bridge_api.dart barrel dosyası üzerinden alır (CI üretir).
 //
 // KURALLAR:
 //   - pub async fn → Dart'ta Future<T> olur
 //   - pub fn       → Dart'ta T olur (sync)
 //   - Result<T, String> → Dart'ta throws String
-//   - anyhow::Result<T> → Dart'ta throws AetherError
+//   - anyhow::Result<T> → Dart'ta throws MekanError
 //
 // ÖMÜR:
 //   initialize_runtime() → [kullan] → (shutdown)

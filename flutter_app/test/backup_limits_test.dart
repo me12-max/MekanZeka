@@ -1,4 +1,4 @@
-import 'package:aetheros_app/features/settings/presentation/backup_screen.dart';
+import 'package:mekanzeka_app/features/settings/presentation/backup_screen.dart';
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -102,7 +102,7 @@ pub(crate) fn append_task_tools(
 ///
 /// Örnek (Dart):
 /// ```dart
-/// final taskId = await AetherApi.submitTask(TaskRequest(
+/// final taskId = await MekanApi.submitTask(TaskRequest(
 ///   wasmModuleHash: hash,
 ///   entrypoint: "run",
 ///   priority: "normal",

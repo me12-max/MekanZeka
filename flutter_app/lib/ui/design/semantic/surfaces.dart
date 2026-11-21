@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../foundation/colors.dart';
 
-/// AetherOS Semantic — Surface Hierarchy (DARK — default / backward-compatible)
+/// MekanZeka Semantic — Surface Hierarchy (DARK — default / backward-compatible)
 ///
 /// Workbench visual structure is defined by surface roles, not elevation.
 /// Each role maps to a neutral step so panels separate via contrast + border.
@@ -20,144 +20,144 @@ import '../foundation/colors.dart';
 /// overlay → modal scrim
 /// popup   → menus, tooltips, command palette
 /// ```
-abstract final class AetherSurfaces {
+abstract final class MekanSurfaces {
   /// Deepest workbench background (behind everything).
-  static const Color canvas = AetherColorPrimitives.neutral0;
+  static const Color canvas = MekanColorPrimitives.neutral0;
 
   /// Activity bar, title bar, status bar chrome.
-  static const Color chrome = AetherColorPrimitives.neutral50;
+  static const Color chrome = MekanColorPrimitives.neutral50;
 
   /// Primary / secondary sidebar.
-  static const Color sidebar = AetherColorPrimitives.neutral100;
+  static const Color sidebar = MekanColorPrimitives.neutral100;
 
   /// Bottom panel, auxiliary panels.
-  static const Color panel = AetherColorPrimitives.neutral100;
+  static const Color panel = MekanColorPrimitives.neutral100;
 
   /// Editor group background.
-  static const Color editor = AetherColorPrimitives.neutral150;
+  static const Color editor = MekanColorPrimitives.neutral150;
 
   /// Inactive tab / tab strip.
-  static const Color tab = AetherColorPrimitives.neutral100;
+  static const Color tab = MekanColorPrimitives.neutral100;
 
   /// Active tab.
-  static const Color tabActive = AetherColorPrimitives.neutral200;
+  static const Color tabActive = MekanColorPrimitives.neutral200;
 
   /// Text inputs, search, comboboxes.
-  static const Color input = AetherColorPrimitives.neutral200;
+  static const Color input = MekanColorPrimitives.neutral200;
 
   /// Cards / sections inside panels (slightly raised via contrast).
-  static const Color elevated = AetherColorPrimitives.neutral250;
+  static const Color elevated = MekanColorPrimitives.neutral250;
 
   /// Hover wash target (applied as overlay, not a full surface).
-  static const Color hover = AetherColorPrimitives.neutral300;
+  static const Color hover = MekanColorPrimitives.neutral300;
 
   /// Selected / active row surface.
-  static const Color active = AetherColorPrimitives.neutral350;
+  static const Color active = MekanColorPrimitives.neutral350;
 
   /// Floating UI: menus, popovers, command palette body.
-  static const Color popup = AetherColorPrimitives.neutral300;
+  static const Color popup = MekanColorPrimitives.neutral300;
 
   /// Modal dialog body.
-  static const Color dialog = AetherColorPrimitives.neutral250;
+  static const Color dialog = MekanColorPrimitives.neutral250;
 
   /// Full-screen / modal scrim.
   static final Color overlay =
-      AetherColorPrimitives.withAlpha(AetherColorPrimitives.neutral0, 0.72);
+      MekanColorPrimitives.withAlpha(MekanColorPrimitives.neutral0, 0.72);
 
   /// Tooltip background.
-  static const Color tooltip = AetherColorPrimitives.neutral400;
+  static const Color tooltip = MekanColorPrimitives.neutral400;
 }
 
 /// Light-theme surface hierarchy (plan values).
-/// Soft grey canvas + white panels. Use via [AetherThemeTokens] or
-/// [buildAetherTheme(brightness: Brightness.light)].
-abstract final class AetherLightSurfaces {
-  static const Color canvas = AetherColorPrimitives.lightCanvas;
-  static const Color chrome = AetherColorPrimitives.lightChrome;
-  static const Color sidebar = AetherColorPrimitives.lightSidebar;
-  static const Color panel = AetherColorPrimitives.lightPanel;
-  static const Color editor = AetherColorPrimitives.lightPanel;
-  static const Color tab = AetherColorPrimitives.lightChrome;
-  static const Color tabActive = AetherColorPrimitives.lightPanel;
-  static const Color input = AetherColorPrimitives.lightInput;
-  static const Color elevated = AetherColorPrimitives.lightElevated;
-  static const Color hover = AetherColorPrimitives.lightHover;
-  static const Color active = AetherColorPrimitives.lightActive;
-  static const Color popup = AetherColorPrimitives.lightPanel;
-  static const Color dialog = AetherColorPrimitives.lightPanel;
+/// Soft grey canvas + white panels. Use via [MekanThemeTokens] or
+/// [buildMekanTheme(brightness: Brightness.light)].
+abstract final class MekanLightSurfaces {
+  static const Color canvas = MekanColorPrimitives.lightCanvas;
+  static const Color chrome = MekanColorPrimitives.lightChrome;
+  static const Color sidebar = MekanColorPrimitives.lightSidebar;
+  static const Color panel = MekanColorPrimitives.lightPanel;
+  static const Color editor = MekanColorPrimitives.lightPanel;
+  static const Color tab = MekanColorPrimitives.lightChrome;
+  static const Color tabActive = MekanColorPrimitives.lightPanel;
+  static const Color input = MekanColorPrimitives.lightInput;
+  static const Color elevated = MekanColorPrimitives.lightElevated;
+  static const Color hover = MekanColorPrimitives.lightHover;
+  static const Color active = MekanColorPrimitives.lightActive;
+  static const Color popup = MekanColorPrimitives.lightPanel;
+  static const Color dialog = MekanColorPrimitives.lightPanel;
   static final Color overlay =
-      AetherColorPrimitives.withAlpha(AetherColorPrimitives.lightTextPrimary, 0.40);
-  static const Color tooltip = AetherColorPrimitives.lightTextPrimary;
-  static const Color border = AetherColorPrimitives.lightBorder;
-  static const Color borderStrong = AetherColorPrimitives.lightBorderStrong;
+      MekanColorPrimitives.withAlpha(MekanColorPrimitives.lightTextPrimary, 0.40);
+  static const Color tooltip = MekanColorPrimitives.lightTextPrimary;
+  static const Color border = MekanColorPrimitives.lightBorder;
+  static const Color borderStrong = MekanColorPrimitives.lightBorderStrong;
 }
 
 /// Text colors on workbench surfaces (DARK).
-abstract final class AetherTextColors {
+abstract final class MekanTextColors {
   /// Primary readable text.
-  static const Color primary = AetherColorPrimitives.neutral1000;
+  static const Color primary = MekanColorPrimitives.neutral1000;
 
   /// Secondary / supporting text.
   static final Color secondary =
-      AetherColorPrimitives.withAlpha(AetherColorPrimitives.neutral1000, 0.70);
+      MekanColorPrimitives.withAlpha(MekanColorPrimitives.neutral1000, 0.70);
 
   /// Tertiary / placeholder / dim metadata.
   static final Color tertiary =
-      AetherColorPrimitives.withAlpha(AetherColorPrimitives.neutral1000, 0.45);
+      MekanColorPrimitives.withAlpha(MekanColorPrimitives.neutral1000, 0.45);
 
   /// Disabled.
   static final Color disabled =
-      AetherColorPrimitives.withAlpha(AetherColorPrimitives.neutral1000, 0.28);
+      MekanColorPrimitives.withAlpha(MekanColorPrimitives.neutral1000, 0.28);
 
   /// Accent-colored text (links, active labels).
-  static const Color accent = AetherColorPrimitives.accent400;
+  static const Color accent = MekanColorPrimitives.accent400;
 
   /// Inverse (on light accent fills).
-  static const Color inverse = AetherColorPrimitives.neutral0;
+  static const Color inverse = MekanColorPrimitives.neutral0;
 }
 
 /// Text colors for light theme.
-abstract final class AetherLightTextColors {
-  static const Color primary = AetherColorPrimitives.lightTextPrimary;
-  static const Color secondary = AetherColorPrimitives.lightTextSecondary;
-  static const Color tertiary = AetherColorPrimitives.lightTextTertiary;
-  static const Color disabled = AetherColorPrimitives.lightTextDisabled;
-  static const Color accent = AetherColorPrimitives.accentLight;
-  static const Color inverse = AetherColorPrimitives.neutral1000;
+abstract final class MekanLightTextColors {
+  static const Color primary = MekanColorPrimitives.lightTextPrimary;
+  static const Color secondary = MekanColorPrimitives.lightTextSecondary;
+  static const Color tertiary = MekanColorPrimitives.lightTextTertiary;
+  static const Color disabled = MekanColorPrimitives.lightTextDisabled;
+  static const Color accent = MekanColorPrimitives.accentLight;
+  static const Color inverse = MekanColorPrimitives.neutral1000;
 }
 
 /// Accent usage — intentional emphasis only (DARK).
-abstract final class AetherAccent {
+abstract final class MekanAccent {
   /// Primary accent (focus, active item, agent activity, key action).
-  static const Color primary = AetherColorPrimitives.accent400;
+  static const Color primary = MekanColorPrimitives.accent400;
 
   /// Hover / brighter accent.
-  static const Color hover = AetherColorPrimitives.accent500;
+  static const Color hover = MekanColorPrimitives.accent500;
 
   /// Muted accent fill (selected sidebar item background).
-  static const Color muted = AetherColorPrimitives.accent100;
+  static const Color muted = MekanColorPrimitives.accent100;
 
   /// Soft accent container.
-  static const Color container = AetherColorPrimitives.accent50;
+  static const Color container = MekanColorPrimitives.accent50;
 
   /// On-accent text/icon.
-  static const Color onAccent = AetherColorPrimitives.neutral1000;
+  static const Color onAccent = MekanColorPrimitives.neutral1000;
 }
 
 /// Accent for light theme (plan primary #6558D3).
-abstract final class AetherLightAccent {
-  static const Color primary = AetherColorPrimitives.accentLight;
-  static const Color hover = AetherColorPrimitives.accentLightHover;
-  static const Color muted = AetherColorPrimitives.accentLightMuted;
-  static const Color container = AetherColorPrimitives.accentLightContainer;
-  static const Color onAccent = AetherColorPrimitives.neutral1000;
+abstract final class MekanLightAccent {
+  static const Color primary = MekanColorPrimitives.accentLight;
+  static const Color hover = MekanColorPrimitives.accentLightHover;
+  static const Color muted = MekanColorPrimitives.accentLightMuted;
+  static const Color container = MekanColorPrimitives.accentLightContainer;
+  static const Color onAccent = MekanColorPrimitives.neutral1000;
 }
 
-/// Theme-aware token bundle. Prefer this over static AetherSurfaces when
+/// Theme-aware token bundle. Prefer this over static MekanSurfaces when
 /// the widget must respect the active ThemeData.brightness.
 @immutable
-class AetherThemeTokens extends ThemeExtension<AetherThemeTokens> {
-  const AetherThemeTokens({
+class MekanThemeTokens extends ThemeExtension<MekanThemeTokens> {
+  const MekanThemeTokens({
     required this.canvas,
     required this.chrome,
     required this.sidebar,
@@ -209,70 +209,70 @@ class AetherThemeTokens extends ThemeExtension<AetherThemeTokens> {
   final Color accentMuted;
   final Color onAccent;
 
-  static AetherThemeTokens dark() => AetherThemeTokens(
-        canvas: AetherSurfaces.canvas,
-        chrome: AetherSurfaces.chrome,
-        sidebar: AetherSurfaces.sidebar,
-        panel: AetherSurfaces.panel,
-        editor: AetherSurfaces.editor,
-        tab: AetherSurfaces.tab,
-        tabActive: AetherSurfaces.tabActive,
-        input: AetherSurfaces.input,
-        elevated: AetherSurfaces.elevated,
-        hover: AetherSurfaces.hover,
-        active: AetherSurfaces.active,
-        popup: AetherSurfaces.popup,
-        dialog: AetherSurfaces.dialog,
-        overlay: AetherSurfaces.overlay,
-        tooltip: AetherSurfaces.tooltip,
-        border: AetherColorPrimitives.withAlpha(
-            AetherColorPrimitives.neutral1000, 0.14),
-        textPrimary: AetherTextColors.primary,
-        textSecondary: AetherTextColors.secondary,
-        textTertiary: AetherTextColors.tertiary,
-        textDisabled: AetherTextColors.disabled,
-        accent: AetherAccent.primary,
-        accentHover: AetherAccent.hover,
-        accentMuted: AetherAccent.muted,
-        onAccent: AetherAccent.onAccent,
+  static MekanThemeTokens dark() => MekanThemeTokens(
+        canvas: MekanSurfaces.canvas,
+        chrome: MekanSurfaces.chrome,
+        sidebar: MekanSurfaces.sidebar,
+        panel: MekanSurfaces.panel,
+        editor: MekanSurfaces.editor,
+        tab: MekanSurfaces.tab,
+        tabActive: MekanSurfaces.tabActive,
+        input: MekanSurfaces.input,
+        elevated: MekanSurfaces.elevated,
+        hover: MekanSurfaces.hover,
+        active: MekanSurfaces.active,
+        popup: MekanSurfaces.popup,
+        dialog: MekanSurfaces.dialog,
+        overlay: MekanSurfaces.overlay,
+        tooltip: MekanSurfaces.tooltip,
+        border: MekanColorPrimitives.withAlpha(
+            MekanColorPrimitives.neutral1000, 0.14),
+        textPrimary: MekanTextColors.primary,
+        textSecondary: MekanTextColors.secondary,
+        textTertiary: MekanTextColors.tertiary,
+        textDisabled: MekanTextColors.disabled,
+        accent: MekanAccent.primary,
+        accentHover: MekanAccent.hover,
+        accentMuted: MekanAccent.muted,
+        onAccent: MekanAccent.onAccent,
       );
 
-  static AetherThemeTokens light() => AetherThemeTokens(
-        canvas: AetherLightSurfaces.canvas,
-        chrome: AetherLightSurfaces.chrome,
-        sidebar: AetherLightSurfaces.sidebar,
-        panel: AetherLightSurfaces.panel,
-        editor: AetherLightSurfaces.editor,
-        tab: AetherLightSurfaces.tab,
-        tabActive: AetherLightSurfaces.tabActive,
-        input: AetherLightSurfaces.input,
-        elevated: AetherLightSurfaces.elevated,
-        hover: AetherLightSurfaces.hover,
-        active: AetherLightSurfaces.active,
-        popup: AetherLightSurfaces.popup,
-        dialog: AetherLightSurfaces.dialog,
-        overlay: AetherLightSurfaces.overlay,
-        tooltip: AetherLightSurfaces.tooltip,
-        border: AetherLightSurfaces.border,
-        textPrimary: AetherLightTextColors.primary,
-        textSecondary: AetherLightTextColors.secondary,
-        textTertiary: AetherLightTextColors.tertiary,
-        textDisabled: AetherLightTextColors.disabled,
-        accent: AetherLightAccent.primary,
-        accentHover: AetherLightAccent.hover,
-        accentMuted: AetherLightAccent.muted,
-        onAccent: AetherLightAccent.onAccent,
+  static MekanThemeTokens light() => MekanThemeTokens(
+        canvas: MekanLightSurfaces.canvas,
+        chrome: MekanLightSurfaces.chrome,
+        sidebar: MekanLightSurfaces.sidebar,
+        panel: MekanLightSurfaces.panel,
+        editor: MekanLightSurfaces.editor,
+        tab: MekanLightSurfaces.tab,
+        tabActive: MekanLightSurfaces.tabActive,
+        input: MekanLightSurfaces.input,
+        elevated: MekanLightSurfaces.elevated,
+        hover: MekanLightSurfaces.hover,
+        active: MekanLightSurfaces.active,
+        popup: MekanLightSurfaces.popup,
+        dialog: MekanLightSurfaces.dialog,
+        overlay: MekanLightSurfaces.overlay,
+        tooltip: MekanLightSurfaces.tooltip,
+        border: MekanLightSurfaces.border,
+        textPrimary: MekanLightTextColors.primary,
+        textSecondary: MekanLightTextColors.secondary,
+        textTertiary: MekanLightTextColors.tertiary,
+        textDisabled: MekanLightTextColors.disabled,
+        accent: MekanLightAccent.primary,
+        accentHover: MekanLightAccent.hover,
+        accentMuted: MekanLightAccent.muted,
+        onAccent: MekanLightAccent.onAccent,
       );
 
-  static AetherThemeTokens of(BuildContext context) {
-    return Theme.of(context).extension<AetherThemeTokens>() ??
+  static MekanThemeTokens of(BuildContext context) {
+    return Theme.of(context).extension<MekanThemeTokens>() ??
         (Theme.of(context).brightness == Brightness.light
-            ? AetherThemeTokens.light()
-            : AetherThemeTokens.dark());
+            ? MekanThemeTokens.light()
+            : MekanThemeTokens.dark());
   }
 
   @override
-  AetherThemeTokens copyWith({
+  MekanThemeTokens copyWith({
     Color? canvas,
     Color? chrome,
     Color? sidebar,
@@ -298,7 +298,7 @@ class AetherThemeTokens extends ThemeExtension<AetherThemeTokens> {
     Color? accentMuted,
     Color? onAccent,
   }) {
-    return AetherThemeTokens(
+    return MekanThemeTokens(
       canvas: canvas ?? this.canvas,
       chrome: chrome ?? this.chrome,
       sidebar: sidebar ?? this.sidebar,
@@ -327,9 +327,9 @@ class AetherThemeTokens extends ThemeExtension<AetherThemeTokens> {
   }
 
   @override
-  AetherThemeTokens lerp(ThemeExtension<AetherThemeTokens>? other, double t) {
-    if (other is! AetherThemeTokens) return this;
-    return AetherThemeTokens(
+  MekanThemeTokens lerp(ThemeExtension<MekanThemeTokens>? other, double t) {
+    if (other is! MekanThemeTokens) return this;
+    return MekanThemeTokens(
       canvas: Color.lerp(canvas, other.canvas, t)!,
       chrome: Color.lerp(chrome, other.chrome, t)!,
       sidebar: Color.lerp(sidebar, other.sidebar, t)!,

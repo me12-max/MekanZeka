@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/ui/design/aether_theme.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/ui/design/mekan_theme.dart';
 
 void main() {
   testWidgets('selected interaction uses accent-tinted background',
       (tester) async {
-    late AetherInteractionStyle style;
+    late MekanInteractionStyle style;
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('tr'),
@@ -17,21 +17,21 @@ void main() {
         theme: ThemeData(brightness: Brightness.light),
         home: Builder(
           builder: (context) {
-            style = AetherInteraction.resolveFor(
+            style = MekanInteraction.resolveFor(
               context,
-              AetherInteractionState.selected,
+              MekanInteractionState.selected,
             );
             return const SizedBox();
           },
         ),
       ),
     );
-    expect(style.icon, AetherColorPrimitives.accentLight);
-    expect(style.background, isNot(AetherLightSurfaces.sidebar));
+    expect(style.icon, MekanColorPrimitives.accentLight);
+    expect(style.background, isNot(MekanLightSurfaces.sidebar));
   });
 
   test('legacy resolve remains available without context', () {
-    final style = AetherInteraction.resolve(AetherInteractionState.rest);
-    expect(style.foreground, AetherTextColors.primary);
+    final style = MekanInteraction.resolve(MekanInteractionState.rest);
+    expect(style.foreground, MekanTextColors.primary);
   });
 }

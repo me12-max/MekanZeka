@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/state/list_query.dart';
-import 'package:aetheros_app/state/list_tools.dart';
-import 'package:aetheros_app/state/selection.dart';
-import 'package:aetheros_app/ui/widgets/aether_bulk_bar.dart';
-import 'package:aetheros_app/ui/widgets/aether_list_header.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/state/list_query.dart';
+import 'package:mekanzeka_app/state/list_tools.dart';
+import 'package:mekanzeka_app/state/selection.dart';
+import 'package:mekanzeka_app/ui/widgets/mekan_bulk_bar.dart';
+import 'package:mekanzeka_app/ui/widgets/mekan_list_header.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  group('AetherListHeader', () {
+  group('MekanListHeader', () {
     const filters = [
       ListFilterOption('all', 'Tümü', 4),
       ListFilterOption('failed', 'Hata', 2),
@@ -26,7 +26,7 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         
-        home: Scaffold(body: AetherListHeader(tools: tools, filters: filters)),
+        home: Scaffold(body: MekanListHeader(tools: tools, filters: filters)),
       ));
       return tools;
     }
@@ -89,7 +89,7 @@ void main() {
     });
   });
 
-  group('AetherSelectable + AetherBulkBar', () {
+  group('MekanSelectable + MekanBulkBar', () {
     testWidgets('uzun basma seçer; seçim modunda dokunma kartın eylemini '
         'çalıştırmaz, seçimi değiştirir', (tester) async {
       final sel = SelectionController();
@@ -102,12 +102,12 @@ void main() {
         
         home: Scaffold(
           body: Column(children: [
-            AetherSelectable(
+            MekanSelectable(
               id: 'a',
               selection: sel,
               child: InkWell(onTap: () => taps++, child: const SizedBox(height: 60, child: Text('A'))),
             ),
-            AetherSelectable(
+            MekanSelectable(
               id: 'b',
               selection: sel,
               child: InkWell(onTap: () => taps++, child: const SizedBox(height: 60, child: Text('B'))),
@@ -143,7 +143,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         
         home: Scaffold(
-          bottomNavigationBar: AetherBulkBar(
+          bottomNavigationBar: MekanBulkBar(
             selection: sel,
             visibleIds: const ['a', 'b', 'c'],
             actions: [

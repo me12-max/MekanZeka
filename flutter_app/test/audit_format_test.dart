@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/features/agent/domain/audit_format.dart';
+import 'package:mekanzeka_app/features/agent/domain/audit_format.dart';
 
 void main() {
   test('ToolInvoked çıktı özeti okunur', () {

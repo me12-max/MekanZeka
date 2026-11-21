@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:aetheros_app/commands/chord.dart';
-import 'package:aetheros_app/commands/keymap_controller.dart';
+import 'package:mekanzeka_app/commands/chord.dart';
+import 'package:mekanzeka_app/commands/keymap_controller.dart';
 
 Future<void> settle() async {
   for (var i = 0; i < 3; i++) {

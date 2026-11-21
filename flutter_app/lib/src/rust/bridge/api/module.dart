@@ -39,7 +39,7 @@ Future<ModuleUploadResponse> compileWatToWasm({
 /// Örnek (Dart):
 /// ```dart
 /// final bytes = await File("my_module.wasm").readAsBytes();
-/// final hash = await AetherApi.uploadWasmModule(bytes: bytes);
+/// final hash = await MekanApi.uploadWasmModule(bytes: bytes);
 /// ```
 Future<ModuleUploadResponse> uploadWasmModule({required List<int> bytes}) =>
     RustLib.instance.api.crateBridgeApiModuleUploadWasmModule(bytes: bytes);

@@ -5,7 +5,7 @@
 // ÖNCE (Sprint 4): doğrudan GeminiService ile Gemini'ye bağlanıyordu.
 //
 // SONRA: kullanıcının Ayarlar'da AKTİF ettiği provider'ı kullanır
-// (Anthropic/OpenAI/Gemini/Ollama) — aether.aiChat() üzerinden Rust
+// (Anthropic/OpenAI/Gemini/Ollama) — mekan.aiChat() üzerinden Rust
 // ProviderRouter'a gider. Hangi model yanıt verir, kullanıcının
 // seçimine bağlıdır.
 // ============================================================
@@ -17,7 +17,7 @@ import '../../ai_providers/data/ai_provider_service.dart';
 import '../../ai_providers/presentation/ai_settings_screen.dart';
 import 'agent_screen.dart' show AgentScreen;
 import '../domain/chat_to_agent.dart';
-import '../../../ui/design/aether_theme.dart';
+import '../../../ui/design/mekan_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
 // ── Sohbet mesaj modeli (provider'dan bağımsız) ─────────────
@@ -61,8 +61,8 @@ String buildChatPromptWithHistory({
 }
 
 const _kSystemPrompt =
-    'Sen AetherOS\'un yapay zeka asistanısın. '
-    'AetherOS, WASM tabanlı bir mobil otomasyon runtime platformudur. '
+    'Sen MekanZeka\'un yapay zeka asistanısın. '
+    'MekanZeka, WASM tabanlı bir mobil otomasyon runtime platformudur. '
     'WASM modülleri, WebAssembly Text (WAT) formatı, workflow JSON tanımları, '
     'görev yönetimi ve otomasyon pipeline\'ları konularında uzman yardım sağla. '
     'Yanıtlarını Türkçe ver. Kod örneklerinde WAT veya JSON formatını kullan.';
@@ -191,9 +191,9 @@ class _AiChatScreenState extends State<AiChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AetherThemeTokens.of(context).canvas,
+      backgroundColor: MekanThemeTokens.of(context).canvas,
       appBar: AppBar(
-        backgroundColor: AetherThemeTokens.of(context).canvas,
+        backgroundColor: MekanThemeTokens.of(context).canvas,
         title: Row(children: [
           Text(context.l10n.aiAssistant,
               style: TextStyle()),
@@ -202,8 +202,8 @@ class _AiChatScreenState extends State<AiChatScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
               color: (_activeProviderId == null
-                      ? AetherStatus.warning
-                      : AetherStatus.success)
+                      ? MekanStatus.warning
+                      : MekanStatus.success)
                   .withOpacity(0.15),
               borderRadius: BorderRadius.circular(4),
             ),
@@ -213,8 +213,8 @@ class _AiChatScreenState extends State<AiChatScreen> {
                   : aiProviderById(_activeProviderId!).displayName,
               style: TextStyle(
                   color: _activeProviderId == null
-                      ? AetherStatus.warning
-                      : AetherStatus.success,
+                      ? MekanStatus.warning
+                      : MekanStatus.success,
                   fontSize: 10, fontWeight: FontWeight.bold),
             ),
           ),
@@ -222,12 +222,12 @@ class _AiChatScreenState extends State<AiChatScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.delete_outline,
-                color: AetherAdaptive.tertiary, size: 20),
+                color: MekanAdaptive.tertiary, size: 20),
             onPressed: _messages.isEmpty ? null : _clearChat,
           ),
           IconButton(
             icon: const Icon(Icons.settings_outlined,
-                color: AetherAdaptive.secondary, size: 20),
+                color: MekanAdaptive.secondary, size: 20),
             onPressed: _goToSettings,
           ),
         ],

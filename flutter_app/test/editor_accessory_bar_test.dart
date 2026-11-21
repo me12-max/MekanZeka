@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:re_editor/re_editor.dart' show CodeEditorTapRegion;
 
-import 'package:aetheros_app/commands/mobile_chords.dart';
-import 'package:aetheros_app/editor/editor_actions.dart';
-import 'package:aetheros_app/editor/editor_controller.dart';
-import 'package:aetheros_app/editor/editor_document.dart';
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/ui/shell/editor_accessory_host.dart';
-import 'package:aetheros_app/ui/widgets/editor_accessory_bar.dart';
+import 'package:mekanzeka_app/commands/mobile_chords.dart';
+import 'package:mekanzeka_app/editor/editor_actions.dart';
+import 'package:mekanzeka_app/editor/editor_controller.dart';
+import 'package:mekanzeka_app/editor/editor_document.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/ui/shell/editor_accessory_host.dart';
+import 'package:mekanzeka_app/ui/widgets/editor_accessory_bar.dart';
 
 void main() {
   void wide(WidgetTester tester) {
@@ -28,7 +28,7 @@ void main() {
     wide(tester);
     final inserted = <String>[];
     final actions = <EditorAction>[];
-    await tester.pumpWidget(host(AetherEditorAccessoryBar(
+    await tester.pumpWidget(host(MekanEditorAccessoryBar(
       onInsert: inserted.add,
       onAction: actions.add,
       onChord: (_) {},
@@ -45,7 +45,7 @@ void main() {
       (tester) async {
     wide(tester);
     final chords = <MobileChord>[];
-    await tester.pumpWidget(host(AetherEditorAccessoryBar(
+    await tester.pumpWidget(host(MekanEditorAccessoryBar(
       onInsert: (_) {},
       onAction: (_) {},
       onChord: chords.add,
@@ -67,7 +67,7 @@ void main() {
   testWidgets('aynı değiştiriciye tekrar dokunmak kapatır; Fn grubu ayrıdır',
       (tester) async {
     wide(tester);
-    await tester.pumpWidget(host(AetherEditorAccessoryBar(
+    await tester.pumpWidget(host(MekanEditorAccessoryBar(
       onInsert: (_) {},
       onAction: (_) {},
       onChord: (_) {},
@@ -100,25 +100,25 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         
       home: Scaffold(
-        body: AetherEditorAccessoryHost(
+        body: MekanEditorAccessoryHost(
           resolveController: () => c,
           onRunCommand: cmds.add,
           child: const Center(child: TextField(key: Key('field'))),
         ),
       ),
     ));
-    expect(find.byType(AetherEditorAccessoryBar), findsNothing);
+    expect(find.byType(MekanEditorAccessoryBar), findsNothing);
 
     // Klavye açık ama odak yok → görünmez.
     tester.view.viewInsets = const FakeViewPadding(bottom: 300);
     addTearDown(tester.view.resetViewInsets);
     await tester.pump();
-    expect(find.byType(AetherEditorAccessoryBar), findsNothing);
+    expect(find.byType(MekanEditorAccessoryBar), findsNothing);
 
     // Odak editör alanına gelince görünür.
     await tester.tap(find.byKey(const Key('field')));
     await tester.pump();
-    expect(find.byType(AetherEditorAccessoryBar), findsOneWidget);
+    expect(find.byType(MekanEditorAccessoryBar), findsOneWidget);
 
     // Eylem etkin denetleyiciye, komut kayda gider.
     await tester.tap(find.byIcon(Icons.undo));
@@ -131,7 +131,7 @@ void main() {
     // Klavye kapanınca çubuk gider.
     tester.view.viewInsets = FakeViewPadding.zero;
     await tester.pump();
-    expect(find.byType(AetherEditorAccessoryBar), findsNothing);
+    expect(find.byType(MekanEditorAccessoryBar), findsNothing);
   });
 
   testWidgets('çubuk editörün parçası sayılır: dokunuş odağı düşürmez', (tester) async {
@@ -142,7 +142,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         
       home: Scaffold(
-        body: AetherEditorAccessoryBar(
+        body: MekanEditorAccessoryBar(
           onInsert: (_) {},
           onAction: (_) {},
           onChord: (_) {},

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../state/app_state.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 
-class AetherStatusBar extends StatelessWidget {
-  const AetherStatusBar({
+class MekanStatusBar extends StatelessWidget {
+  const MekanStatusBar({
     super.key,
     required this.state,
     this.height = 24,
@@ -23,12 +23,12 @@ class AetherStatusBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final isLight = Theme.of(context).brightness == Brightness.light;
     final danger =
-        isLight ? AetherLightStatus.danger : AetherStatus.danger;
+        isLight ? MekanLightStatus.danger : MekanStatus.danger;
     final warning =
-        isLight ? AetherLightStatus.warning : AetherStatus.warning;
+        isLight ? MekanLightStatus.warning : MekanStatus.warning;
 
     final git = state.git;
     final problems = state.problems;
@@ -52,15 +52,15 @@ class AetherStatusBar extends StatelessWidget {
       child: Container(
         height: height,
         color: t.chrome,
-        padding: const EdgeInsets.symmetric(horizontal: AetherSpacing.sm),
+        padding: const EdgeInsets.symmetric(horizontal: MekanSpacing.sm),
         child: Row(
           children: [
             if (git.branch != null) ...[
-              Icon(AetherIcons.branch, size: 12, color: t.textSecondary),
+              Icon(MekanIcons.branch, size: 12, color: t.textSecondary),
               const SizedBox(width: 4),
               Text(
                 git.branch!,
-                style: AetherTypography.uiMicro.copyWith(
+                style: MekanTypography.uiMicro.copyWith(
                   color: t.textSecondary,
                 ),
               ),
@@ -68,12 +68,12 @@ class AetherStatusBar extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   '↑${git.ahead} ↓${git.behind}',
-                  style: AetherTypography.uiMicro.copyWith(
+                  style: MekanTypography.uiMicro.copyWith(
                     color: t.textTertiary,
                   ),
                 ),
               ],
-              const SizedBox(width: AetherSpacing.md),
+              const SizedBox(width: MekanSpacing.md),
             ],
             if (problems.errorCount > 0 || problems.warningCount > 0)
               Semantics(
@@ -81,46 +81,46 @@ class AetherStatusBar extends StatelessWidget {
                 child: InkWell(
                   onTap: onProblemsTap,
                   child: Row(children: [
-              Icon(AetherIcons.error, size: 12, color: danger),
+              Icon(MekanIcons.error, size: 12, color: danger),
               const SizedBox(width: 2),
               Text('${problems.errorCount}',
-                  style: AetherTypography.uiMicro
+                  style: MekanTypography.uiMicro
                       .copyWith(color: t.textSecondary)),
               const SizedBox(width: 6),
-              Icon(AetherIcons.warning, size: 12, color: warning),
+              Icon(MekanIcons.warning, size: 12, color: warning),
               const SizedBox(width: 2),
               Text('${problems.warningCount}',
-                  style: AetherTypography.uiMicro
+                  style: MekanTypography.uiMicro
                       .copyWith(color: t.textSecondary)),
                   ]),
                 ),
               ),
             const Spacer(),
             if (lspActive) ...[
-              Icon(AetherIcons.check, size: 12, color: t.accent),
+              Icon(MekanIcons.check, size: 12, color: t.accent),
               const SizedBox(width: 2),
               Text(
                 'LSP',
-                style: AetherTypography.uiMicro.copyWith(color: t.textSecondary),
+                style: MekanTypography.uiMicro.copyWith(color: t.textSecondary),
               ),
-              const SizedBox(width: AetherSpacing.md),
+              const SizedBox(width: MekanSpacing.md),
             ],
             Text(
               'UTF-8',
               style:
-                  AetherTypography.uiMicro.copyWith(color: t.textTertiary),
+                  MekanTypography.uiMicro.copyWith(color: t.textTertiary),
             ),
-            const SizedBox(width: AetherSpacing.md),
+            const SizedBox(width: MekanSpacing.md),
             Text(
               'LF',
               style:
-                  AetherTypography.uiMicro.copyWith(color: t.textTertiary),
+                  MekanTypography.uiMicro.copyWith(color: t.textTertiary),
             ),
-            const SizedBox(width: AetherSpacing.md),
+            const SizedBox(width: MekanSpacing.md),
             Text(
               state.workbench.density,
               style:
-                  AetherTypography.uiMicro.copyWith(color: t.textTertiary),
+                  MekanTypography.uiMicro.copyWith(color: t.textTertiary),
             ),
           ],
         ),

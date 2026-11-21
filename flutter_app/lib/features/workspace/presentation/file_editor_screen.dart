@@ -9,15 +9,15 @@ import '../../../application/service_scope.dart';
 import '../../../core/app_error.dart';
 import '../../../editor/editor_controller.dart';
 import '../../../editor/editor_document.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
-import '../../../ui/design/aether_theme.dart';
-import '../../../ui/widgets/aether_code_editor.dart';
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../src/rust/api/mekanzeka.dart' as rust;
+import '../../../ui/design/mekan_theme.dart';
+import '../../../ui/widgets/mekan_code_editor.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 import '../domain/files_format.dart';
 
 /// Standalone full-screen file editor.
 ///
-/// Uses the same [AetherCodeEditor] surface as the workbench — no parallel
+/// Uses the same [MekanCodeEditor] surface as the workbench — no parallel
 /// TextField path for source content.
 class FileEditorScreen extends StatefulWidget {
   final String path;
@@ -146,7 +146,7 @@ class _FileEditorScreenState extends State<FileEditorScreen> {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(userFacingError(e, context.l10n)),
-          backgroundColor: AetherStatus.danger,
+          backgroundColor: MekanStatus.danger,
         ));
       }
     } finally {
@@ -158,7 +158,7 @@ class _FileEditorScreenState extends State<FileEditorScreen> {
     final choice = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AetherThemeTokens.of(context).panel,
+        backgroundColor: MekanThemeTokens.of(context).panel,
         title: Text(context.l10n.fileChangedTitle),
         content: Text(
           context.l10n.fileChangedBody,
@@ -203,7 +203,7 @@ class _FileEditorScreenState extends State<FileEditorScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(userFacingError(e, context.l10n)),
-          backgroundColor: AetherStatus.danger,
+          backgroundColor: MekanStatus.danger,
         ));
       }
     }
@@ -221,7 +221,7 @@ class _FileEditorScreenState extends State<FileEditorScreen> {
         final discard = await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
-            backgroundColor: AetherThemeTokens.of(context).panel,
+            backgroundColor: MekanThemeTokens.of(context).panel,
             title: Text(context.l10n.unsavedChangeExists),
             content: Text(context.l10n.leavingLosesChanges),
             actions: [
@@ -237,7 +237,7 @@ class _FileEditorScreenState extends State<FileEditorScreen> {
         if (discard == true && context.mounted) Navigator.pop(context);
       },
       child: Scaffold(
-        backgroundColor: AetherThemeTokens.of(context).canvas,
+        backgroundColor: MekanThemeTokens.of(context).canvas,
         appBar: AppBar(
           title: Text(baseName(widget.path), overflow: TextOverflow.ellipsis),
           actions: [
@@ -269,7 +269,7 @@ class _FileEditorScreenState extends State<FileEditorScreen> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : Icon(Icons.save,
-                          color: _dirty ? AetherAccent.primary : null),
+                          color: _dirty ? MekanAccent.primary : null),
                   tooltip: context.l10n.save,
                   onPressed: _dirty && !_saving ? () => _save() : null,
                 ),
@@ -279,16 +279,16 @@ class _FileEditorScreenState extends State<FileEditorScreen> {
         body: _loadError != null
             ? Center(
                 child: Padding(
-                  padding: const EdgeInsets.all(AetherSpacing.xl),
+                  padding: const EdgeInsets.all(MekanSpacing.xl),
                   child: Text(
                     _loadError!,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: AetherAdaptive.secondary),
+                    style: const TextStyle(color: MekanAdaptive.secondary),
                   ),
                 ),
               )
             : editor == null
-                ? const AetherLoadingView()
+                ? const MekanLoadingView()
                 : Column(
                     children: [
                       if (f?.readonly == true)
@@ -297,7 +297,7 @@ class _FileEditorScreenState extends State<FileEditorScreen> {
                           actions: [SizedBox.shrink()],
                         ),
                       Expanded(
-                        child: AetherCodeEditor(
+                        child: MekanCodeEditor(
                           controller: editor,
                           onSave: (_) => _save(),
                           onDirtyChanged: () {
@@ -334,14 +334,14 @@ class _StatusBar extends StatelessWidget {
     final size = formatSize(utf8.encode(content).length);
     return Container(
       width: double.infinity,
-      color: AetherThemeTokens.of(context).panel,
+      color: MekanThemeTokens.of(context).panel,
       padding: const EdgeInsets.symmetric(
-        horizontal: AetherSpacing.lg,
+        horizontal: MekanSpacing.lg,
         vertical: 6,
       ),
       child: Text(
         '$path · $size${dirty ? ' · kaydedilmedi' : ''}',
-        style: const TextStyle(color: AetherAdaptive.tertiary, fontSize: 11),
+        style: const TextStyle(color: MekanAdaptive.tertiary, fontSize: 11),
       ),
     );
   }

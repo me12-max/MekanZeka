@@ -7,7 +7,7 @@ name: 🦀 Rust CI
 #   - cargo fmt --check     (biçim tutarlılığı)
 #   - cargo clippy          (lint, uyarılar hata sayılır)
 #   - cargo test            (varsayılan backend-wasmtime feature ile)
-#   - cargo test -p aetheros-terminal  (terminal crate'i kendi testleri)
+#   - cargo test -p mekanzeka-terminal  (terminal crate'i kendi testleri)
 #   - cargo test (wasmi)    (Android'e GİDEN backend — build_apk.yml bunu
 #                            derliyor ama test etmiyordu)
 #   - cargo audit           (bilinen güvenlik açığı olan bağımlılık taraması)
@@ -87,16 +87,16 @@ jobs:
           toolchain: ${{ env.RUST_VERSION }}
       - uses: Swatinem/rust-cache@v2
       - run: cargo test --all-targets
-      # aetheros-terminal ayrı bir crate: kök `cargo test` onun testlerini
+      # mekanzeka-terminal ayrı bir crate: kök `cargo test` onun testlerini
       # koşmaz (PTY, timeout, session). Ayrı adımda açıkça koşulur.
-      - run: cargo test -p aetheros-terminal
-      - run: cargo test -p aetheros-intent
+      - run: cargo test -p mekanzeka-terminal
+      - run: cargo test -p mekanzeka-intent
 
   # Termux (Linux, FULL: süreç + PTY) davranışı her push/PR'da doğrulanır.
   # İş adı (matrix.name) korunduğu için dal koruma kuralındaki gerekli kontrol
   # adı değişmez.
   terminal-matrix:
-    name: 🖥️ aetheros-terminal (${{ matrix.name }})
+    name: 🖥️ mekanzeka-terminal (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     strategy:
@@ -113,8 +113,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: terminal-${{ matrix.os }}
-      - run: cargo test -p aetheros-terminal --locked
-      - run: cargo clippy -p aetheros-terminal --all-targets --locked -- -D warnings
+      - run: cargo test -p mekanzeka-terminal --locked
+      - run: cargo clippy -p mekanzeka-terminal --all-targets --locked -- -D warnings
 
   # "Desteklenmeyen platform → açık hata" sözleşmesi macOS/Windows'ta (rlimit /
   # Job Object yok) bozulursa burada görünür. Özel (private) depoda macOS
@@ -122,7 +122,7 @@ jobs:
   # Actions → CI → "Run workflow".
   terminal-cross-platform:
     if: github.event_name == 'workflow_dispatch'
-    name: 🖥️ aetheros-terminal (${{ matrix.name }})
+    name: 🖥️ mekanzeka-terminal (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     continue-on-error: true
@@ -141,8 +141,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: terminal-${{ matrix.os }}
-      - run: cargo test -p aetheros-terminal --locked
-      - run: cargo clippy -p aetheros-terminal --all-targets --locked -- -D warnings
+      - run: cargo test -p mekanzeka-terminal --locked
+      - run: cargo clippy -p mekanzeka-terminal --all-targets --locked -- -D warnings
 
   terminal-store-mode:
     name: 📱 terminal CONSTRAINED (Play Store simülasyonu)

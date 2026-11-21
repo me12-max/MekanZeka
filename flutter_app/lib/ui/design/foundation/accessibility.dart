@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 
 import 'motion.dart';
 
-/// AetherOS Foundation — Accessibility Tokens & Preferences
+/// MekanZeka Foundation — Accessibility Tokens & Preferences
 ///
 /// Corporate baseline: state is never communicated by color alone.
 /// Every status, approval, git change, and agent state must also expose
-/// an icon and a textual label (see [AetherAgent.iconOf] / [labelOf]).
+/// an icon and a textual label (see [MekanAgent.iconOf] / [labelOf]).
 ///
-/// Wire [AetherAccessibility] to MediaQuery / user Settings so the
+/// Wire [MekanAccessibility] to MediaQuery / user Settings so the
 /// workbench respects system reduced-motion and contrast preferences.
 @immutable
-class AetherAccessibility {
-  const AetherAccessibility({
+class MekanAccessibility {
+  const MekanAccessibility({
     this.reducedMotion = false,
     this.highContrast = false,
     this.largeText = false,
@@ -42,7 +42,7 @@ class AetherAccessibility {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is AetherAccessibility &&
+      other is MekanAccessibility &&
           reducedMotion == other.reducedMotion &&
           highContrast == other.highContrast &&
           largeText == other.largeText &&
@@ -62,9 +62,9 @@ class AetherAccessibility {
 
   // ─── Resolve from MediaQuery ─────────────────────────────────────────────
 
-  factory AetherAccessibility.of(BuildContext context) {
+  factory MekanAccessibility.of(BuildContext context) {
     final mq = MediaQuery.of(context);
-    return AetherAccessibility(
+    return MekanAccessibility(
       reducedMotion: mq.disableAnimations,
       highContrast: mq.highContrast,
       largeText: mq.textScaler.scale(14) > 16,
@@ -81,9 +81,9 @@ class AetherAccessibility {
       reducedMotion ? Duration.zero : normal;
 
   /// Standard page/panel transition respecting reduced motion.
-  Duration get panelTransition => duration(AetherMotion.sidebarToggle);
+  Duration get panelTransition => duration(MekanMotion.sidebarToggle);
 
-  Duration get dialogTransition => duration(AetherMotion.dialog);
+  Duration get dialogTransition => duration(MekanMotion.dialog);
 
   // ─── Focus ───────────────────────────────────────────────────────────────
 
@@ -110,7 +110,7 @@ class AetherAccessibility {
 
   // ─── Copy ────────────────────────────────────────────────────────────────
 
-  AetherAccessibility copyWith({
+  MekanAccessibility copyWith({
     bool? reducedMotion,
     bool? highContrast,
     bool? largeText,
@@ -118,7 +118,7 @@ class AetherAccessibility {
     bool? accessibleNavigation,
     bool? enforceFocusIndicators,
   }) {
-    return AetherAccessibility(
+    return MekanAccessibility(
       reducedMotion: reducedMotion ?? this.reducedMotion,
       highContrast: highContrast ?? this.highContrast,
       largeText: largeText ?? this.largeText,
@@ -129,27 +129,27 @@ class AetherAccessibility {
     );
   }
 
-  static const AetherAccessibility defaults = AetherAccessibility();
+  static const MekanAccessibility defaults = MekanAccessibility();
 }
 
-/// Inherited access to [AetherAccessibility] down the tree.
-class AetherAccessibilityScope extends InheritedWidget {
-  const AetherAccessibilityScope({
+/// Inherited access to [MekanAccessibility] down the tree.
+class MekanAccessibilityScope extends InheritedWidget {
+  const MekanAccessibilityScope({
     super.key,
     required this.data,
     required super.child,
   });
 
-  final AetherAccessibility data;
+  final MekanAccessibility data;
 
-  static AetherAccessibility of(BuildContext context) {
+  static MekanAccessibility of(BuildContext context) {
     final scope =
-        context.dependOnInheritedWidgetOfExactType<AetherAccessibilityScope>();
-    return scope?.data ?? AetherAccessibility.of(context);
+        context.dependOnInheritedWidgetOfExactType<MekanAccessibilityScope>();
+    return scope?.data ?? MekanAccessibility.of(context);
   }
 
   @override
-  bool updateShouldNotify(AetherAccessibilityScope oldWidget) =>
+  bool updateShouldNotify(MekanAccessibilityScope oldWidget) =>
       data.reducedMotion != oldWidget.data.reducedMotion ||
       data.highContrast != oldWidget.data.highContrast ||
       data.largeText != oldWidget.data.largeText ||

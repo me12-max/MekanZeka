@@ -55,7 +55,7 @@ class EditorCapabilities {
   /// Resolve capabilities for the current form factor.
   ///
   /// [formFactor] may be an [EditorFormFactor] or a name string matching
-  /// `AetherLayoutMode.name` / [EditorFormFactor.name].
+  /// `MekanLayoutMode.name` / [EditorFormFactor.name].
   factory EditorCapabilities.resolve({
     required Object formFactor,
     TargetPlatform? platform,

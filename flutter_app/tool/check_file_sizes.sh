@@ -14,10 +14,10 @@ FAIL=0
 
 baseline_for() {
   case "$1" in
-    lib/ui/widgets/aether_code_editor.dart) echo 820 ;;
+    lib/ui/widgets/mekan_code_editor.dart) echo 820 ;;
     lib/application/services/frb_agent_service.dart) echo 760 ;;
     lib/application/application.dart) echo 630 ;;
-    lib/ui/design/aether_theme.dart) echo 510 ;;
+    lib/ui/design/mekan_theme.dart) echo 510 ;;
     *) echo "" ;;
   esac
 }

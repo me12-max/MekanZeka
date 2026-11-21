@@ -240,7 +240,7 @@ async fn nonexistent_program_reports_the_explained_failure() {
     let t = tool();
     let audit = AuditLog::new(100);
     // Bilinmeyen program → politika "Ask"; onaylı çağrı çalışmayı dener.
-    let res = run(&t, &audit, "aetheros_olmayan_program_xyz --x", true)
+    let res = run(&t, &audit, "mekanzeka_olmayan_program_xyz --x", true)
         .await
         .unwrap();
     assert!(!res.success);

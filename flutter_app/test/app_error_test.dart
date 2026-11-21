@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/core/app_error.dart';
-import 'package:aetheros_app/core/app_log.dart';
-import 'package:aetheros_app/l10n/app_localizations_en.dart';
-import 'package:aetheros_app/l10n/app_localizations_tr.dart';
+import 'package:mekanzeka_app/core/app_error.dart';
+import 'package:mekanzeka_app/core/app_log.dart';
+import 'package:mekanzeka_app/l10n/app_localizations_en.dart';
+import 'package:mekanzeka_app/l10n/app_localizations_tr.dart';
 
 /// `toString()` boş dönen bir hata (genel mesaja düşmeyi sınamak için).
 class _Silent implements Exception {
@@ -18,11 +18,11 @@ void main() {
   final tr = AppLocalizationsTr();
 
   group('userFacingError', () {
-    test('AetherAppException mesajı olduğu gibi döner', () {
-      expect(userFacingError(const AetherNetworkException('Ağ yok')), 'Ağ yok');
-      expect(userFacingError(const AetherValidationException('Geçersiz')),
+    test('MekanAppException mesajı olduğu gibi döner', () {
+      expect(userFacingError(const MekanNetworkException('Ağ yok')), 'Ağ yok');
+      expect(userFacingError(const MekanValidationException('Geçersiz')),
           'Geçersiz');
-      expect(userFacingError(const AetherBackendException('Sunucu')), 'Sunucu');
+      expect(userFacingError(const MekanBackendException('Sunucu')), 'Sunucu');
     });
 
     test('zaman aşımı: yedek metin ve iki dil', () {

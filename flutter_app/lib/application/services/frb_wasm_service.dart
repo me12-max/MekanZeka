@@ -1,17 +1,17 @@
-import '../../api/aetheros_api.dart';
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../api/mekanzeka_api.dart';
+import '../../src/rust/api/mekanzeka.dart' as rust;
 import 'wasm_service.dart';
 
-/// Production [WasmService] via [AetherApi] → FRB → Rust runtime.
+/// Production [WasmService] via [MekanApi] → FRB → Rust runtime.
 class FrbWasmService implements WasmService {
   @override
   Future<rust.ModuleUploadResponse> upload({required List<int> bytes}) {
-    return AetherApi.uploadWasmModule(bytes: bytes);
+    return MekanApi.uploadWasmModule(bytes: bytes);
   }
 
   @override
   Future<bool> exists(String hashHex) {
-    return AetherApi.checkModuleExists(hashHex);
+    return MekanApi.checkModuleExists(hashHex);
   }
 
   @override
@@ -21,7 +21,7 @@ class FrbWasmService implements WasmService {
     required String entrypoint,
     int timeoutMs = 30000,
   }) {
-    return AetherApi.compileWatToWasm(
+    return MekanApi.compileWatToWasm(
       name: name,
       watSource: watSource,
       entrypoint: entrypoint,
@@ -36,7 +36,7 @@ class FrbWasmService implements WasmService {
     required String entrypoint,
     int timeoutMs = 30000,
   }) {
-    return AetherApi.registerAgentScript(
+    return MekanApi.registerAgentScript(
       name: name,
       wasmModuleHashHex: hashHex,
       entrypoint: entrypoint,
@@ -45,7 +45,7 @@ class FrbWasmService implements WasmService {
   }
 
   @override
-  Future<List<String>> listAgentScripts() => AetherApi.listAgentScripts();
+  Future<List<String>> listAgentScripts() => MekanApi.listAgentScripts();
 
   @override
   void dispose() {}

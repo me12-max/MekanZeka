@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/core/agent_capabilities.dart';
+import 'package:mekanzeka_app/core/agent_capabilities.dart';
 
 void main() {
   test('catalog ids are unique and match the Rust names', () {

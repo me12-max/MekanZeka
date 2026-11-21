@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/application/services/agent_audit_format.dart';
-import 'package:aetheros_app/core/agent_context.dart';
-import 'package:aetheros_app/state/agent_state.dart';
+import 'package:mekanzeka_app/application/services/agent_audit_format.dart';
+import 'package:mekanzeka_app/core/agent_context.dart';
+import 'package:mekanzeka_app/state/agent_state.dart';
 
 AgentMessageState _m(String id, String role, String content) =>
     AgentMessageState(id: id, role: role, content: content);

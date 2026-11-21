@@ -33,11 +33,11 @@ pub struct HttpTransport {
 
 /// Node-to-node çağrılara eklenecek paylaşımlı sır. Ayarlanmamışsa
 /// (dev/tek-node ortamlar) header hiç eklenmez ve karşı taraf
-/// AETHEROS_CLUSTER_TOKEN'ı da ayarlamamışsa istek reddedilmeden geçer;
+/// MEKANZEKA_CLUSTER_TOKEN'ı da ayarlamamışsa istek reddedilmeden geçer;
 /// üretimde her iki tarafta da aynı değerin ayarlanması ZORUNLUDUR,
 /// aksi halde /remote/command tamamen açık kalır.
 fn cluster_token_header() -> Option<String> {
-    std::env::var("AETHEROS_CLUSTER_TOKEN")
+    std::env::var("MEKANZEKA_CLUSTER_TOKEN")
         .ok()
         .filter(|s| !s.is_empty())
 }

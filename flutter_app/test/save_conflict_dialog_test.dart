@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/editor/editor_document.dart';
-import 'package:aetheros_app/l10n/app_localizations.dart';
-import 'package:aetheros_app/ui/overlays/save_conflict_dialog.dart';
+import 'package:mekanzeka_app/editor/editor_document.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
+import 'package:mekanzeka_app/ui/overlays/save_conflict_dialog.dart';
 
 const _conflict = SaveConflict(
   path: 'src/r.txt',

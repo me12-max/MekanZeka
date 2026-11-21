@@ -70,7 +70,7 @@ pub struct MobileRuntime {
     pub workspace_dir: String,
     /// `workspace_dir` üzerinde açılmış güvenli dosya katmanı. Açılamazsa None:
     /// agent'lar workspace aracı almadan çalışır (terminal etkilenmez).
-    pub workspace: Option<Arc<aetheros_workspace::Workspace>>,
+    pub workspace: Option<Arc<mekanzeka_workspace::Workspace>>,
     /// Agent execution kaydı (in-memory, Faz-2'de persist)
     pub agent_registry: AgentRegistry,
     /// Workflow execution kaydı (in-memory, Faz-2'de persist)
@@ -147,7 +147,7 @@ pub fn init_mobile_runtime(db_path: String, worker_count: usize) -> Result<(), S
     let module_store = runtime.module_store();
 
     // ── Modules dizini ───────────────────────────────────
-    // db_path = {docDir}/aetheros.db → modules_dir = {docDir}/modules/
+    // db_path = {docDir}/mekanzeka.db → modules_dir = {docDir}/modules/
     let modules_dir = {
         let p = std::path::Path::new(&db_path);
         let parent = p.parent().unwrap_or(std::path::Path::new("."));
@@ -165,7 +165,7 @@ pub fn init_mobile_runtime(db_path: String, worker_count: usize) -> Result<(), S
     std::fs::create_dir_all(&workspace_dir)
         .map_err(|e| format!("Workspace dizini oluşturulamadı: {e}"))?;
 
-    let workspace = match aetheros_workspace::Workspace::open(&workspace_dir) {
+    let workspace = match mekanzeka_workspace::Workspace::open(&workspace_dir) {
         Ok(w) => Some(Arc::new(w)),
         Err(e) => {
             tracing::warn!(error = %e, "Workspace açılamadı — workspace araçları devre dışı");
@@ -226,11 +226,11 @@ pub fn init_mobile_runtime(db_path: String, worker_count: usize) -> Result<(), S
     // ── Runtime arka planda ──────────────────────────────
     tokio.spawn(async move {
         if let Err(e) = runtime.start().await {
-            tracing::error!(error = ?e, "AetherOS runtime durdu");
+            tracing::error!(error = ?e, "MekanZeka runtime durdu");
         }
     });
 
-    info!(workers = worker_count, modules_dir = %modules_dir, "AetherOS mobile runtime başlatıldı");
+    info!(workers = worker_count, modules_dir = %modules_dir, "MekanZeka mobile runtime başlatıldı");
 
     // V10 B3: onay + denetim izi artık kalıcı (sled). Önceki oturumdan
     // kalan bekleyen onaylar geri yüklenir; süresi dolanlar temizlenir.

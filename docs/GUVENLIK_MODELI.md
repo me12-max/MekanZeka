@@ -54,7 +54,7 @@ Model/Kullanıcı isteği
 [5] invoke          — çalıştırma ÖNCESİ yeniden doğrulama (onay beklerken dünya değişmiş olabilir)
    │
    ▼
-[6] Kaynak limitleri + ortam temizliği                         (aetheros-terminal)
+[6] Kaynak limitleri + ortam temizliği                         (mekanzeka-terminal)
    │
    ▼
 [7] Denetim zinciri — karar + sonuç, hash zincirli             (logging::audit)
@@ -83,7 +83,7 @@ Ayrıntı: `docs/TERMINAL.md`. Güvenlik açısından özet:
 | **Yol hapsi** | Yol-benzeri her argüman çalışma alanı köküne çözülür; dışına çıkan (`/etc`, `../x`, dışarı işaret eden symlink, kırık symlink, `~`) reddedilir. |
 | **Oturum dizini (`cd`)** | Kalıcı shell'de göreli yollar oturumun **gerçek** dizinine göre çözülür. `cd` hedefini ana makine çözer ve kabuğa **mutlak yol** olarak gönderir (CDPATH/HOME/`cd -` etkisizleşir); sonra `pwd -P` ile doğrulanır; doğrulanamazsa dizin "belirsiz" olur ve yeni bir `cd`'ye kadar komut reddedilir. |
 | **Ortam** | Alt sürece yalnız `PATH HOME LANG TMPDIR TERM` geçer; `*_API_KEY` vb. temizlenir (aksi halde `env` ile sızar). `HOME` çalışma alanıdır. |
-| **Kaynak limitleri** | Oturum/PTY kabulü, çıktı, süre; Linux/Android'de CPU ve adres alanı (`prlimit`). Ayrıntı ve `AETHEROS_TERMINAL_LIMITS` için `docs/TERMINAL.md`. |
+| **Kaynak limitleri** | Oturum/PTY kabulü, çıktı, süre; Linux/Android'de CPU ve adres alanı (`prlimit`). Ayrıntı ve `MEKANZEKA_TERMINAL_LIMITS` için `docs/TERMINAL.md`. |
 
 **Önemli sınır:** `CommandPolicy` bir kara liste + onay kapısıdır; **OS sandbox değildir**. Bir program `Ask` ile
 onaylandıktan sonra kendi başına çalışma alanı dışını açabilir (yapılandırma dosyası, ağ). Gerçek hapis için
@@ -93,7 +93,7 @@ Landlock/namespace/Job Object gerekir (§8).
 
 ## 4. Dosya sistemi (agent'ın dosya araçları)
 
-`aetheros-workspace` (`workspace_core`): her değiştiren işlem önce `path_guard` ile doğrulanır (köke hapis,
+`mekanzeka-workspace` (`workspace_core`): her değiştiren işlem önce `path_guard` ile doğrulanır (köke hapis,
 `.git` koruması), sonra **Unix'te fd-göreli** uygulanır (`securefs`):
 
 - kök bir kez `dirfd` olarak açılır; her bileşen `openat(O_DIRECTORY|O_NOFOLLOW)` ile ilerlenir (symlink → `ELOOP` → ret);
@@ -200,8 +200,8 @@ bozuk dosya **tamamen** reddedilsin (kısmi uygulama yok).
 cargo test && cargo clippy --all-targets -- -D warnings
 cargo test --lib security_invariants     # değişmez/rastgele güvenlik testleri
 cargo test --lib github                  # sahte sunucu + araç uçtan uca
-cargo test -p aetheros-workspace         # securefs / TOCTOU
-cargo test -p aetheros-terminal
+cargo test -p mekanzeka-workspace         # securefs / TOCTOU
+cargo test -p mekanzeka-terminal
 cargo deny check                          # ağ gerekir (advisory DB)
 ```
 

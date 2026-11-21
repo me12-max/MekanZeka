@@ -1,21 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/navigation/navigation_item.dart';
-import 'package:aetheros_app/navigation/navigation_state.dart';
-import 'package:aetheros_app/ui/design/foundation/icons.dart';
+import 'package:mekanzeka_app/navigation/navigation_item.dart';
+import 'package:mekanzeka_app/navigation/navigation_state.dart';
+import 'package:mekanzeka_app/ui/design/foundation/icons.dart';
 
 void main() {
   final items = [
     const NavigationItem(
       id: BuiltInActivities.explorer,
       title: 'Explorer',
-      icon: AetherIcons.files,
+      icon: MekanIcons.files,
       order: 10,
     ),
     const NavigationItem(
       id: BuiltInActivities.search,
       title: 'Search',
-      icon: AetherIcons.search,
+      icon: MekanIcons.search,
       order: 20,
     ),
   ];

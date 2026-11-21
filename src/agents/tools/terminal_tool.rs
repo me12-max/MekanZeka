@@ -1,12 +1,12 @@
 // ============================================================
 // src/agents/terminal_tool.rs
 //
-// V10 Faz 1 + aetheros-terminal 0.8.4 uyumu:
+// V10 Faz 1 + mekanzeka-terminal 0.8.4 uyumu:
 // Create/Execute/Remove bir-shot akışı 0.8 ile aynı kalır.
 // OpenShell / RunUntilIdle: desktop-only API (shell_open / shell_run / shell_close).
 // AgentTool::invoke hâlâ one-shot Execute (shell meta yok).
 //
-// V10 Faz 1: aetheros-terminal crate'ini, mevcut guarded AgentTool
+// V10 Faz 1: mekanzeka-terminal crate'ini, mevcut guarded AgentTool
 // hattına (Governor → Approval → Audit) bağlayan adaptör.
 //
 // TASARIM İLKESİ ("elmas"): terminal, sistemin şimdiye dek gördüğü en
@@ -41,12 +41,12 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use aetheros_terminal::{
+use async_trait::async_trait;
+use mekanzeka_terminal::{
     AdaptiveBackend, AgentTerminalTool, CommandBuilder, Environment, ExecutionMode, SessionId,
     TerminalCapabilities, TerminalSessionManager, TerminalSurface, TerminalToolRequest,
     TerminalToolResponse,
 };
-use async_trait::async_trait;
 
 use crate::agents::capabilities::AgentCapability;
 use crate::agents::tools::git_builtin::GitBuiltin;
@@ -62,13 +62,13 @@ const ENV_ALLOWLIST: &[&str] = &["PATH", "HOME", "LANG", "TMPDIR", "TERM"];
 
 /// Platforma uygun yürütme arka ucu: masaüstü/Termux'ta gerçek süreç, iOS ve
 /// Android mağaza sürümünde süreçsiz yerleşik komutlar (`git` dahil).
-/// `AETHEROS_TERMINAL_MODE=process|embedded` ile zorlanabilir.
+/// `MEKANZEKA_TERMINAL_MODE=process|embedded` ile zorlanabilir.
 pub(crate) fn build_backend() -> AdaptiveBackend {
     build_backend_with_mode(detect_mode())
 }
 
 /// Üretimde ortam/platform kararı; testlerde ortam değişkeninden BAĞIMSIZ olarak
-/// `Process` (gerçek programlara dayanan testler `AETHEROS_TERMINAL_MODE`
+/// `Process` (gerçek programlara dayanan testler `MEKANZEKA_TERMINAL_MODE`
 /// ayarından etkilenmesin). Yerleşik kip testleri kipi açıkça verir.
 fn detect_mode() -> ExecutionMode {
     #[cfg(test)]
@@ -113,8 +113,8 @@ impl LimitClass {
 
 /// `TerminalError` → sınır sınıfı. BİLEREK joker (`_`) YOK: crate'e yeni bir hata
 /// varyantı eklenirse burası DERLENMEZ ve sınıflandırma kararı zorunlu olur.
-pub(crate) fn limit_class(e: &aetheros_terminal::TerminalError) -> Option<LimitClass> {
-    use aetheros_terminal::TerminalError as E;
+pub(crate) fn limit_class(e: &mekanzeka_terminal::TerminalError) -> Option<LimitClass> {
+    use mekanzeka_terminal::TerminalError as E;
     match e {
         E::Timeout(_) => Some(LimitClass::Timeout),
         E::OutputLimitExceeded(_) => Some(LimitClass::Output),
@@ -150,7 +150,7 @@ pub struct TerminalAgentTool {
     /// Komutların çalışma dizini + HOME'u. None → süreç cwd'si (eski
     /// davranış; Android'de "/" ve salt-okunur olduğundan işe yaramaz).
     workspace: Option<PathBuf>,
-    /// Politika dosyasından (`AETHEROS_TERMINAL_LIMITS`) gelen kaynak limitleri.
+    /// Politika dosyasından (`MEKANZEKA_TERMINAL_LIMITS`) gelen kaynak limitleri.
     limits: TerminalLimits,
     /// Kalıcı shell oturumlarının DOĞRULANMIŞ şimdiki dizini (kanonik, kök içinde).
     /// `None` değer = dizin belirsiz (doğrulanamadı): yalnız `cd` kabul edilir.
@@ -878,7 +878,7 @@ mod tests {
     #[cfg(unix)]
     #[tokio::test]
     async fn commands_run_inside_the_workspace_with_home_pointing_there() {
-        let ws = std::env::temp_dir().join(format!("aetheros_ws_{}", uuid::Uuid::new_v4()));
+        let ws = std::env::temp_dir().join(format!("mekanzeka_ws_{}", uuid::Uuid::new_v4()));
         let tool = TerminalAgentTool::with_workspace(ws.clone());
         assert!(ws.is_dir(), "workspace oluşturulmalı");
 
@@ -911,7 +911,7 @@ mod tests {
     async fn secrets_in_environment_are_not_leaked_to_child() {
         // SAFETY: test sürecinde tek başına ayarlanan, benzersiz isimli değişken.
         unsafe {
-            std::env::set_var("AETHEROS_TEST_SECRET_API_KEY", "super-secret-value");
+            std::env::set_var("MEKANZEKA_TEST_SECRET_API_KEY", "super-secret-value");
         }
 
         let tool = TerminalAgentTool::new();
@@ -922,13 +922,13 @@ mod tests {
             !out.contains("super-secret-value"),
             "ortam sırrı çocuk sürece sızdı: {out}"
         );
-        assert!(!out.contains("AETHEROS_TEST_SECRET_API_KEY"));
+        assert!(!out.contains("MEKANZEKA_TEST_SECRET_API_KEY"));
     }
 
     #[cfg(unix)]
     #[tokio::test]
     async fn paths_outside_the_workspace_are_denied_and_never_run() {
-        let ws = std::env::temp_dir().join(format!("aetheros_ws_{}", uuid::Uuid::new_v4()));
+        let ws = std::env::temp_dir().join(format!("mekanzeka_ws_{}", uuid::Uuid::new_v4()));
         let tool = TerminalAgentTool::with_workspace(ws.clone());
         let a = |x: &[&str]| x.iter().map(|s| s.to_string()).collect::<Vec<_>>();
 

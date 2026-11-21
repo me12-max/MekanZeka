@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:aetheros_app/features/ai_providers/data/ai_model_catalog.dart';
+import 'package:mekanzeka_app/features/ai_providers/data/ai_model_catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

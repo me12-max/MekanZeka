@@ -10,8 +10,8 @@
 import '../../../state/bulk.dart';
 import '../../../state/list_query.dart';
 import '../../../state/list_tools.dart';
-import '../../../ui/widgets/aether_bulk_bar.dart';
-import '../../../ui/widgets/aether_list_header.dart';
+import '../../../ui/widgets/mekan_bulk_bar.dart';
+import '../../../ui/widgets/mekan_list_header.dart';
 import '../../../ui/widgets/load_error_banner.dart';
 import 'dart:convert';
 import '../../../core/lifecycle_poller.dart';
@@ -20,11 +20,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../application/service_scope.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
-import '../../../ui/design/aether_theme.dart';
+import '../../../src/rust/api/mekanzeka.dart' as rust;
+import '../../../ui/design/mekan_theme.dart';
 
 import '../../../core/app_log.dart';
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 import '../../../l10n/app_localizations.dart';
 
 part 'workflow_builder.dart';
@@ -131,7 +131,7 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
     final steps = _stepsCache[wf.workflowId];
     if (steps == null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.stepsCacheMissing),
-        backgroundColor: Theme.of(context).brightness == Brightness.light ? AetherLightStatus.danger : AetherStatus.danger,
+        backgroundColor: Theme.of(context).brightness == Brightness.light ? MekanLightStatus.danger : MekanStatus.danger,
       ));
       return;
     }
@@ -141,14 +141,14 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
       await _persistStepCache(resp.workflowId, steps);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.workflowRestarted),
-        backgroundColor: AetherStatus.warning,
+        backgroundColor: MekanStatus.warning,
       ));
       _load();
     } catch (e, st) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(context.l10n.restartFailed(reportError(e, st, where: 'Workflow yeniden başlatma', l10n: context.l10n))),
-        backgroundColor: Theme.of(context).brightness == Brightness.light ? AetherLightStatus.danger : AetherStatus.danger,
+        backgroundColor: Theme.of(context).brightness == Brightness.light ? MekanLightStatus.danger : MekanStatus.danger,
       ));
     }
   }
@@ -157,7 +157,7 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AetherThemeTokens.of(context).panel,
+      backgroundColor: MekanThemeTokens.of(context).panel,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -189,7 +189,7 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AetherListHeader(
+            MekanListHeader(
               tools: _tools,
               searchHint: 'Workflow ara (ad, ID, durum)',
               filters: [
@@ -203,7 +203,7 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
             ),
             Expanded(
               child: items.isEmpty
-                  ? AetherEmptyView(
+                  ? MekanEmptyView(
                       icon: Icons.search_off,
                       message: context.l10n.noWorkflowMatchesFilter,
                       actionLabel: context.l10n.clearFilter,
@@ -212,7 +212,7 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
                   : ListView.builder(
                       padding: const EdgeInsets.fromLTRB(12, 8, 12, 100),
                       itemCount: items.length,
-                      itemBuilder: (_, i) => AetherSelectable(
+                      itemBuilder: (_, i) => MekanSelectable(
                         id: items[i].workflowId,
                         selection: _tools.selection,
                         child: _WorkflowCard(
@@ -223,7 +223,7 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
                       ),
                     ),
             ),
-            AetherBulkBar(
+            MekanBulkBar(
               selection: _tools.selection,
               visibleIds: [for (final w in items) w.workflowId],
               actions: _bulkActions(),
@@ -238,14 +238,14 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      backgroundColor: AetherThemeTokens.of(context).canvas,
+      backgroundColor: MekanThemeTokens.of(context).canvas,
       appBar: widget.embedded ? null : AppBar(
         backgroundColor: Colors.transparent,
         title: Text(context.l10n.workflowManagement,
             style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: AetherAdaptive.secondary),
+            icon: const Icon(Icons.refresh, color: MekanAdaptive.secondary),
             onPressed: _load,
           ),
         ],
@@ -256,7 +256,7 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
             ? const SizedBox.shrink()
             : FloatingActionButton.extended(
                 onPressed: _showBuilder,
-                backgroundColor: AetherStatus.warning,
+                backgroundColor: MekanStatus.warning,
                 icon: const Icon(Icons.account_tree),
                 label: Text(context.l10n.newWorkflow, style: TextStyle()),
               ),
@@ -266,9 +266,9 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
           LoadErrorBannerView(banner: _loadError),
           Expanded(
             child: _loading
-          ? const AetherLoadingView()
+          ? const MekanLoadingView()
           : _workflows.isEmpty
-              ? AetherEmptyView(
+              ? MekanEmptyView(
                   icon: Icons.account_tree_outlined,
                   message:
                       context.l10n.workflowEmpty,
@@ -286,7 +286,7 @@ class _WorkflowScreenState extends State<WorkflowScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AetherThemeTokens.of(context).panel,
+      backgroundColor: MekanThemeTokens.of(context).panel,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),

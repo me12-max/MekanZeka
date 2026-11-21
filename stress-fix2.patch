@@ -1,0 +1,86 @@
+--- a/scripts/stress_test_final.sh
++++ b/scripts/stress_test_final.sh
+@@ -54,13 +54,17 @@
+ 
+ # Gerçek minimal WASM: export "run" → () -> ()
+ # Bu modül execution testlerinde Completed beklenmesini sağlar.
+-WASM_HEX="0061736d01000000010601600000030201000707010372756e00000a040102000b"
++WASM_HEX="0061736d01000000010401600000030201000707010372756e00000a040102000b"
+ # Bilinçli olarak export/fonksiyon içermeyen modül: execution → Failed beklenir.
+ EMPTY_WASM_HEX="0061736d01000000"
+ 
+ # ── Renkler ───────────────────────────────────────────────────
+ # Taşınabilir milisaniye timestamp
+ ms_now() {
++  # GNU date (Linux/Termux): milisaniye çözünürlük. BSD/macOS'ta %3N düz metin
++  # döner → regex tutmaz → python3'e düşer. Son çare saniye (kaba) çözünürlüktür.
++  local t; t=$(date +%s%3N 2>/dev/null || true)
++  if [[ "$t" =~ ^[0-9]{13,}$ ]]; then echo "$t"; return; fi
+   python3 -c "import time; print(int(time.time()*1000))" 2>/dev/null \
+     || echo $(( $(date +%s) * 1000 ))
+ }
+@@ -552,28 +556,37 @@
+ done
+ 
+ info "${#cancel_ids[@]} task submit edildi, iptal ediliyor..."
+-cancelled_ok=0; cancel_fail=0
++cancelled_ok=0; already_done=0; cancel_fail=0
++declare -A cancel_code=()
+ 
+ for tid in "${cancel_ids[@]}"; do
+   c=$(http_code POST "/tasks/${tid}/cancel")
+-  if [[ "$c" == "200" ]]; then (( cancelled_ok += 1 )); else (( cancel_fail += 1 )); fi
++  cancel_code[$tid]="$c"
++  case "$c" in
++    200) (( cancelled_ok += 1 )) ;;
++    409) (( already_done += 1 )) ;;   # görev iptalden önce bitti (yarış) — geçerli
++    *)   (( cancel_fail += 1 )) ;;
++  esac
+ done
+ 
+-pass "İptal: ${cancelled_ok}/${#cancel_ids[@]} başarılı"
+-[[ $cancel_fail -gt 0 ]] && fail "İptal başarısız: ${cancel_fail} task"
++pass "İptal: ${cancelled_ok} iptal edildi, ${already_done} zaten bitmişti (toplam ${#cancel_ids[@]})"
++[[ $cancel_fail -gt 0 ]] && fail "İptal beklenmeyen yanıt: ${cancel_fail} task (200/409 dışı)"
+ 
+ sleep 0.3
+ info "State doğrulaması..."
+-cancel_state_ok=0
++cancel_state_ok=0; cancel_state_bad=0
+ for tid in "${cancel_ids[@]}"; do
+   s=$(http_body GET "/tasks/${tid}" | jq -r '.state // "?"')
+-  [[ "$s" == "Cancelled" ]] && (( cancel_state_ok += 1 ))
++  case "${cancel_code[$tid]}" in
++    200) [[ "$s" == "Cancelled" ]] && (( cancel_state_ok += 1 )) || (( cancel_state_bad += 1 )) ;;
++    409) [[ "$s" == "Completed" || "$s" == "Failed" ]] && (( cancel_state_ok += 1 )) || (( cancel_state_bad += 1 )) ;;
++  esac
+ done
+ 
+-if (( cancel_state_ok == ${#cancel_ids[@]} )); then
+-  pass "Persistence: ${cancel_state_ok}/${#cancel_ids[@]} task state=Cancelled"
++if (( cancel_state_bad == 0 && cancel_fail == 0 )); then
++  pass "Persistence: ${cancel_state_ok}/${#cancel_ids[@]} task beklenen terminal durumda"
+ else
+-  fail "Persistence: sadece ${cancel_state_ok}/${#cancel_ids[@]} task state=Cancelled"
++  fail "Persistence: ${cancel_state_bad} task beklenmeyen durumda"
+ fi
+ 
+ # =============================================================
+@@ -746,7 +759,7 @@
+     curl -s -X POST "${BASE_URL}/auth/token" \
+       -H 'Content-Type: application/json' \
+       -d "{\"admin_key\":\"${AETHEROS_ADMIN_KEY}\",\"subject\":\"final-audit-${role}\",\"role\":\"${role}\"}" \
+-      2>/dev/null | jq -r '.token // empty'
++      2>/dev/null | jq -r '.access_token // .token // empty'
+   }
+   VIEWER_TOKEN=$(mint_role_token viewer)
+   OPERATOR_TOKEN=$(mint_role_token operator)
+@@ -944,7 +957,7 @@
+ [[ -n "$API_KEY" ]] && WS_URL="${WS_URL}?api_key=${API_KEY}"
+ 
+ if ! command -v websocat &>/dev/null; then
+-  fail "WebSocket testi: websocat kurulu değil"
++  warn "WebSocket testi atlandı: websocat kurulu değil"
+   info "  Kurmak için: cargo install websocat"
+ else
+ 

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/state/git_state.dart';
+import 'package:mekanzeka_app/state/git_state.dart';
 
 void main() {
   test('GitState counts by status', () {

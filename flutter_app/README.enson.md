@@ -1,4 +1,4 @@
-# AetherOS Editor Patch — Mobil + Desktop
+# MekanZeka Editor Patch — Mobil + Desktop
 
 Bu paket, kod editörünün **tek yüzey** migrasyonunu içerir.
 
@@ -8,9 +8,9 @@ Proje kökünde (`flutter_app/`) dosyaları aynı göreli yollara kopyalayın:
 
 ```bash
 # Örnek
-cp -R aetheros_editor_patch/lib/*   path/to/flutter_app/lib/
-cp -R aetheros_editor_patch/test/*  path/to/flutter_app/test/
-cp -R aetheros_editor_patch/docs/*  path/to/flutter_app/docs/
+cp -R mekanzeka_editor_patch/lib/*   path/to/flutter_app/lib/
+cp -R mekanzeka_editor_patch/test/*  path/to/flutter_app/test/
+cp -R mekanzeka_editor_patch/docs/*  path/to/flutter_app/docs/
 ```
 
 **Yeni dosya:** `lib/editor/editor_capabilities.dart`  
@@ -21,12 +21,12 @@ Diğerleri mevcut dosyaların üzerine yazılır.
 | Dosya | Ne yaptı |
 |-------|----------|
 | `lib/editor/editor_capabilities.dart` | **Yeni** — platform/layout capability matrisi |
-| `lib/ui/widgets/aether_code_editor.dart` | Capability entegrasyonu, mobil IME güvenliği |
-| `lib/ui/widgets/aether_code_editor_find.dart` | Dokunmatik hedef boyutları |
+| `lib/ui/widgets/mekan_code_editor.dart` | Capability entegrasyonu, mobil IME güvenliği |
+| `lib/ui/widgets/mekan_code_editor_find.dart` | Dokunmatik hedef boyutları |
 | `lib/ui/shell/editor_area.dart` | Preferences → editor |
 | `lib/state/editor_state.dart` | `EditorPreferences` + persist |
-| `lib/features/.../file_editor_screen.dart` | TextField → AetherCodeEditor |
-| `lib/features/.../script_editor_screen.dart` | TextField → AetherCodeEditor |
+| `lib/features/.../file_editor_screen.dart` | TextField → MekanCodeEditor |
+| `lib/features/.../script_editor_screen.dart` | TextField → MekanCodeEditor |
 | `lib/ui/views/settings/settings_view.dart` | Editör toggle’ları |
 | `lib/commands/built_in_commands.dart` | toggleWordWrap / toggleLineNumbers / reset |
 | `lib/commands/keybinding.dart` | Alt+Z |
@@ -60,7 +60,7 @@ flutter run   # cihaz veya emülatör
 - [ ] Command palette: “Toggle Word Wrap”, “Toggle Line Numbers”
 
 **Ortak**
-- [ ] Workbench’te dosya aç → AetherCodeEditor
+- [ ] Workbench’te dosya aç → MekanCodeEditor
 - [ ] FileEditorScreen (standalone) aynı yüzey
 - [ ] ScriptEditorScreen WAT/JSON aynı yüzey
 - [ ] Ayarlar → Editör → toggle + “Platform varsayılanlarına dön”

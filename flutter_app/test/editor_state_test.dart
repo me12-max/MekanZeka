@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/state/editor_state.dart';
+import 'package:mekanzeka_app/state/editor_state.dart';
 
 void main() {
   test('openFile activates existing tab', () {

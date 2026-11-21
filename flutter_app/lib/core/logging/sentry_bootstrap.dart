@@ -16,7 +16,7 @@ const String kSentryEnvironment = String.fromEnvironment(
   defaultValue: '',
 );
 
-/// Optional release name, e.g. `aetheros@1.2.3+45`.
+/// Optional release name, e.g. `mekanzeka@1.2.3+45`.
 const String kSentryRelease = String.fromEnvironment(
   'SENTRY_RELEASE',
   defaultValue: '',

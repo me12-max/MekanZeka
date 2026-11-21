@@ -1,13 +1,13 @@
 /**
- * @aetheros/sdk — TypeScript SDK for AetherOS Runtime
+ * @mekanzeka/sdk — TypeScript SDK for MekanZeka Runtime
  *
  * Usage (Node.js / Browser / Deno):
  *
  * ```typescript
- * import { AetherClient } from "@aetheros/sdk";
+ * import { MekanClient } from "@mekanzeka/sdk";
  *
- * const client = new AetherClient("http://localhost:8080", {
- *   apiKey: process.env.AETHEROS_API_KEY,
+ * const client = new MekanClient("http://localhost:8080", {
+ *   apiKey: process.env.MEKANZEKA_API_KEY,
  * });
  *
  * // Health check
@@ -106,19 +106,19 @@ export interface ClientOptions {
 
 // ── Error ──────────────────────────────────────────────────
 
-export class AetherError extends Error {
+export class MekanError extends Error {
   constructor(
     public readonly statusCode: number,
     public readonly message: string,
   ) {
-    super(`AetherOS API error ${statusCode}: ${message}`);
-    this.name = "AetherError";
+    super(`MekanZeka API error ${statusCode}: ${message}`);
+    this.name = "MekanError";
   }
 }
 
 // ── Client ─────────────────────────────────────────────────
 
-export class AetherClient {
+export class MekanClient {
   private readonly endpoint: string;
   private readonly headers: Record<string, string>;
   private readonly timeoutMs: number;
@@ -368,7 +368,7 @@ export class AetherClient {
         const body = await resp.json() as { error?: string };
         msg = body.error ?? msg;
       } catch {}
-      throw new AetherError(resp.status, msg);
+      throw new MekanError(resp.status, msg);
     }
     return resp.json() as Promise<T>;
   }
@@ -382,4 +382,4 @@ function sleep(ms: number): Promise<void> {
 
 // ── Default export ────────────────────────────────────────
 
-export default AetherClient;
+export default MekanClient;

@@ -15,7 +15,7 @@
 //     request extensions'a enjekte eder → handler'lar
 //     `Extension<AuthContext>` ile role bilgisine erişebilir.
 //   - require_admin: aynı doğrulamayı yapar + Role::Admin şartı koşar.
-//   - issue_token_handler: AETHEROS_ADMIN_KEY ile korunan, JWT-lite
+//   - issue_token_handler: MEKANZEKA_ADMIN_KEY ile korunan, JWT-lite
 //     token üreten bootstrap endpoint'i (/auth/token).
 //
 // router.rs bu middleware'leri route_layer olarak gerçekten uyguluyor.
@@ -60,15 +60,15 @@ fn forbidden(message: &str) -> Response {
 }
 
 /// X-Api-Key ile doğrulanan isteklere atanacak varsayılan rol.
-/// AETHEROS_API_KEY_ROLE ile override edilebilir (admin/operator/viewer/agent).
+/// MEKANZEKA_API_KEY_ROLE ile override edilebilir (admin/operator/viewer/agent).
 /// Bilinmeyen/parse edilemeyen değerde en az yetkili role (Viewer) düşülür —
 /// asla sessizce Admin'e yükseltilmez.
 fn api_key_role() -> Role {
-    let setting = std::env::var("AETHEROS_API_KEY_ROLE").ok();
+    let setting = std::env::var("MEKANZEKA_API_KEY_ROLE").ok();
     let role = role_from_setting(setting.as_deref());
     if setting.is_none() {
         tracing::warn!(
-            "AETHEROS_API_KEY_ROLE ayarlanmamış — X-Api-Key istekleri geriye uyumluluk \
+            "MEKANZEKA_API_KEY_ROLE ayarlanmamış — X-Api-Key istekleri geriye uyumluluk \
              için Operator rolüyle çalışıyor. Üretimde açıkça 'viewer' ya da \
              gereken en düşük rolü ayarlayın."
         );
@@ -99,10 +99,10 @@ pub fn authenticate(headers: &header::HeaderMap) -> Result<AuthContext, Response
     // mTLS/TLS için nodlar arasına bir ters proxy (nginx/envoy) veya
     // rustls tabanlı bir istemci/sunucu kurulumu eklenmelidir.
     if let Some(cluster_token) = headers.get("X-Cluster-Token").and_then(|v| v.to_str().ok()) {
-        let configured = std::env::var("AETHEROS_CLUSTER_TOKEN").unwrap_or_default();
+        let configured = std::env::var("MEKANZEKA_CLUSTER_TOKEN").unwrap_or_default();
         if configured.is_empty() {
             return Err(unauthorized(
-                "Cluster auth is not configured on this server (AETHEROS_CLUSTER_TOKEN unset)",
+                "Cluster auth is not configured on this server (MEKANZEKA_CLUSTER_TOKEN unset)",
             ));
         }
         if constant_time_eq(cluster_token, &configured) {
@@ -119,7 +119,7 @@ pub fn authenticate(headers: &header::HeaderMap) -> Result<AuthContext, Response
     if let Some(key) = headers.get("X-Api-Key").and_then(|v| v.to_str().ok()) {
         let store = ApiKeyStore::from_env();
         if store.is_empty() {
-            // AETHEROS_API_KEYS hiç ayarlanmamışsa bu mekanizma tamamen
+            // MEKANZEKA_API_KEYS hiç ayarlanmamışsa bu mekanizma tamamen
             // devre dışıdır — sessizce geçmek yerine net bir hata veriyoruz.
             return Err(unauthorized(
                 "X-Api-Key auth is not configured on this server",
@@ -250,7 +250,7 @@ pub fn authenticate_ws(token: Option<&str>, api_key: Option<&str>) -> bool {
 
 #[derive(Debug, Deserialize)]
 pub struct IssueTokenRequest {
-    /// AETHEROS_ADMIN_KEY ile karşılaştırılan paylaşılan sır.
+    /// MEKANZEKA_ADMIN_KEY ile karşılaştırılan paylaşılan sır.
     pub admin_key: String,
     pub subject: String,
     pub role: String,
@@ -261,17 +261,17 @@ pub struct IssueTokenError {
     pub error: String,
 }
 
-/// POST /auth/token — AETHEROS_ADMIN_KEY bilinen taraflara JWT-lite
-/// token üretir. AETHEROS_ADMIN_KEY ayarlanmamışsa uç tamamen kapalıdır
+/// POST /auth/token — MEKANZEKA_ADMIN_KEY bilinen taraflara JWT-lite
+/// token üretir. MEKANZEKA_ADMIN_KEY ayarlanmamışsa uç tamamen kapalıdır
 /// (boş admin_key asla eşleşmez).
 pub async fn issue_token_handler(Json(req): Json<IssueTokenRequest>) -> Response {
-    let configured = std::env::var("AETHEROS_ADMIN_KEY").unwrap_or_default();
+    let configured = std::env::var("MEKANZEKA_ADMIN_KEY").unwrap_or_default();
 
     if configured.is_empty() {
         return (
             StatusCode::SERVICE_UNAVAILABLE,
             Json(IssueTokenError {
-                error: "Token issuance is disabled: AETHEROS_ADMIN_KEY is not set".into(),
+                error: "Token issuance is disabled: MEKANZEKA_ADMIN_KEY is not set".into(),
             }),
         )
             .into_response();

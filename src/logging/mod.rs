@@ -20,7 +20,7 @@ impl TelemetrySystem {
         if result.is_ok() {
             ::tracing::info!(
                 version = env!("CARGO_PKG_VERSION"),
-                "AetherOS telemetry initialized"
+                "MekanZeka telemetry initialized"
             );
         }
     }

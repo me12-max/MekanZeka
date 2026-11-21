@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import '../../editor/editor_document.dart';
-import '../../src/rust/api/aetheros.dart' as rust;
+import '../../src/rust/api/mekanzeka.dart' as rust;
 import '../../state/problems_state.dart';
 import '../../state/workspace_state.dart';
 import 'lsp_models.dart';
 
 /// Workspace operations boundary.
 ///
-/// UI → WorkspaceService → AetherApi → FRB → workspace_core
+/// UI → WorkspaceService → MekanApi → FRB → workspace_core
 abstract class WorkspaceService {
   WorkspaceState get state;
   Stream<WorkspaceState> get changes;

@@ -19,12 +19,12 @@ import 'package:flutter/material.dart';
 
 import '../../../application/service_scope.dart';
 import '../../../core/app_error.dart';
-import '../../../ui/design/aether_theme.dart';
+import '../../../ui/design/mekan_theme.dart';
 import '../../../core/approval_format.dart';
 import '../../../core/lifecycle_poller.dart';
-import '../../../src/rust/api/aetheros.dart' as rust;
+import '../../../src/rust/api/mekanzeka.dart' as rust;
 
-import '../../../ui/widgets/aether_state_views.dart';
+import '../../../ui/widgets/mekan_state_views.dart';
 import '../../../l10n/app_localizations.dart';
 class ApprovalsScreen extends StatefulWidget {
   const ApprovalsScreen({super.key});
@@ -103,7 +103,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
         await agent.reject(item.id);
       }
       if (!mounted) return;
-      final t = AetherThemeTokens.of(context);
+      final t = MekanThemeTokens.of(context);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(approved
             ? 'Onaylandı — agent devam ediyor.'
@@ -114,7 +114,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
       if (!mounted) return;
       final isLight = Theme.of(context).brightness == Brightness.light;
       final danger =
-          isLight ? AetherLightStatus.danger : AetherStatus.danger;
+          isLight ? MekanLightStatus.danger : MekanStatus.danger;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(userFacingError(e, context.l10n)),
         backgroundColor: danger,
@@ -133,17 +133,17 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
     return showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AetherThemeTokens.of(context).panel,
+        backgroundColor: MekanThemeTokens.of(context).panel,
         title: Text(context.l10n.runCommandTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _CommandBox(text: commandLine(item.toolName, item.arguments)),
-            const SizedBox(height: AetherSpacing.md),
+            const SizedBox(height: MekanSpacing.md),
             Text(
               context.l10n.runCommandBody,
-              style: TextStyle(color: AetherThemeTokens.of(context).textSecondary, fontSize: 13),
+              style: TextStyle(color: MekanThemeTokens.of(context).textSecondary, fontSize: 13),
             ),
           ],
         ),
@@ -164,7 +164,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
   @override
   Widget build(BuildContext context) {
 
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     return Scaffold(
       backgroundColor: t.canvas,
       appBar: AppBar(
@@ -183,11 +183,11 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
 
   Widget _buildBody() {
     if (_loading) {
-      return const AetherLoadingView();
+      return const MekanLoadingView();
     }
 
     if (_error != null && _items.isEmpty) {
-      return AetherErrorView(
+      return MekanErrorView(
         title: context.l10n.errorGeneric,
         message: _error,
         onRetry: () => _load(),
@@ -195,7 +195,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
     }
 
     if (_items.isEmpty) {
-      return AetherEmptyView(
+      return MekanEmptyView(
         icon: Icons.verified_user_outlined,
         title: context.l10n.noPendingApprovals,
         message: context.l10n.approvalsEmptyHint,
@@ -209,13 +209,13 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
     if (_error != null) {
       // Stale data + soft warning banner (list still usable)
       children.add(Padding(
-        padding: const EdgeInsets.only(bottom: AetherSpacing.md),
+        padding: const EdgeInsets.only(bottom: MekanSpacing.md),
         child: Text(
           context.l10n.listRefreshFailed('$_error'),
           style: TextStyle(
             color: Theme.of(context).brightness == Brightness.light
-                ? AetherLightStatus.warning
-                : AetherStatus.warning,
+                ? MekanLightStatus.warning
+                : MekanStatus.warning,
             fontSize: 12,
           ),
         ),
@@ -231,14 +231,14 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
         onApprove: () => _respond(item, true),
         onReject: () => _respond(item, false),
       ));
-      children.add(const SizedBox(height: AetherSpacing.md));
+      children.add(const SizedBox(height: MekanSpacing.md));
     }
 
     return RefreshIndicator(
       onRefresh: () => _load(silent: true),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(AetherSpacing.lg),
+        padding: const EdgeInsets.all(MekanSpacing.lg),
         children: children,
       ),
     );
@@ -268,59 +268,59 @@ class _ApprovalCard extends StatelessWidget {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(AetherSpacing.lg),
+        padding: const EdgeInsets.all(MekanSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(children: [
               Icon(Icons.gpp_maybe_outlined,
-                  color: (Theme.of(context).brightness == Brightness.light ? AetherLightStatus.warning : AetherStatus.warning), size: 20),
-              const SizedBox(width: AetherSpacing.sm),
+                  color: (Theme.of(context).brightness == Brightness.light ? MekanLightStatus.warning : MekanStatus.warning), size: 20),
+              const SizedBox(width: MekanSpacing.sm),
               Expanded(
                 child: Text(
                   item.objective.isEmpty ? '(hedef belirtilmemiş)' : item.objective,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                      color: AetherThemeTokens.of(context).textPrimary,
+                      color: MekanThemeTokens.of(context).textPrimary,
                       fontWeight: FontWeight.bold,
                       fontSize: 14),
                 ),
               ),
             ]),
-            const SizedBox(height: AetherSpacing.xs),
+            const SizedBox(height: MekanSpacing.xs),
             Text(
               [
                 ageLabel(item.createdAt, nowMs),
                 if (remaining != null) remaining else 'süresi doluyor',
               ].join(' · '),
-              style: TextStyle(color: AetherThemeTokens.of(context).textTertiary, fontSize: 11),
+              style: TextStyle(color: MekanThemeTokens.of(context).textTertiary, fontSize: 11),
             ),
-            const SizedBox(height: AetherSpacing.md),
+            const SizedBox(height: MekanSpacing.md),
             _CommandBox(text: commandLine(item.toolName, item.arguments)),
-            const SizedBox(height: AetherSpacing.sm),
+            const SizedBox(height: MekanSpacing.sm),
             Text(
               item.reason,
-              style: TextStyle(color: AetherThemeTokens.of(context).textSecondary, fontSize: 12),
+              style: TextStyle(color: MekanThemeTokens.of(context).textSecondary, fontSize: 12),
             ),
-            const SizedBox(height: AetherSpacing.lg),
+            const SizedBox(height: MekanSpacing.lg),
             Row(children: [
               Expanded(
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: (Theme.of(context).brightness == Brightness.light ? AetherLightStatus.danger : AetherStatus.danger),
-                    side: BorderSide(color: (Theme.of(context).brightness == Brightness.light ? AetherLightStatus.danger : AetherStatus.danger)),
+                    foregroundColor: (Theme.of(context).brightness == Brightness.light ? MekanLightStatus.danger : MekanStatus.danger),
+                    side: BorderSide(color: (Theme.of(context).brightness == Brightness.light ? MekanLightStatus.danger : MekanStatus.danger)),
                   ),
                   onPressed: busy ? null : onReject,
                   icon: const Icon(Icons.close),
                   label: Text(context.l10n.reject),
                 ),
               ),
-              const SizedBox(width: AetherSpacing.md),
+              const SizedBox(width: MekanSpacing.md),
               Expanded(
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(
-                      backgroundColor: (Theme.of(context).brightness == Brightness.light ? AetherLightStatus.success : AetherStatus.success)),
+                      backgroundColor: (Theme.of(context).brightness == Brightness.light ? MekanLightStatus.success : MekanStatus.success)),
                   onPressed: busy ? null : onApprove,
                   icon: busy
                       ? const SizedBox(
@@ -351,17 +351,17 @@ class _CommandBox extends StatelessWidget {
     return Container(
       width: double.infinity,
       constraints: const BoxConstraints(maxHeight: 160),
-      padding: const EdgeInsets.all(AetherSpacing.md),
+      padding: const EdgeInsets.all(MekanSpacing.md),
       decoration: BoxDecoration(
-        color: AetherThemeTokens.of(context).elevated,
+        color: MekanThemeTokens.of(context).elevated,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AetherThemeTokens.of(context).border),
+        border: Border.all(color: MekanThemeTokens.of(context).border),
       ),
       child: SingleChildScrollView(
         child: SelectableText(
           text,
           style: TextStyle(
-            color: AetherThemeTokens.of(context).textPrimary,
+            color: MekanThemeTokens.of(context).textPrimary,
             fontFamily: 'monospace',
             fontSize: 12.5,
             height: 1.4,

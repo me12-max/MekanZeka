@@ -112,22 +112,22 @@ class _AnchorDialogState extends State<_AnchorDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
+    final t = MekanThemeTokens.of(context);
     final light = Theme.of(context).brightness == Brightness.light;
     Color toneColor(AuditTone tone) => switch (tone) {
           AuditTone.ok =>
-            light ? AetherLightStatus.success : AetherStatus.success,
+            light ? MekanLightStatus.success : MekanStatus.success,
           AuditTone.warn =>
-            light ? AetherLightStatus.warning : AetherStatus.warning,
+            light ? MekanLightStatus.warning : MekanStatus.warning,
           AuditTone.bad =>
-            light ? AetherLightStatus.danger : AetherStatus.danger,
+            light ? MekanLightStatus.danger : MekanStatus.danger,
         };
 
     return AlertDialog(
       backgroundColor: t.popup,
       title: Text(
         context.l10n.verifyAnchor,
-        style: AetherTypography.uiTitle.copyWith(color: t.textPrimary),
+        style: MekanTypography.uiTitle.copyWith(color: t.textPrimary),
       ),
       content: SingleChildScrollView(
         child: Column(
@@ -136,9 +136,9 @@ class _AnchorDialogState extends State<_AnchorDialog> {
           children: [
             Text(
               context.l10n.anchorPasteHint,
-              style: AetherTypography.uiCaption.copyWith(color: t.textSecondary),
+              style: MekanTypography.uiCaption.copyWith(color: t.textSecondary),
             ),
-            const SizedBox(height: AetherSpacing.sm),
+            const SizedBox(height: MekanSpacing.sm),
             TextField(
               controller: _ctrl,
               maxLines: 3,
@@ -149,7 +149,7 @@ class _AnchorDialogState extends State<_AnchorDialog> {
                 _result = null;
                 _error = null;
               }),
-              style: AetherTypography.code
+              style: MekanTypography.code
                   .copyWith(color: t.textPrimary, fontSize: 12),
               decoration: InputDecoration(
                 hintText: context.l10n.hash64Hint,
@@ -161,23 +161,23 @@ class _AnchorDialogState extends State<_AnchorDialog> {
               ),
             ),
             if (_busy) ...[
-              const SizedBox(height: AetherSpacing.sm),
+              const SizedBox(height: MekanSpacing.sm),
               const LinearProgressIndicator(),
             ],
             if (_error != null) ...[
-              const SizedBox(height: AetherSpacing.sm),
+              const SizedBox(height: MekanSpacing.sm),
               Text(
                 _error!,
-                style: AetherTypography.uiCaption.copyWith(
-                  color: light ? AetherLightStatus.danger : AetherStatus.danger,
+                style: MekanTypography.uiCaption.copyWith(
+                  color: light ? MekanLightStatus.danger : MekanStatus.danger,
                 ),
               ),
             ],
             if (_result != null) ...[
-              const SizedBox(height: AetherSpacing.sm),
+              const SizedBox(height: MekanSpacing.sm),
               Text(
                 _result!.title,
-                style: AetherTypography.uiBody.copyWith(
+                style: MekanTypography.uiBody.copyWith(
                   color: toneColor(_result!.tone),
                   fontWeight: FontWeight.w600,
                 ),
@@ -186,7 +186,7 @@ class _AnchorDialogState extends State<_AnchorDialog> {
               Text(
                 _result!.detail,
                 style:
-                    AetherTypography.uiCaption.copyWith(color: t.textSecondary),
+                    MekanTypography.uiCaption.copyWith(color: t.textSecondary),
               ),
             ],
           ],

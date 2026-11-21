@@ -2,7 +2,7 @@
 # =============================================================
 # scripts/build_android.sh
 #
-# AetherOS → Android APK tam build pipeline.
+# MekanZeka → Android APK tam build pipeline.
 #
 # KULLANIM:
 #   chmod +x scripts/build_android.sh
@@ -19,8 +19,8 @@
 #
 # ÇIKTI:
 #   flutter_app/android/app/src/main/jniLibs/
-#     arm64-v8a/libaetheros.so       (~12-15 MB — wasmi backend)
-#     armeabi-v7a/libaetheros.so
+#     arm64-v8a/libmekanzeka.so       (~12-15 MB — wasmi backend)
+#     armeabi-v7a/libmekanzeka.so
 #   flutter_app/build/app/outputs/flutter-apk/app-release.apk
 # =============================================================
 
@@ -35,14 +35,14 @@ JNI_LIBS="$FLUTTER_APP/android/app/src/main/jniLibs"
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'
 BLUE='\033[0;34m'; CYAN='\033[0;36m'; RESET='\033[0m'
 
-log()  { echo -e "${BLUE}[AetherOS]${RESET} $*"; }
+log()  { echo -e "${BLUE}[MekanZeka]${RESET} $*"; }
 ok()   { echo -e "${GREEN}  ✓${RESET} $*"; }
 warn() { echo -e "${YELLOW}  ⚠${RESET} $*"; }
 fail() { echo -e "${RED}  ✗${RESET} $*"; exit 1; }
 
 echo ""
 echo -e "${CYAN}╔═══════════════════════════════════════╗${RESET}"
-echo -e "${CYAN}║    AetherOS Android Build Pipeline    ║${RESET}"
+echo -e "${CYAN}║    MekanZeka Android Build Pipeline    ║${RESET}"
 echo -e "${CYAN}╚═══════════════════════════════════════╝${RESET}"
 echo ""
 
@@ -75,8 +75,8 @@ echo ""
 
 cd "$PROJECT_ROOT"
 
-SO_ARM64="$JNI_LIBS/arm64-v8a/libaetheros.so"
-SO_ARM="$JNI_LIBS/armeabi-v7a/libaetheros.so"
+SO_ARM64="$JNI_LIBS/arm64-v8a/libmekanzeka.so"
+SO_ARM="$JNI_LIBS/armeabi-v7a/libmekanzeka.so"
 rm -f "$SO_ARM64" "$SO_ARM"
 
 cargo ndk \
@@ -93,14 +93,14 @@ echo ""
 
 if [ -f "$SO_ARM64" ]; then
     SIZE=$(du -sh "$SO_ARM64" | cut -f1)
-    ok "arm64-v8a/libaetheros.so — $SIZE"
+    ok "arm64-v8a/libmekanzeka.so — $SIZE"
 else
-    fail "libaetheros.so üretilmedi (arm64). Rust log'larını kontrol et."
+    fail "libmekanzeka.so üretilmedi (arm64). Rust log'larını kontrol et."
 fi
 
 if [ -f "$SO_ARM" ]; then
     SIZE=$(du -sh "$SO_ARM" | cut -f1)
-    ok "armeabi-v7a/libaetheros.so — $SIZE"
+    ok "armeabi-v7a/libmekanzeka.so — $SIZE"
 fi
 
 # ── Adım 2: FRB Dart kodu üretimi ─────────────────────────

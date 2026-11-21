@@ -1,5 +1,5 @@
 // ============================================================
-// AetherOS — Auth session state
+// MekanZeka — Auth session state
 // ============================================================
 
 import 'auth_user.dart';

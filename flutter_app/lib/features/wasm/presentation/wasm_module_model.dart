@@ -26,7 +26,7 @@ class WasmModule {
   );
 }
 
-const _prefsKey = 'aetheros_wasm_modules';
+const _prefsKey = 'mekanzeka_wasm_modules';
 
 // ── Ekran ─────────────────────────────────────────────────
 

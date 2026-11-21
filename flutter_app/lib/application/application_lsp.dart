@@ -5,7 +5,7 @@ import 'services/lsp_models.dart';
 
 /// Editör imlecindeki sembol için dil sunucusu sorguları (Faz 5d).
 /// Kaydedilmemiş metin sunucuya gönderilir; sunucu yoksa sonuç boş/`null`.
-extension AetherLspNavigation on AetherApplication {
+extension MekanLspNavigation on MekanApplication {
   ({EditorController c, int line, int column})? _cursorOf(String path) {
     final c = editorSession.controllerFor(path);
     final cur = c?.cursor;

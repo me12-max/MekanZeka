@@ -88,9 +88,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get apiKeyStored => '•••••••• kayıtlı — değiştirmek için yeni anahtar gir';
   @override
-  String get appInitFailed => 'AetherApplication başlatılamadı.';
+  String get appInitFailed => 'MekanApplication başlatılamadı.';
   @override
-  String get appTitle => 'AetherOS';
+  String get appTitle => 'MekanZeka';
   @override
   String get apply => 'Uygula';
   @override
@@ -146,11 +146,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get backupRestoreSubtitle => 'WASM modülleri ve betik önbelleği — API anahtarları yedekte yoktur';
   @override
-  String get backupSaveDialog => 'AetherOS Yedeğini Kaydet';
+  String get backupSaveDialog => 'MekanZeka Yedeğini Kaydet';
   @override
   String get backupTitle => 'Yedekleme';
   @override
-  String get backupV2Note => 'AetherOS v2 yedeği gerçek WASM binary dosyalarını ZIP içine alır.';
+  String get backupV2Note => 'MekanZeka v2 yedeği gerçek WASM binary dosyalarını ZIP içine alır.';
   @override
   String get bottomPanel => 'Alt panel';
   @override
@@ -1126,7 +1126,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String awaitingApprovalTool(String tool) => 'Onay bekliyor: $tool';
   @override
-  String backupInfo(String note) => 'AetherOS v2 yedeği gerçek WASM binary dosyalarını ZIP içine alır. $note';
+  String backupInfo(String note) => 'MekanZeka v2 yedeği gerçek WASM binary dosyalarını ZIP içine alır. $note';
   @override
   String builtinCommandsList(String commands) => 'Yerleşik mod: bu cihazda yalnızca şu komutlar var:\n$commands';
   @override

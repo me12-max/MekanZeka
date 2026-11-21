@@ -44,13 +44,13 @@ import 'services/workspace_watch_bus.dart';
 import '../core/app_log.dart';
 /// Application composition root.
 ///
-/// Default backends are Frb* services (AetherApi → FRB → Rust). Pass Stub*
+/// Default backends are Frb* services (MekanApi → FRB → Rust). Pass Stub*
 /// implementations in tests. All Rust-facing I/O is reached only through
-/// [ServiceLocator]; UI layers must not import AetherApi directly.
+/// [ServiceLocator]; UI layers must not import MekanApi directly.
 
 
-class AetherApplication {
-  AetherApplication({
+class MekanApplication {
+  MekanApplication({
     WorkspaceService? workspace,
     GitService? git,
     AgentService? agent,
@@ -116,32 +116,32 @@ class AetherApplication {
     const NavigationItem(
         id: BuiltInActivities.explorer,
         title: 'Explorer',
-        icon: AetherIcons.files,
+        icon: MekanIcons.files,
         order: 10),
     const NavigationItem(
         id: BuiltInActivities.search,
         title: 'Search',
-        icon: AetherIcons.search,
+        icon: MekanIcons.search,
         order: 20),
     const NavigationItem(
         id: BuiltInActivities.scm,
         title: 'Source Control',
-        icon: AetherIcons.branch,
+        icon: MekanIcons.branch,
         order: 30),
     const NavigationItem(
         id: BuiltInActivities.runDebug,
         title: 'Run and Debug',
-        icon: AetherIcons.play,
+        icon: MekanIcons.play,
         order: 40),
     const NavigationItem(
         id: BuiltInActivities.audit,
         title: 'Audit',
-        icon: AetherIcons.audit,
+        icon: MekanIcons.audit,
         order: 45),
     const NavigationItem(
         id: BuiltInActivities.agent,
         title: 'Agent',
-        icon: AetherIcons.agent,
+        icon: MekanIcons.agent,
         order: 50),
   ];
 

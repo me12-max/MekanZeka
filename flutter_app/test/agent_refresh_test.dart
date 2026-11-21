@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aetheros_app/application/application.dart';
-import 'package:aetheros_app/application/services/agent_service.dart';
-import 'package:aetheros_app/application/services/git_service.dart';
-import 'package:aetheros_app/application/services/stub_workspace_service.dart';
-import 'package:aetheros_app/application/services/terminal_service.dart';
+import 'package:mekanzeka_app/application/application.dart';
+import 'package:mekanzeka_app/application/services/agent_service.dart';
+import 'package:mekanzeka_app/application/services/git_service.dart';
+import 'package:mekanzeka_app/application/services/stub_workspace_service.dart';
+import 'package:mekanzeka_app/application/services/terminal_service.dart';
 
 /// Yenileme çağrılarını sayar.
 class _CountingWorkspace extends StubWorkspaceService {
@@ -22,12 +22,12 @@ const _debounce = Duration(milliseconds: 450);
 void main() {
   late _CountingWorkspace ws;
   late StubAgentService agent;
-  late AetherApplication app;
+  late MekanApplication app;
 
   setUp(() {
     ws = _CountingWorkspace();
     agent = StubAgentService();
-    app = AetherApplication(
+    app = MekanApplication(
       workspace: ws,
       git: StubGitService(),
       agent: agent,

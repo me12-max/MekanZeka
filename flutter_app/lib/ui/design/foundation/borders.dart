@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'colors.dart';
 import 'radius.dart';
 
-/// AetherOS Foundation — Border Tokens
+/// MekanZeka Foundation — Border Tokens
 ///
 /// Workbench hierarchy is driven primarily by 1px borders + surface contrast,
 /// not shadows. Shadows are reserved for floating UI.
 ///
 /// Dark getters ([subtle], [standard], …) keep backward-compatible values.
 /// Light variants ([subtleLight], [standardLight], …) match the open-theme
-/// border token (#D8DFEA). Prefer ThemeData / AetherThemeTokens for new UI.
-abstract final class AetherBorders {
+/// border token (#D8DFEA). Prefer ThemeData / MekanThemeTokens for new UI.
+abstract final class MekanBorders {
   static const double thin = 1.0;
   static const double medium = 1.5;
   static const double thick = 2.0;
@@ -22,8 +22,8 @@ abstract final class AetherBorders {
 
   /// Default panel / section separator (dark).
   static BorderSide get subtle => BorderSide(
-        color: AetherColorPrimitives.withAlpha(
-          AetherColorPrimitives.neutral1000,
+        color: MekanColorPrimitives.withAlpha(
+          MekanColorPrimitives.neutral1000,
           0.08,
         ),
         width: thin,
@@ -31,8 +31,8 @@ abstract final class AetherBorders {
 
   /// Stronger outline for interactive containers at rest (dark).
   static BorderSide get standard => BorderSide(
-        color: AetherColorPrimitives.withAlpha(
-          AetherColorPrimitives.neutral1000,
+        color: MekanColorPrimitives.withAlpha(
+          MekanColorPrimitives.neutral1000,
           0.14,
         ),
         width: thin,
@@ -40,44 +40,44 @@ abstract final class AetherBorders {
 
   /// Focus ring — accent, never neutral (dark primary).
   static BorderSide get focus => const BorderSide(
-        color: AetherColorPrimitives.accent400,
+        color: MekanColorPrimitives.accent400,
         width: medium,
       );
 
   static BorderSide get error => const BorderSide(
-        color: AetherColorPrimitives.red400,
+        color: MekanColorPrimitives.red400,
         width: medium,
       );
 
   static BorderSide get success => const BorderSide(
-        color: AetherColorPrimitives.green400,
+        color: MekanColorPrimitives.green400,
         width: medium,
       );
 
   // ─── Sides (light) ───────────────────────────────────────────────────────
 
   static BorderSide get subtleLight => const BorderSide(
-        color: AetherColorPrimitives.lightBorder,
+        color: MekanColorPrimitives.lightBorder,
         width: thin,
       );
 
   static BorderSide get standardLight => const BorderSide(
-        color: AetherColorPrimitives.lightBorderStrong,
+        color: MekanColorPrimitives.lightBorderStrong,
         width: thin,
       );
 
   static BorderSide get focusLight => const BorderSide(
-        color: AetherColorPrimitives.accentLight,
+        color: MekanColorPrimitives.accentLight,
         width: medium,
       );
 
   static BorderSide get errorLight => const BorderSide(
-        color: AetherColorPrimitives.lightDanger,
+        color: MekanColorPrimitives.lightDanger,
         width: medium,
       );
 
   static BorderSide get successLight => const BorderSide(
-        color: AetherColorPrimitives.lightSuccess,
+        color: MekanColorPrimitives.lightSuccess,
         width: medium,
       );
 
@@ -117,25 +117,25 @@ abstract final class AetherBorders {
 
   static OutlineInputBorder inputNone({BorderRadius? radius}) =>
       OutlineInputBorder(
-        borderRadius: radius ?? AetherRadius.inputR,
+        borderRadius: radius ?? MekanRadius.inputR,
         borderSide: BorderSide.none,
       );
 
   static OutlineInputBorder inputEnabled({BorderRadius? radius}) =>
       OutlineInputBorder(
-        borderRadius: radius ?? AetherRadius.inputR,
+        borderRadius: radius ?? MekanRadius.inputR,
         borderSide: subtle,
       );
 
   static OutlineInputBorder inputFocused({BorderRadius? radius}) =>
       OutlineInputBorder(
-        borderRadius: radius ?? AetherRadius.inputR,
+        borderRadius: radius ?? MekanRadius.inputR,
         borderSide: focus,
       );
 
   static OutlineInputBorder inputError({BorderRadius? radius}) =>
       OutlineInputBorder(
-        borderRadius: radius ?? AetherRadius.inputR,
+        borderRadius: radius ?? MekanRadius.inputR,
         borderSide: error,
       );
 }

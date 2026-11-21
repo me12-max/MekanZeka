@@ -2,12 +2,12 @@
 // bridge/api/problems.rs
 //
 // "Problems" paneli kaynağı: yerleşik söz dizimi denetimi (sunucusuz) + varsa
-// LSP önbelleği. Mantık `aetheros_workspace::Workspace::problems_for` içindedir.
+// LSP önbelleği. Mantık `mekanzeka_workspace::Workspace::problems_for` içindedir.
 // ============================================================
 
 use std::sync::Arc;
 
-use aetheros_workspace::{Diagnostic, DiagnosticSeverity, Workspace};
+use mekanzeka_workspace::{Diagnostic, DiagnosticSeverity, Workspace};
 
 use crate::bridge::api::error::require_runtime;
 use crate::bridge::files::friendly_error;
@@ -53,10 +53,10 @@ pub fn workspace_problems(path: String) -> Result<Vec<ProblemDto>, String> {
 /// anlık geri bildirim içindir; yalnızca yerleşik denetim çalışır. Çok büyük
 /// metinlerde boş döner.
 pub fn workspace_problems_text(path: String, content: String) -> Vec<ProblemDto> {
-    if content.len() > aetheros_workspace::LINT_MAX_BYTES {
+    if content.len() > mekanzeka_workspace::LINT_MAX_BYTES {
         return Vec::new();
     }
-    aetheros_workspace::lint::check(&path, &content)
+    mekanzeka_workspace::lint::check(&path, &content)
         .into_iter()
         .map(to_dto)
         .collect()
@@ -65,7 +65,7 @@ pub fn workspace_problems_text(path: String, content: String) -> Vec<ProblemDto>
 #[cfg(test)]
 mod tests {
     use super::*;
-    use aetheros_workspace::TextRange;
+    use mekanzeka_workspace::TextRange;
 
     #[test]
     fn dto_positions_are_one_based() {
@@ -93,7 +93,7 @@ mod tests {
         assert_eq!(bad.len(), 1);
         assert_eq!(bad[0].line, 1);
         assert!(workspace_problems_text("a.json".into(), "{}".into()).is_empty());
-        let huge = "(".repeat(aetheros_workspace::LINT_MAX_BYTES + 1);
+        let huge = "(".repeat(mekanzeka_workspace::LINT_MAX_BYTES + 1);
         assert!(workspace_problems_text("a.rs".into(), huge).is_empty());
     }
 }

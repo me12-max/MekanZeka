@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../state/app_state.dart';
-import '../design/aether_theme.dart';
+import '../design/mekan_theme.dart';
 import 'responsive.dart';
 
 /// Title bar: app name + workspace; on mobile, menu / command actions.
-class AetherTitleBar extends StatelessWidget {
-  const AetherTitleBar({
+class MekanTitleBar extends StatelessWidget {
+  const MekanTitleBar({
     super.key,
     required this.state,
     this.height = 36,
@@ -24,20 +24,20 @@ class AetherTitleBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AetherThemeTokens.of(context);
-    final name = state.workspace.rootName ?? 'AetherOS';
+    final t = MekanThemeTokens.of(context);
+    final name = state.workspace.rootName ?? 'MekanZeka';
     final width = MediaQuery.sizeOf(context).width;
-    final mobile = layoutModeForWidth(width) == AetherLayoutMode.mobile;
+    final mobile = layoutModeForWidth(width) == MekanLayoutMode.mobile;
 
     return Container(
       height: height,
       color: t.chrome,
-      padding: const EdgeInsets.symmetric(horizontal: AetherSpacing.sm),
+      padding: const EdgeInsets.symmetric(horizontal: MekanSpacing.sm),
       child: Row(
         children: [
           if (mobile && onMenu != null) ...[
             IconButton(
-              icon: const Icon(AetherIcons.menu, size: 18),
+              icon: const Icon(MekanIcons.menu, size: 18),
               color: t.textSecondary,
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
@@ -48,22 +48,22 @@ class AetherTitleBar extends StatelessWidget {
           ],
           Text(
             context.l10n.appTitle,
-            style: AetherTypography.uiLabel.copyWith(
+            style: MekanTypography.uiLabel.copyWith(
               color: t.textSecondary,
             ),
           ),
-          const SizedBox(width: AetherSpacing.sm),
+          const SizedBox(width: MekanSpacing.sm),
           Text(
             '—',
-            style: AetherTypography.uiLabel.copyWith(
+            style: MekanTypography.uiLabel.copyWith(
               color: t.textTertiary,
             ),
           ),
-          const SizedBox(width: AetherSpacing.sm),
+          const SizedBox(width: MekanSpacing.sm),
           Expanded(
             child: Text(
               name,
-              style: AetherTypography.uiLabel.copyWith(
+              style: MekanTypography.uiLabel.copyWith(
                 color: t.textPrimary,
               ),
               overflow: TextOverflow.ellipsis,
@@ -72,7 +72,7 @@ class AetherTitleBar extends StatelessWidget {
           if (mobile) ...[
             if (onQuickOpen != null)
               IconButton(
-                icon: const Icon(AetherIcons.file, size: 18),
+                icon: const Icon(MekanIcons.file, size: 18),
                 color: t.textSecondary,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
@@ -81,7 +81,7 @@ class AetherTitleBar extends StatelessWidget {
               ),
             if (onCommandPalette != null)
               IconButton(
-                icon: const Icon(AetherIcons.search, size: 18),
+                icon: const Icon(MekanIcons.search, size: 18),
                 color: t.textSecondary,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(minWidth: 32, minHeight: 32),

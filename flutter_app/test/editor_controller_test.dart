@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:aetheros_app/editor/editor_controller.dart';
-import 'package:aetheros_app/application/services/workspace_service.dart';
-import 'package:aetheros_app/editor/editor_document.dart';
+import 'package:mekanzeka_app/editor/editor_controller.dart';
+import 'package:mekanzeka_app/application/services/workspace_service.dart';
+import 'package:mekanzeka_app/editor/editor_document.dart';
 
 void main() {
   group('EditorController', () {

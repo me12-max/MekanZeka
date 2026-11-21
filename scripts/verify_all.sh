@@ -3,8 +3,8 @@
 # verify_all.sh — madde 1-5'i tek seferde doğrular.
 #
 # Önkoşul: sunucu ZATEN çalışıyor olmalı, şu env'lerle başlatılmış:
-#   AETHEROS_API_KEYS=devkey123
-#   AETHEROS_ADMIN_KEY=adminkey123
+#   MEKANZEKA_API_KEYS=devkey123
+#   MEKANZEKA_ADMIN_KEY=adminkey123
 #   cargo run --no-default-features --features backend-wasmi
 #
 # 6 (ModuleStore limitleri), 7 (persistence/restart) ve 8 (release
@@ -18,9 +18,9 @@ for bin in curl jq; do
   command -v "$bin" >/dev/null 2>&1 || { echo "HATA: '$bin' kurulu değil (pkg install $bin)"; exit 1; }
 done
 
-BASE_URL="${AETHEROS_URL:-http://localhost:8080}"
-API_KEY="${AETHEROS_API_KEY:-devkey123}"
-ADMIN_KEY="${AETHEROS_ADMIN_KEY_CLIENT:-adminkey123}"
+BASE_URL="${MEKANZEKA_URL:-http://localhost:8080}"
+API_KEY="${MEKANZEKA_API_KEY:-devkey123}"
+ADMIN_KEY="${MEKANZEKA_ADMIN_KEY_CLIENT:-adminkey123}"
 RUN42_HEX="0061736d010000000105016000017f030201000707010372756e00000a06010400412a0b"
 
 PASS=0; FAIL=0
@@ -69,7 +69,7 @@ operator_tok=$(get_token operator)
 admin_tok=$(get_token admin)
 
 if [[ -z "$viewer_tok" || "$viewer_tok" == "null" ]]; then
-  bad "/auth/token başarısız — AETHEROS_ADMIN_KEY sunucuda ${ADMIN_KEY} ile eşleşiyor mu?"
+  bad "/auth/token başarısız — MEKANZEKA_ADMIN_KEY sunucuda ${ADMIN_KEY} ile eşleşiyor mu?"
 else
   # Viewer: TaskSubmit YASAK olmalı (403)
   code=$(curl -s -o /dev/null -w "%{http_code}" -X POST "${BASE_URL}/tasks" \

@@ -1,5 +1,5 @@
 // ============================================================
-// AetherOS — GitHub bağlantısı
+// MekanZeka — GitHub bağlantısı
 //
 // Token yalnızca flutter_secure_storage'da saklanır; repo ve izinli
 // dallar SharedPreferences'ta. Rust tarafı token'ı yalnızca bellekte
@@ -78,16 +78,16 @@ class GithubService {
     required List<String> branches,
   }) async {
     final repoError = validateRepo(repo);
-    if (repoError != null) throw AetherValidationException(repoError);
+    if (repoError != null) throw MekanValidationException(repoError);
     if (branches.isEmpty) {
-      throw const AetherValidationException('En az bir izinli dal gerekli');
+      throw const MekanValidationException('En az bir izinli dal gerekli');
     }
     var effective = (token ?? '').trim();
     if (effective.isEmpty) {
       effective = (await _secure.read(key: _kToken)) ?? '';
     }
     if (effective.isEmpty) {
-      throw const AetherValidationException('GitHub token gerekli');
+      throw const MekanValidationException('GitHub token gerekli');
     }
     await bridge.setGithubConfig(
       repo: repo.trim(),

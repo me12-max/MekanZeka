@@ -27,7 +27,7 @@ No DSN needed (Sentry stays off).
     flutter build apk --release \
       --dart-define=SENTRY_DSN="$SENTRY_DSN" \
       --dart-define=SENTRY_ENVIRONMENT="${SENTRY_ENVIRONMENT:-production}" \
-      --dart-define=SENTRY_RELEASE="aetheros@${{ github.sha }}"
+      --dart-define=SENTRY_RELEASE="mekanzeka@${{ github.sha }}"
 ```
 
 Never commit the DSN. Local:

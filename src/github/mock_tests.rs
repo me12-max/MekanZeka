@@ -249,7 +249,7 @@ async fn push_new_file_creates_branch_then_commits_with_correct_payload() {
     assert_eq!(put.headers["authorization"], format!("Bearer {TOKEN}"));
     assert!(put.headers["accept"].contains("github+json"));
     assert_eq!(put.headers["x-github-api-version"], "2022-11-28");
-    assert_eq!(put.headers["user-agent"], "aetheros-agent");
+    assert_eq!(put.headers["user-agent"], "mekanzeka-agent");
 
     // Sıra: önce varsayılan dal sorgusu, en son PUT.
     let seq: Vec<String> = mock

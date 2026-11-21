@@ -6,7 +6,7 @@ Güvenlik ayrıntısı → [`GUVENLIK_MODELI.md`](GUVENLIK_MODELI.md); terminal 
 
 ## 1. Amaç ve konumlandırma
 
-AetherOS, **denetlenebilir ve yönetilen (governed) bir agent çalışma zamanıdır**. Ayırt edici özellik, her araç çağrısının
+MekanZeka, **denetlenebilir ve yönetilen (governed) bir agent çalışma zamanıdır**. Ayırt edici özellik, her araç çağrısının
 sabit bir hattan geçmesidir: **yetenek (capability) → risk → onay → denetim kaydı (audit)**. Model çıktısı hiçbir zaman
 yetki kaynağı değildir; sınırları kod zorlar (bkz. `GUVENLIK_MODELI.md` §1). Genel amaçlı dağıtık orkestrasyon kapsam dışıdır
 (`ROADMAP.md`).
@@ -15,9 +15,9 @@ yetki kaynağı değildir; sınırları kod zorlar (bkz. `GUVENLIK_MODELI.md` §
 
 | Biçim | Giriş noktası | Not |
 |---|---|---|
-| Sunucu ikilisi | `src/main.rs` → `aetheros` | REST + WebSocket (`src/api`), ortam değişkenleriyle yapılandırılır (`AETHEROS_*`) |
+| Sunucu ikilisi | `src/main.rs` → `mekanzeka` | REST + WebSocket (`src/api`), ortam değişkenleriyle yapılandırılır (`MEKANZEKA_*`) |
 | Mobil/masaüstü kütüphane | `crate-type = ["cdylib","staticlib","rlib"]` | Flutter, `flutter_rust_bridge` ile `src/bridge/api/*` uçlarını çağırır |
-| Yardımcı crate'ler | `aetheros-terminal`, `aetheros-intent`, `workspace_core` (`aetheros-workspace`) | Kök `[workspace]` üyesi; ayrı sürümlenir |
+| Yardımcı crate'ler | `mekanzeka-terminal`, `mekanzeka-intent`, `workspace_core` (`mekanzeka-workspace`) | Kök `[workspace]` üyesi; ayrı sürümlenir |
 
 WASM yürütme arka ucu derleme zamanında seçilir (`Cargo.toml [features]`):
 `backend-wasmtime` (JIT; sunucu/masaüstü varsayılanı) ve `backend-wasmi` (yorumlayıcı; Android/Play Store için zorunlu).
@@ -36,7 +36,7 @@ Her iki arka uç da CI'da test edilir (`test`, `test-wasmi`).
 | `agents` | Governance (onay, bütçe, iptal, yaşam döngüsü), planlama, bellek, çoklu agent, **araçlar** (`agents/tools`: workspace, terminal, GitHub, görev, log, uzak/cluster, wasm kaydı), çalışma döngüsü |
 | `ai` | Sağlayıcılar (Anthropic, OpenAI, Gemini, Ollama), yönlendirici, çıkarım istek/yanıtı |
 | `workflows`, `orchestration` | DSL → grafik derleme, yürütücü, checkpoint; durum makinesi, koordinasyon. `workflows/agent_tool.rs` agent'a `workflow_*` araçlarını sunar |
-| `remote` | Cluster durumu, düğüm keşfi, heartbeat, HTTP taşıma (`AETHEROS_CLUSTER_TOKEN`) |
+| `remote` | Cluster durumu, düğüm keşfi, heartbeat, HTTP taşıma (`MEKANZEKA_CLUSTER_TOKEN`) |
 | `github` | REST istemcisi, **yazma koruma katmanı** (`guard.rs`), sır taraması, hız sınırları |
 | `scripting` | Betik motoru ve betik araçları |
 | `api` | REST/WebSocket adaptörü (en üst katman) |
