@@ -178,11 +178,11 @@ jobs:
         working-directory: flutter_app
         run: flutter pub get
 
-      - name: 🧪 flutter test + coverage (floor 24%)
+      - name: 🧪 flutter test + coverage (elle yazılmış ≥33%)
         working-directory: flutter_app
         run: |
           flutter test --coverage
-          MIN_COVERAGE_PCT=24 bash tool/check_coverage.sh
+          COVERAGE_BASIS=handwritten MIN_COVERAGE_PCT=33 bash tool/check_coverage.sh
 
 
   # ─────────────────────────────────────────────────────────────────────────
