@@ -10,3 +10,7 @@ stress-reports/
 flutter_app/android/local.properties
 *.orig
 *.rej
+flutter_app/android/key.properties
+*.jks
+*.keystore
+.env

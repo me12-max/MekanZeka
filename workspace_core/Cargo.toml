@@ -3,7 +3,7 @@ name = "mekanzeka-workspace"
 version = "0.5.0"
 edition = "2021"
 description = "MekanZeka coding-agent workspace engine: guarded FS, incremental index, search, symbols, LSP, git"
-license = "MIT"
+license = "Apache-2.0"
 
 [features]
 default = []

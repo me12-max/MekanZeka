@@ -6,7 +6,7 @@ version = "0.4.0"
 # (rustfmt stili ve `if let` geçici ömrü değişir).
 edition = "2021"
 description = "Intent→RequirementSet→TaskGraph; provider-agnostic LLM ports + Task Layer adapter boundary"
-license = "MIT"
+license = "Apache-2.0"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

@@ -12,6 +12,8 @@ Doğrulama notu: "doğrulandı" yalnız komutun çıktısı görülmüşse yazı
 - Belgeler: `docs/MIMARI.md`, `docs/GITHUB.md`, `docs/GELISTIRME_VE_CI.md`, `docs/PERFORMANS.md`, `docs/SURUM_DONDURMA.md`; `scripts/freeze_check.sh`.
 
 ### Değişti
+- Lisans: proje **Apache-2.0** altında yayımlanır. `LICENSE` ve `NOTICE` eklendi; alt crate'ler (`mekanzeka-terminal`, `mekanzeka-intent`, `mekanzeka-workspace`) MIT'ten Apache-2.0'a hizalandı. Kök crate ve SDK'lar zaten Apache-2.0'dı.
+- Belgeler: İngilizce `README.md` ve Türkçe `README.tr.md` eklendi; ekran görüntüleri `docs/images/`.
 - `WorkflowEntry` / `WorkflowRegistry` tek tanıma indirildi (`workflows::agent_tool`); `bridge::agent` yeniden dışa açar (katman kuralı: `workflows`, `bridge`'i import edemez).
 - `HttpTransport::send_to` `pub(crate)`; `remote_tool` karar mantığı saf fonksiyona çıkarıldı (testlerde `std::env::set_var` kullanılmaz; edition 2024'te `unsafe`).
 - `bench.yml`: `actions/cache@v5`, `actions/upload-artifact@v5` (Node 20 uyarısı).
