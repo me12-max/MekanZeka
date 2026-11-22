@@ -49,6 +49,13 @@ class AuthConfig {
     defaultValue: '',
   );
 
+  /// Google ile girişi açar. Google Cloud'da Android OAuth client'ı (paket adı +
+  /// imza SHA-1) tanımlanmadan açılırsa giriş platform hatasıyla biter; bu yüzden
+  /// varsayılan KAPALI. Açmak için: --dart-define=GOOGLE_SIGNIN_ENABLED=true
+  static const googleEnabled = bool.fromEnvironment('GOOGLE_SIGNIN_ENABLED');
+
+  static bool get googleConfigured => googleEnabled;
+
   static bool get githubConfigured => githubClientId.isNotEmpty;
 }
 
@@ -114,6 +121,13 @@ class AuthService {
   // ── Google ─────────────────────────────────────────────────
 
   Future<AuthUser> signInWithGoogle() async {
+    if (!AuthConfig.googleConfigured) {
+      throw AuthException(
+        'Google girişi yapılandırılmamış. '
+        'GOOGLE_SIGNIN_ENABLED=true dart-define ile açılmalı.',
+      );
+    }
+
     AppLog.breadcrumb('auth.google.start');
     final account = await _google.signIn();
     if (account == null) {

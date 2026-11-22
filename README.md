@@ -74,9 +74,9 @@ Download the APK from the **Artifacts** section of this CI run:
 - Downloading artifacts requires a GitHub sign-in, and artifacts expire after the repository's retention period.
 - APKs are split per ABI. Most modern phones need the **arm64-v8a** build.
 - Allow "install from unknown sources" for your browser or file manager, then open the APK.
-- **Guest mode** works out of the box. Google sign-in needs an OAuth client for `com.mekanzeka.app`, and GitHub sign-in is
-  disabled in CI builds (it needs `GITHUB_OAUTH_CLIENT_ID` at build time). Sign-in only sets a local identity; see
-  [Known limitations](#known-limitations).
+- **Guest mode** works out of the box. Google and GitHub sign-in are disabled in CI builds: they need build-time flags
+  (`GOOGLE_SIGNIN_ENABLED=true` plus a Google Cloud OAuth client for `com.mekanzeka.app`, and `GITHUB_OAUTH_CLIENT_ID`).
+  Sign-in only sets a local identity; see [Known limitations](#known-limitations).
 
 ## Run the server
 

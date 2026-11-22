@@ -29,6 +29,9 @@ Mobil öncelikli, sunucusuz kimlik. Desteklenen yöntemler:
 
 ### Google
 
+Google girişi varsayılan olarak **kapalıdır** (düğme “Google (yapılandırılmadı)” gösterir). Google Cloud
+OAuth client'ı hazır olunca derlemeye `--dart-define=GOOGLE_SIGNIN_ENABLED=true` ekleyin.
+
 1. [Google Cloud Console](https://console.cloud.google.com/) → OAuth client (Android + iOS).
 2. Android: paket adı + SHA-1 fingerprint ekle.
 3. İsteğe bağlı idToken doğrulama için Web client ID:

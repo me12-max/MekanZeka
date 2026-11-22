@@ -108,6 +108,9 @@ Future<void> _flush(WidgetTester tester) async {
   }
 }
 
+String get _googleLabel =>
+    AuthConfig.googleConfigured ? 'Google ile devam et' : 'Google (yapılandırılmadı)';
+
 FilledButton _filled(WidgetTester tester, String label) => tester.widget<FilledButton>(
       find
           .ancestor(
@@ -128,7 +131,7 @@ void main() {
       await _pumpScreen(tester, const LoginScreen(), _FakeAuthService());
 
       expect(find.text('MekanZeka'), findsOneWidget);
-      expect(find.text('Google ile devam et'), findsOneWidget);
+      expect(find.text(_googleLabel), findsOneWidget);
       expect(find.text('veya'), findsOneWidget);
       expect(find.text('Misafir olarak devam et'), findsOneWidget);
       expect(
@@ -138,7 +141,10 @@ void main() {
         findsOneWidget,
       );
       expect(find.byType(CircularProgressIndicator), findsNothing);
-      expect(_filled(tester, 'Google ile devam et').onPressed, isNotNull);
+      expect(
+        _filled(tester, _googleLabel).onPressed,
+        AuthConfig.googleConfigured ? isNotNull : isNull,
+      );
       expect(_guestButton(tester).onPressed, isNotNull);
     });
 
@@ -168,11 +174,23 @@ void main() {
       expect(state.isBusy, isFalse);
     });
 
+    // Google düğmesi yalnızca --dart-define=GOOGLE_SIGNIN_ENABLED=true ile açılır.
+    // Denetleyici akışları bu yüzden düğmeye değil doğrudan notifier'a verilerek sınanır.
+    testWidgets('Google yapılandırılmamışsa düğmesi devre dışıdır',
+        (tester) async {
+      if (AuthConfig.googleConfigured) return;
+      final fake = _FakeAuthService();
+      await _pumpScreen(tester, const LoginScreen(), fake);
+
+      expect(_filled(tester, 'Google (yapılandırılmadı)').onPressed, isNull);
+      expect(fake.googleCalls, 0);
+    });
+
     testWidgets('Google girişi başarılı olunca oturum açılır', (tester) async {
       final fake = _FakeAuthService();
       final container = await _pumpScreen(tester, const LoginScreen(), fake);
 
-      await tester.tap(find.text('Google ile devam et'));
+      await container.read(authControllerProvider.notifier).signInWithGoogle();
       await _flush(tester);
 
       expect(fake.googleCalls, 1);
@@ -181,20 +199,20 @@ void main() {
       expect(state.user?.provider, AuthProvider.google);
     });
 
-    testWidgets('Google hatası ekranda gösterilir ve düğmeler yeniden açılır',
+    testWidgets('Google hatası ekranda gösterilir ve girişler yeniden açılır',
         (tester) async {
       final fake = _FakeAuthService()
         ..onGoogle = () async => throw AuthException('Google access token alınamadı');
       final container = await _pumpScreen(tester, const LoginScreen(), fake);
 
-      await tester.tap(find.text('Google ile devam et'));
+      await container.read(authControllerProvider.notifier).signInWithGoogle();
       await _flush(tester);
 
       expect(find.text('Google access token alınamadı'), findsOneWidget);
       final state = container.read(authControllerProvider);
       expect(state.status, AuthStatus.unauthenticated);
       expect(state.isBusy, isFalse);
-      expect(_filled(tester, 'Google ile devam et').onPressed, isNotNull);
+      expect(_guestButton(tester).onPressed, isNotNull);
     });
 
     testWidgets('kullanıcı girişi iptal ederse hata gösterilmez',
@@ -204,7 +222,7 @@ void main() {
             () async => throw AuthCancelledException('Google girişi iptal edildi');
       final container = await _pumpScreen(tester, const LoginScreen(), fake);
 
-      await tester.tap(find.text('Google ile devam et'));
+      await container.read(authControllerProvider.notifier).signInWithGoogle();
       await _flush(tester);
 
       expect(find.text('Google girişi iptal edildi'), findsNothing);
@@ -220,14 +238,16 @@ void main() {
       final fake = _FakeAuthService()..onGoogle = () => completer.future;
       final container = await _pumpScreen(tester, const LoginScreen(), fake);
 
-      await tester.tap(find.text('Google ile devam et'));
+      final pending =
+          container.read(authControllerProvider.notifier).signInWithGoogle();
       await tester.pump();
 
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      expect(_filled(tester, 'Google ile devam et').onPressed, isNull);
+      expect(_filled(tester, _googleLabel).onPressed, isNull);
       expect(_guestButton(tester).onPressed, isNull);
 
       completer.complete(_user(AuthProvider.google, email: 'a@b.c'));
+      await pending;
       await _flush(tester);
 
       expect(find.byType(CircularProgressIndicator), findsNothing);

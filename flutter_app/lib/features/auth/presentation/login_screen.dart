@@ -85,9 +85,11 @@ class LoginScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 20),
                         _ProviderButton(
-                          label: 'Google ile devam et',
+                          label: AuthConfig.googleConfigured
+                              ? 'Google ile devam et'
+                              : 'Google (yapılandırılmadı)',
                           icon: Icons.g_mobiledata_rounded,
-                          enabled: !busy,
+                          enabled: !busy && AuthConfig.googleConfigured,
                           onPressed: () => ref
                               .read(authControllerProvider.notifier)
                               .signInWithGoogle(),

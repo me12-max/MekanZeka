@@ -73,9 +73,9 @@ APK'yı bu CI çalışmasının **Artifacts** bölümünden indirin:
 - Artifact indirmek için GitHub oturumu gerekir; artifact'lar deponun saklama süresi sonunda silinir.
 - APK'lar ABI'ye göre ayrılmıştır. Çoğu güncel telefon için **arm64-v8a** sürümü gerekir.
 - Tarayıcınız veya dosya yöneticiniz için "bilinmeyen kaynaklardan yükleme" iznini açın, sonra APK'yı açın.
-- **Misafir modu** kutudan çıktığı gibi çalışır. Google ile giriş için `com.mekanzeka.app` adlı bir OAuth istemcisi gerekir; GitHub
-  ile giriş CI derlemelerinde kapalıdır (derleme sırasında `GITHUB_OAUTH_CLIENT_ID` ister). Giriş yalnızca yerel bir kimlik
-  oluşturur; bkz. [Bilinen sınırlar](#bilinen-sınırlar).
+- **Misafir modu** kutudan çıktığı gibi çalışır. Google ve GitHub ile giriş CI derlemelerinde kapalıdır: derleme bayrağı ister
+  (`GOOGLE_SIGNIN_ENABLED=true` ve `com.mekanzeka.app` için Google Cloud OAuth istemcisi; `GITHUB_OAUTH_CLIENT_ID`). Giriş
+  yalnızca yerel bir kimlik oluşturur; bkz. [Bilinen sınırlar](#bilinen-sınırlar).
 
 ## Sunucuyu çalıştırın
 
