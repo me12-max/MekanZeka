@@ -67,11 +67,11 @@ Ayrıntılar: [`docs/MIMARI.md`](docs/MIMARI.md) (mimari) ve [`docs/GUVENLIK_MOD
 
 ## Android uygulamasını edinin
 
-APK'yı bu CI çalışmasının **Artifacts** bölümünden indirin:
-**<https://github.com/me12-max/MekanZeka/actions/runs/44911698927>**
+APK'yı **[Releases](https://github.com/me12-max/MekanZeka/releases)** sayfasından indirin. Her sürüm aynı anahtarla imzalanır ve
+bir `SHA256SUMS` dosyasıyla gelir; bu yüzden yeni sürüm öncekinin üzerine kurulur.
 
-- Artifact indirmek için GitHub oturumu gerekir; artifact'lar deponun saklama süresi sonunda silinir.
-- APK'lar ABI'ye göre ayrılmıştır. Çoğu güncel telefon için **arm64-v8a** sürümü gerekir.
+- Telefonunuza uygun APK'yı seçin: çoğu güncel telefon için **arm64-v8a**, eski 32 bit cihazlar için `armeabi-v7a`.
+- İsteğe bağlı: indirmeyi `sha256sum -c SHA256SUMS` ile doğrulayın.
 - Tarayıcınız veya dosya yöneticiniz için "bilinmeyen kaynaklardan yükleme" iznini açın, sonra APK'yı açın.
 - **Misafir modu** kutudan çıktığı gibi çalışır. Google ve GitHub ile giriş CI derlemelerinde kapalıdır: derleme bayrağı ister
   (`GOOGLE_SIGNIN_ENABLED=true` ve `com.mekanzeka.app` için Google Cloud OAuth istemcisi; `GITHUB_OAUTH_CLIENT_ID`). Giriş

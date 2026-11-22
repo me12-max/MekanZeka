@@ -68,11 +68,11 @@ Details: [`docs/MIMARI.md`](docs/MIMARI.md) (architecture) and [`docs/GUVENLIK_M
 
 ## Get the Android app
 
-Download the APK from the **Artifacts** section of this CI run:
-**<https://github.com/me12-max/MekanZeka/actions/runs/44911698927>**
+Download the APK from **[Releases](https://github.com/me12-max/MekanZeka/releases)**. Every release is signed with the same key
+and ships a `SHA256SUMS` file, so a new version installs over the previous one.
 
-- Downloading artifacts requires a GitHub sign-in, and artifacts expire after the repository's retention period.
-- APKs are split per ABI. Most modern phones need the **arm64-v8a** build.
+- Pick the APK for your phone: **arm64-v8a** for most modern phones, `armeabi-v7a` for older 32-bit devices.
+- Optional: verify the download with `sha256sum -c SHA256SUMS`.
 - Allow "install from unknown sources" for your browser or file manager, then open the APK.
 - **Guest mode** works out of the box. Google and GitHub sign-in are disabled in CI builds: they need build-time flags
   (`GOOGLE_SIGNIN_ENABLED=true` plus a Google Cloud OAuth client for `com.mekanzeka.app`, and `GITHUB_OAUTH_CLIENT_ID`).

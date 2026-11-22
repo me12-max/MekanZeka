@@ -7,6 +7,7 @@ Doğrulama notu: "doğrulandı" yalnız komutun çıktısı görülmüşse yazı
 ## [Yayımlanmamış] — Rust dondurma adayı
 
 ### Eklendi
+- Release: `v*` etiketi imzalı APK'ları (arm64-v8a, armeabi-v7a) derleyip `SHA256SUMS` ile GitHub Release'e koyar (alfa/beta/rc → pre-release). Debug imzalı yayın engellenir; etiket ↔ pubspec sürümü kontrol edilir. Bkz. `docs/RELEASE.md`.
 - Agent araçları bağlandı: `cluster_status`, `remote_execute_task` (`agents/tools/remote_tool.rs`) ve `workflow_start`, `workflow_status`, `workflow_list` (`workflows/agent_tool.rs`); `bridge/api/task.rs::append_task_tools` içinde kayıtlı. `remote_execute_task` `MEKANZEKA_CLUSTER_TOKEN` yoksa reddeder (fail-closed) ve her çağrıda onay ister.
 - FRB köprüsü: `terminal_shell_open`, `terminal_shell_run`, `terminal_shell_close` (Dart tarafı Actions codegen #5 ile üretildi).
 - Belgeler: `docs/MIMARI.md`, `docs/GITHUB.md`, `docs/GELISTIRME_VE_CI.md`, `docs/PERFORMANS.md`, `docs/SURUM_DONDURMA.md`; `scripts/freeze_check.sh`.

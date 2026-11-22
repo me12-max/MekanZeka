@@ -3,6 +3,7 @@ name: 🚀 Build Android APK
 on:
   push:
     branches: [main, develop, release/**]
+    tags: ['v*']
     paths-ignore:
       - '**.md'
       - 'docs/**'
@@ -14,10 +15,10 @@ on:
   workflow_dispatch:
 
 # Maliyet: push'ta yalnızca analiz+test çalışır; üst üste push'larda eski çalışma
-# iptal edilir. APK üreten çalışmalar ([apk] / elle / release) iptal EDİLMEZ.
+# iptal edilir. APK üreten çalışmalar ([apk] / elle / release dalı / v* etiketi) iptal EDİLMEZ.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' && !contains(github.event.head_commit.message, '[apk]') && !startsWith(github.ref, 'refs/heads/release/') }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' && !contains(github.event.head_commit.message, '[apk]') && !startsWith(github.ref, 'refs/heads/release/') && !startsWith(github.ref, 'refs/tags/') }}
 
 permissions:
   contents: read
@@ -193,9 +194,9 @@ jobs:
     runs-on: ubuntu-24.04
     needs: codegen
     timeout-minutes: 60
-    # Maliyet: Rust derleme + APK yalnızca elle / [apk] / release dalında.
+    # Maliyet: Rust derleme + APK yalnızca elle / [apk] / release dalında / v* etiketinde.
     # build-apk bu işe bağlı olduğu için o da otomatik atlanır.
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[apk]') || startsWith(github.ref, 'refs/heads/release/')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[apk]') || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')
 
     strategy:
       fail-fast: false
@@ -392,6 +393,19 @@ jobs:
         working-directory: flutter_app
         run: flutter pub get
 
+      - name: 🏷️ Etiket ↔ pubspec sürüm kontrolü
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: flutter_app
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          CORE="${TAG%%-*}"
+          VER="$(sed -n 's/^version: *\([0-9][0-9.]*\).*/\1/p' pubspec.yaml | head -n1)"
+          if [ "$CORE" != "$VER" ]; then
+            echo "::error title=Sürüm uyuşmazlığı::Etiket ${GITHUB_REF_NAME} (çekirdek ${CORE}) ile flutter_app/pubspec.yaml sürümü (${VER}) aynı olmalı. pubspec'i güncelleyip etiketi yeniden oluşturun."
+            exit 1
+          fi
+          echo "Sürüm tutarlı: ${GITHUB_REF_NAME} ↔ pubspec ${VER}"
+
       - name: 🔐 Release keystore (optional secrets)
         working-directory: flutter_app
         env:
@@ -399,6 +413,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') }}
         run: |
           if [ -n "${KEYSTORE_BASE64:-}" ]; then
             # Telefondan girilen secret'larda sık görülen görünmez karakterleri (satır sonu,
@@ -433,6 +448,10 @@ jobs:
           EOF
             echo "Release keystore configured"
           else
+            if [ "${IS_RELEASE:-false}" = "true" ]; then
+              echo "::error title=Release imzası yok::KEYSTORE_BASE64 secret'ı tanımlı değil; v* etiketi debug imzalı APK yayınlayamaz."
+              exit 1
+            fi
             echo "::warning title=Debug imzası::KEYSTORE_BASE64 secret'ı yok — APK debug anahtarıyla imzalanıyor (yalnızca geliştirme/test için)."
           fi
 
@@ -534,3 +553,108 @@ jobs:
             echo "" >> $GITHUB_STEP_SUMMARY
             echo "</details>" >> $GITHUB_STEP_SUMMARY
           fi
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # RELEASE: yalnızca v* etiketinde. İmzalı APK'ları doğrular, adlandırır,
+  # SHA256SUMS üretir ve GitHub Release'e (alfa/beta/rc ise pre-release) koyar.
+  # Artifact'lar 3 gün sonra silinir; Release dosyaları kalıcıdır.
+  # ─────────────────────────────────────────────────────────────────────────
+  release:
+    name: 🚢 GitHub Release
+    runs-on: ubuntu-24.04
+    needs: build-apk
+    if: startsWith(github.ref, 'refs/tags/v')
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v5
+
+      - name: 📥 APK artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: mekanzeka-apk-${{ github.run_number }}
+          path: dist
+
+      - name: 🔏 İmzayı doğrula, adlandır, SHA256SUMS üret
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          cd dist
+          shopt -s nullglob
+          apks=(app-*-release.apk)
+          if [ "${#apks[@]}" -eq 0 ]; then
+            echo "::error title=APK yok::dist/ içinde app-*-release.apk bulunamadı."
+            exit 1
+          fi
+          APKSIGNER="$(ls -1 "${ANDROID_HOME:-/nonexistent}"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -n1 || true)"
+          FP=""
+          for f in "${apks[@]}"; do
+            abi="$(printf '%s' "$f" | sed -E 's/^app-(.*)-release\.apk$/\1/')"
+            # Yalnızca Rust .so'su derlenen ABI'ler yayınlanır (x86_64 APK'sında yerel kütüphane yok).
+            case "$abi" in
+              arm64-v8a|armeabi-v7a) ;;
+              *) echo "::notice title=Atlandı::$f (bu ABI için yerel kütüphane derlenmiyor)"; rm -f "$f"; continue ;;
+            esac
+            new="mekanzeka-${TAG}-${abi}.apk"
+            mv "$f" "$new"
+            if [ -n "$APKSIGNER" ]; then
+              certs="$("$APKSIGNER" verify --print-certs "$new")"
+              printf '%s\n' "$certs" | grep -E 'Signer #1 certificate (DN|SHA-256)' || true
+              if printf '%s' "$certs" | grep -qi 'Android Debug'; then
+                echo "::error title=Debug imzası::$new debug anahtarıyla imzalanmış; yayın iptal."
+                exit 1
+              fi
+              FP="$(printf '%s\n' "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n1)"
+            else
+              echo "::warning title=apksigner yok::İmza doğrulanamadı (build-tools bulunamadı)."
+            fi
+          done
+          if ! ls mekanzeka-*.apk >/dev/null 2>&1; then
+            echo "::error title=APK yok::Yayınlanacak arm64-v8a / armeabi-v7a APK'sı bulunamadı."
+            exit 1
+          fi
+          sha256sum mekanzeka-*.apk > SHA256SUMS
+          cat SHA256SUMS
+          echo "FP=${FP}" >> "$GITHUB_ENV"
+
+      - name: 📝 Sürüm notları
+        run: |
+          cat > notes.md <<'MD'
+          ## MekanZeka @TAG@ — erken önizleme / early preview
+
+          **EN:** Alpha release, not production-hardened. Read the *Known limitations* section of the README first.
+          **TR:** Alfa sürüm; üretim için sertleştirilmemiştir. Önce README'deki *Bilinen sınırlar* bölümünü okuyun.
+
+          ### Install / Kurulum
+          1. Pick the APK for your phone / Telefonunuza uygun APK'yı seçin: **arm64-v8a** (most modern phones / çoğu güncel telefon) or `armeabi-v7a` (older 32-bit / eski 32-bit).
+          2. Optional / İsteğe bağlı: `sha256sum -c SHA256SUMS`
+          3. Allow "install from unknown sources" / "Bilinmeyen kaynaklardan yükleme" iznini açıp APK'yı açın.
+
+          Signing certificate SHA-256 / İmza sertifikası SHA-256: `@FP@`
+
+          Changelog: [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/@TAG@/CHANGELOG.md)
+          MD
+          sed -i "s|@TAG@|${TAG}|g; s|@FP@|${FP:-bilinmiyor}|g" notes.md
+        env:
+          TAG: ${{ github.ref_name }}
+
+      - name: 🚢 Release oluştur / güncelle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          PRE=""
+          case "$TAG" in *-*) PRE="--prerelease" ;; esac
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/mekanzeka-*.apk dist/SHA256SUMS --clobber
+          else
+            gh release create "$TAG" dist/mekanzeka-*.apk dist/SHA256SUMS \
+              --title "MekanZeka $TAG" --notes-file notes.md --verify-tag $PRE
+          fi
+          echo "## 🚢 Release: $TAG" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/${{ github.repository }}/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
