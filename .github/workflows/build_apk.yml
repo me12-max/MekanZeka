@@ -227,7 +227,7 @@ jobs:
           echo "FRB content hash: $HASH"
 
       - name: ☕ Java 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -355,7 +355,7 @@ jobs:
           path: .
 
       - name: ☕ Java 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '17'
           distribution: 'temurin'
