@@ -1,4 +1,10 @@
-# Haftalık bağımlılık güncellemeleri. Güvenlik güncellemeleri ayrıca (Settings → Code security) etkinleştirilir.
+# Dependabot.
+#
+# Alfa aşamasında Rust ve Flutter için SÜRÜM güncelleme PR'ları kapalıdır
+# (open-pull-requests-limit: 0). Güvenlik güncellemeleri etkilenmez: Settings → Code security
+# altında "Dependabot security updates" açıkken uyarılar için PR açılmaya devam eder.
+# Sürüm güncellemelerini açmak için limiti 5'e çıkarın; büyük sürüm atlamaları
+# (ör. flutter_riverpod 2→3, notify 6→7) kod değişikliği gerektirdiğinden elle ve planlı yapılır.
 version: 2
 updates:
   - package-ecosystem: cargo
@@ -6,43 +12,40 @@ updates:
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     commit-message:
       prefix: "deps(rust)"
-    groups:
-      rust-minor-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    ignore:
-      # wasmtime büyük sürümleri toolchain/feature uyumu gerektirir; elle yükseltilir.
-      - dependency-name: "wasmtime*"
-        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: pub
     directory: "/flutter_app"
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     commit-message:
       prefix: "deps(flutter)"
-    groups:
-      flutter-minor-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
 
+  # Düşük gürültü: tüm Actions güncellemeleri tek PR'da.
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
       day: monday
+    open-pull-requests-limit: 2
     commit-message:
       prefix: "deps(ci)"
+    groups:
+      github-actions:
+        patterns: ["*"]
 
   - package-ecosystem: docker
     directory: "/"
     schedule:
       interval: weekly
       day: monday
+    open-pull-requests-limit: 2
     commit-message:
       prefix: "deps(docker)"
+    groups:
+      docker:
+        patterns: ["*"]
