@@ -431,6 +431,9 @@ jobs:
               echo "::error title=Keystore doğrulanamadı::$(printf '%s' "$info" | tail -n 1) — KEYSTORE_BASE64, KEYSTORE_PASSWORD ve KEY_ALIAS secret'larını kontrol edin."
               exit 1
             fi
+            # Release notu için sertifika SHA-256 parmak izi (keystore'dan; apksigner çıktısına bağımlı değil).
+            printf '%s\n' "$info" | sed -n 's/.*Certificate fingerprint (SHA-256): *//p' | head -n1 \
+              > "${RUNNER_TEMP:-/tmp}/signing-cert-sha256.txt" || true
             # PKCS12'de (varsayılan) anahtar parolası mağaza parolasıyla aynıdır.
             # (-alias verilince keytool başlık yazmaz; tür için ayrıca sorgula.)
             if [ "$KP" != "$SP" ] && keytool -list -keystore android/app/upload-keystore.jks \
@@ -463,6 +466,16 @@ jobs:
             --split-per-abi \
             --build-number=${{ github.run_number }}
 
+      - name: 🔏 İmza parmak izini APK'ların yanına koy
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          f="${RUNNER_TEMP}/signing-cert-sha256.txt"
+          if [ -s "$f" ]; then
+            cp "$f" flutter_app/build/app/outputs/flutter-apk/signing-cert-sha256.txt
+          else
+            echo "::warning title=Parmak izi::signing-cert-sha256.txt üretilemedi; release notu apksigner'a güvenecek."
+          fi
+
       - name: 🧹 Keystore temizle
         if: always()
         working-directory: flutter_app
@@ -472,7 +485,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: mekanzeka-apk-${{ github.run_number }}
-          path: flutter_app/build/app/outputs/flutter-apk/*.apk
+          path: |
+            flutter_app/build/app/outputs/flutter-apk/*.apk
+            flutter_app/build/app/outputs/flutter-apk/signing-cert-sha256.txt
           retention-days: 3
 
       - name: 📋 Cihaz smoke checklist hazırla
@@ -591,7 +606,7 @@ jobs:
             exit 1
           fi
           APKSIGNER="$(ls -1 "${ANDROID_HOME:-/nonexistent}"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -n1 || true)"
-          FP=""
+          FP_APK=""
           for f in "${apks[@]}"; do
             abi="$(printf '%s' "$f" | sed -E 's/^app-(.*)-release\.apk$/\1/')"
             # Yalnızca Rust .so'su derlenen ABI'ler yayınlanır (x86_64 APK'sında yerel kütüphane yok).
@@ -603,12 +618,12 @@ jobs:
             mv "$f" "$new"
             if [ -n "$APKSIGNER" ]; then
               certs="$("$APKSIGNER" verify --print-certs "$new")"
-              printf '%s\n' "$certs" | grep -E 'Signer #1 certificate (DN|SHA-256)' || true
+              printf '%s\n' "$certs" | grep -iE 'certificate (DN|SHA-256)' || echo "(apksigner çıktısı)"
               if printf '%s' "$certs" | grep -qi 'Android Debug'; then
                 echo "::error title=Debug imzası::$new debug anahtarıyla imzalanmış; yayın iptal."
                 exit 1
               fi
-              FP="$(printf '%s\n' "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n1)"
+              FP_APK="$(printf '%s\n' "$certs" | grep -i 'SHA-256 digest' | head -n1 | sed 's/^[^:]*: *//' || true)"
             else
               echo "::warning title=apksigner yok::İmza doğrulanamadı (build-tools bulunamadı)."
             fi
@@ -619,6 +634,18 @@ jobs:
           fi
           sha256sum mekanzeka-*.apk > SHA256SUMS
           cat SHA256SUMS
+          # Parmak izi: keystore'dan gelen (iki nokta üst üste biçimli) öncelikli; apksigner ile çapraz kontrol.
+          FP=""
+          if [ -s signing-cert-sha256.txt ]; then FP="$(tr -d '\r\n ' < signing-cert-sha256.txt)"; fi
+          if [ -n "$FP" ] && [ -n "$FP_APK" ]; then
+            a="$(printf '%s' "$FP" | tr -d ':' | tr 'A-F' 'a-f')"; b="$(printf '%s' "$FP_APK" | tr -d ': ' | tr 'A-F' 'a-f')"
+            if [ "$a" != "$b" ]; then
+              echo "::error title=İmza uyuşmazlığı::APK'nın sertifika parmak izi keystore ile eşleşmiyor."
+              exit 1
+            fi
+          fi
+          [ -n "$FP" ] || FP="$FP_APK"
+          if [ -z "$FP" ]; then echo "::warning title=Parmak izi::Sertifika parmak izi belirlenemedi."; fi
           echo "FP=${FP}" >> "$GITHUB_ENV"
 
       - name: 📝 Sürüm notları
@@ -636,9 +663,15 @@ jobs:
 
           Signing certificate SHA-256 / İmza sertifikası SHA-256: `@FP@`
 
+          ### SHA-256 (APK)
+          ```
+          @SUMS@
+          ```
+
           Changelog: [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/@TAG@/CHANGELOG.md)
           MD
           sed -i "s|@TAG@|${TAG}|g; s|@FP@|${FP:-bilinmiyor}|g" notes.md
+          sed -i -e '/@SUMS@/{r dist/SHA256SUMS' -e 'd}' notes.md
         env:
           TAG: ${{ github.ref_name }}
 
