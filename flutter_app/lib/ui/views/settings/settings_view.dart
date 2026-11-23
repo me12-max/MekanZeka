@@ -16,6 +16,7 @@ import '../../../state/app_state.dart';
 import '../../../state/editor_state.dart';
 import '../../../state/workbench_state.dart';
 import '../../design/mekan_theme.dart';
+import 'language_selector.dart';
 import '../../shell/responsive.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -168,6 +169,11 @@ class SettingsView extends StatelessWidget {
               ),
             ],
           ),
+        ),
+
+        LanguageSelector(
+          value: _wb.effectiveLocale,
+          onChanged: (v) => _patch((w) => w.copyWith(locale: v)),
         ),
 
         const SizedBox(height: MekanSpacing.lg),

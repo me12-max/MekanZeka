@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../auth/domain/auth_state.dart';
 import '../../auth/domain/auth_user.dart';
 import '../../auth/presentation/auth_providers.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../ui/design/mekan_theme.dart';
 
 /// Ayarlar ekranındaki hesap özeti + çıkış.
@@ -18,7 +19,12 @@ class AccountSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authControllerProvider);
     final t = MekanThemeTokens.of(context);
+    final l = context.l10n;
     final user = auth.user;
+    // Misafir adı depoda sabit bir dizge olarak durabilir; ekranda daima seçili dilde gösterilir.
+    final label = user == null
+        ? l.accountNoSession
+        : (user.isGuest ? l.accountGuestName : user.label);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -26,7 +32,7 @@ class AccountSection extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.only(bottom: MekanSpacing.sm),
           child: Text(
-            'HESAP',
+            l.accountSection,
             style: MekanTypography.uiMicro.copyWith(
               color: t.textSecondary,
               letterSpacing: 0.7,
@@ -47,14 +53,14 @@ class AccountSection extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  _UserAvatar(user: user, size: 40),
+                  _UserAvatar(user: user, label: label, size: 40),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          user?.label ?? 'Oturum yok',
+                          label,
                           style: MekanTypography.uiBody.copyWith(
                             color: t.textPrimary,
                             fontWeight: FontWeight.w600,
@@ -62,7 +68,7 @@ class AccountSection extends ConsumerWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          _subtitleFor(auth),
+                          _subtitleFor(auth, l),
                           style: MekanTypography.uiCaption
                               .copyWith(color: t.textTertiary),
                         ),
@@ -82,20 +88,18 @@ class AccountSection extends ConsumerWidget {
                             final ok = await showDialog<bool>(
                               context: context,
                               builder: (ctx) => AlertDialog(
-                                title: const Text('Çıkış yap'),
-                                content: const Text(
-                                  'Oturum kapatılacak. Yerel çalışma alanı silinmez.',
-                                ),
+                                title: Text(l.accountSignOut),
+                                content: Text(l.accountSignOutBody),
                                 actions: [
                                   TextButton(
                                     onPressed: () =>
                                         Navigator.of(ctx).pop(false),
-                                    child: const Text('Vazgeç'),
+                                    child: Text(l.accountCancel),
                                   ),
                                   FilledButton(
                                     onPressed: () =>
                                         Navigator.of(ctx).pop(true),
-                                    child: const Text('Çıkış yap'),
+                                    child: Text(l.accountSignOut),
                                   ),
                                 ],
                               ),
@@ -107,7 +111,7 @@ class AccountSection extends ConsumerWidget {
                             }
                           },
                     icon: const Icon(Icons.logout, size: 18),
-                    label: const Text('Çıkış yap'),
+                    label: Text(l.accountSignOut),
                   ),
                 ),
               ],
@@ -118,24 +122,25 @@ class AccountSection extends ConsumerWidget {
     );
   }
 
-  String _subtitleFor(AuthState auth) {
+  String _subtitleFor(AuthState auth, AppLocalizations l) {
     final user = auth.user;
-    if (user == null) return 'Giriş yapılmadı';
+    if (user == null) return l.accountNotSignedIn;
     switch (user.provider) {
       case AuthProvider.google:
-        return user.email ?? 'Google hesabı';
+        return user.email ?? l.accountGoogle;
       case AuthProvider.github:
-        return user.email ?? 'GitHub hesabı';
+        return user.email ?? l.accountGithub;
       case AuthProvider.guest:
-        return 'Misafir modu — kimlik kaydedilmez';
+        return l.accountGuestMode;
     }
   }
 }
 
 class _UserAvatar extends StatelessWidget {
-  const _UserAvatar({required this.user, this.size = 32});
+  const _UserAvatar({required this.user, required this.label, this.size = 32});
 
   final AuthUser? user;
+  final String label;
   final double size;
 
   @override
@@ -149,7 +154,7 @@ class _UserAvatar extends StatelessWidget {
         backgroundColor: t.chrome,
       );
     }
-    final raw = user?.label.trim() ?? '';
+    final raw = user == null ? '' : label.trim();
     final letter = raw.isNotEmpty ? raw[0].toUpperCase() : '?';
     return CircleAvatar(
       radius: size / 2,

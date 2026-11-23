@@ -33,6 +33,16 @@ abstract class AppLocalizations {
     Locale('tr'),
   ];
 
+  String get accountCancel;
+  String get accountGithub;
+  String get accountGoogle;
+  String get accountGuestMode;
+  String get accountGuestName;
+  String get accountNoSession;
+  String get accountNotSignedIn;
+  String get accountSection;
+  String get accountSignOut;
+  String get accountSignOutBody;
   String get active;
   String get activeModel;
   String get activityBar;
@@ -300,6 +310,8 @@ abstract class AppLocalizations {
   String get keepLocal;
   String get keyboardShortcuts;
   String get kindLabel;
+  String get language;
+  String get languageSubtitle;
   String get leader;
   String get leave;
   String get leavingLosesChanges;
@@ -308,6 +320,16 @@ abstract class AppLocalizations {
   String get listModels;
   String get live;
   String get loading;
+  String get loginGithub;
+  String get loginGithubUnconfigured;
+  String get loginGoogle;
+  String get loginGoogleUnconfigured;
+  String get loginGuest;
+  String get loginGuestNote;
+  String get loginOr;
+  String get loginPanelSubtitle;
+  String get loginPanelTitle;
+  String get loginTagline;
   String get logsTitle;
   String get lspStartBody;
   String get lspStartTitle;

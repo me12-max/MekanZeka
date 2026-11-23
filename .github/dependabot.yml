@@ -1,0 +1,48 @@
+# Haftalık bağımlılık güncellemeleri. Güvenlik güncellemeleri ayrıca (Settings → Code security) etkinleştirilir.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps(rust)"
+    groups:
+      rust-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # wasmtime büyük sürümleri toolchain/feature uyumu gerektirir; elle yükseltilir.
+      - dependency-name: "wasmtime*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: pub
+    directory: "/flutter_app"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps(flutter)"
+    groups:
+      flutter-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "deps(ci)"
+
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "deps(docker)"

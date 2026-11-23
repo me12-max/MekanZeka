@@ -183,8 +183,8 @@ class _MekanZekaAppState extends State<MekanZekaApp> {
       theme: buildMekanTheme(brightness: Brightness.light),
       darkTheme: buildMekanTheme(brightness: Brightness.dark),
       themeMode: themeMode,
-      // Default product locale until a Settings language picker is added.
-      locale: const Locale('tr'),
+      // Varsayılan dil İngilizce; Ayarlar → Dil ile değiştirilir (WorkbenchLayoutState.locale).
+      locale: Locale(application?.state.workbench.effectiveLocale ?? 'en'),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       builder: (context, child) {

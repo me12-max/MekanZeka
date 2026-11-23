@@ -14,6 +14,7 @@ import 'package:mekanzeka_app/features/auth/domain/auth_user.dart';
 import 'package:mekanzeka_app/features/auth/presentation/auth_providers.dart';
 import 'package:mekanzeka_app/features/auth/presentation/login_screen.dart';
 import 'package:mekanzeka_app/features/settings/presentation/account_section.dart';
+import 'package:mekanzeka_app/l10n/app_localizations.dart';
 
 AuthUser _user(
   AuthProvider provider, {
@@ -83,8 +84,9 @@ class _FakeAuthService implements AuthService {
 Future<ProviderContainer> _pumpScreen(
   WidgetTester tester,
   Widget screen,
-  _FakeAuthService fake,
-) async {
+  _FakeAuthService fake, {
+  Locale locale = const Locale('tr'),
+}) async {
   tester.view.physicalSize = const Size(900, 1600);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -92,7 +94,12 @@ Future<ProviderContainer> _pumpScreen(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [authServiceProvider.overrideWithValue(fake)],
-      child: MaterialApp(home: screen),
+      child: MaterialApp(
+        locale: locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: screen,
+      ),
     ),
   );
   await _flush(tester);
@@ -146,6 +153,27 @@ void main() {
         AuthConfig.googleConfigured ? isNotNull : isNull,
       );
       expect(_guestButton(tester).onPressed, isNotNull);
+    });
+
+    testWidgets('İngilizce dilinde metinler İngilizce görünür', (tester) async {
+      await _pumpScreen(
+        tester,
+        const LoginScreen(),
+        _FakeAuthService(),
+        locale: const Locale('en'),
+      );
+
+      expect(find.text('Auditable AI coding agent'), findsOneWidget);
+      expect(find.text('Sign in to continue'), findsOneWidget);
+      expect(
+        find.text(AuthConfig.googleConfigured
+            ? 'Continue with Google'
+            : 'Google (not configured)'),
+        findsOneWidget,
+      );
+      expect(find.text('or'), findsOneWidget);
+      expect(find.text('Continue as guest'), findsOneWidget);
+      expect(find.text('Misafir olarak devam et'), findsNothing);
     });
 
     testWidgets('GitHub yapılandırılmamışsa düğmesi devre dışıdır',
@@ -287,6 +315,21 @@ void main() {
       expect(find.text('Giriş yapılmadı'), findsOneWidget);
       expect(find.text('?'), findsOneWidget);
       expect(find.text('Çıkış yap'), findsNothing);
+    });
+
+    testWidgets('İngilizce: misafir adı, alt metin ve çıkış metni yerelleşir',
+        (tester) async {
+      // Depoda 'Misafir' yazsa bile ekranda seçili dilde gösterilir.
+      final fake = _FakeAuthService()
+        ..restored = _user(AuthProvider.guest, displayName: 'Misafir');
+      await _pumpScreen(tester, host(), fake, locale: const Locale('en'));
+
+      expect(find.text('ACCOUNT'), findsOneWidget);
+      expect(find.text('Guest'), findsOneWidget);
+      expect(find.text('G'), findsOneWidget);
+      expect(find.text('Guest mode — identity is not saved'), findsOneWidget);
+      expect(find.text('Sign out'), findsOneWidget);
+      expect(find.text('Misafir'), findsNothing);
     });
 
     testWidgets('misafir kullanıcı: etiket, alt metin, avatar harfi',

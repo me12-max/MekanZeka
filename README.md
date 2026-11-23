@@ -159,7 +159,8 @@ cost; they are not WASM execution times.
 - The audit chain is verified over an in-memory window; deleting the newest events is only detected if you keep the head
   hash externally.
 - Terminal support is validated on Linux and Android (Termux) only; Windows and macOS are not.
-- Most documentation under `docs/` is currently in Turkish.
+- The app UI is English by default with a Turkish option (Settings → Language); a part of the in-app text (audit labels, task and file
+  screens) is still Turkish only. Most documentation under `docs/` is also Turkish.
 
 The full list is in [`docs/GUVENLIK_MODELI.md`](docs/GUVENLIK_MODELI.md) §8.
 
@@ -176,8 +177,14 @@ The full list is in [`docs/GUVENLIK_MODELI.md`](docs/GUVENLIK_MODELI.md) §8.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please run the checks in [Develop](#develop) first. Contributions are licensed under
-Apache-2.0 (section 5 of the license).
+Issues and pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow and the checks to run; a good
+first contribution is moving the remaining Turkish-only UI text into the ARB files. Questions and ideas are welcome in
+[Discussions](https://github.com/me12-max/MekanZeka/discussions). Contributions are licensed under Apache-2.0 (section 5 of the license).
+
+## Security
+
+Please report vulnerabilities **privately** (Security tab, "Report a vulnerability"), not as public issues. Details and scope:
+[`SECURITY.md`](SECURITY.md).
 
 ## License
 

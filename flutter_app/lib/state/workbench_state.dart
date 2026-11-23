@@ -15,6 +15,7 @@ class WorkbenchLayoutState {
     this.density = 'standard',
     this.windowMode = 'workbench',
     this.themeMode = 'light',
+    this.locale = 'en',
   });
 
   final bool activityBarVisible;
@@ -30,6 +31,15 @@ class WorkbenchLayoutState {
 
   /// `light` | `dark` | `system` — persisted with layout.
   final String themeMode;
+
+  /// Arayüz dili: `en` (varsayılan) | `tr` — layout ile birlikte saklanır.
+  final String locale;
+
+  static const List<String> supportedLocaleCodes = ['en', 'tr'];
+
+  /// Desteklenmeyen/bozuk kayıt İngilizceye düşer.
+  String get effectiveLocale =>
+      supportedLocaleCodes.contains(locale) ? locale : 'en';
 
   static const double sidebarMin = 160;
   static const double sidebarMax = 480;
@@ -55,6 +65,7 @@ class WorkbenchLayoutState {
     String? density,
     String? windowMode,
     String? themeMode,
+    String? locale,
   }) {
     return WorkbenchLayoutState(
       activityBarVisible: activityBarVisible ?? this.activityBarVisible,
@@ -69,6 +80,7 @@ class WorkbenchLayoutState {
       density: density ?? this.density,
       windowMode: windowMode ?? this.windowMode,
       themeMode: themeMode ?? this.themeMode,
+      locale: locale ?? this.locale,
     );
   }
 
@@ -84,6 +96,7 @@ class WorkbenchLayoutState {
         'density': density,
         'windowMode': windowMode,
         'themeMode': themeMode,
+        'locale': locale,
       };
 
   factory WorkbenchLayoutState.fromJson(Map<String, dynamic> json) {
@@ -102,6 +115,7 @@ class WorkbenchLayoutState {
       density: json['density'] as String? ?? 'standard',
       windowMode: json['windowMode'] as String? ?? 'workbench',
       themeMode: json['themeMode'] as String? ?? 'light',
+      locale: json['locale'] as String? ?? 'en',
     );
   }
 
@@ -119,7 +133,8 @@ class WorkbenchLayoutState {
           statusBarVisible == other.statusBarVisible &&
           density == other.density &&
           windowMode == other.windowMode &&
-          themeMode == other.themeMode;
+          themeMode == other.themeMode &&
+          locale == other.locale;
 
   @override
   int get hashCode => Object.hash(
@@ -134,5 +149,6 @@ class WorkbenchLayoutState {
         density,
         windowMode,
         themeMode,
+        locale,
       );
 }

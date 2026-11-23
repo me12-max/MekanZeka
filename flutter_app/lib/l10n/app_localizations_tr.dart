@@ -4,6 +4,26 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([super.localeName = 'tr']);
 
   @override
+  String get accountCancel => 'Vazgeç';
+  @override
+  String get accountGithub => 'GitHub hesabı';
+  @override
+  String get accountGoogle => 'Google hesabı';
+  @override
+  String get accountGuestMode => 'Misafir modu — kimlik kaydedilmez';
+  @override
+  String get accountGuestName => 'Misafir';
+  @override
+  String get accountNoSession => 'Oturum yok';
+  @override
+  String get accountNotSignedIn => 'Giriş yapılmadı';
+  @override
+  String get accountSection => 'HESAP';
+  @override
+  String get accountSignOut => 'Çıkış yap';
+  @override
+  String get accountSignOutBody => 'Oturum kapatılacak. Yerel çalışma alanı silinmez.';
+  @override
   String get active => 'Aktif';
   @override
   String get activeModel => 'Aktif Model';
@@ -538,6 +558,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get kindLabel => 'Tür:';
   @override
+  String get language => 'Dil';
+  @override
+  String get languageSubtitle => 'Uygulama arayüzünün dili';
+  @override
   String get leader => 'Lider';
   @override
   String get leave => 'Çık';
@@ -553,6 +577,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String get live => 'Canlı';
   @override
   String get loading => 'Yükleniyor…';
+  @override
+  String get loginGithub => 'GitHub ile devam et';
+  @override
+  String get loginGithubUnconfigured => 'GitHub (yapılandırılmadı)';
+  @override
+  String get loginGoogle => 'Google ile devam et';
+  @override
+  String get loginGoogleUnconfigured => 'Google (yapılandırılmadı)';
+  @override
+  String get loginGuest => 'Misafir olarak devam et';
+  @override
+  String get loginGuestNote => 'Misafir modunda tüm özellikler çalışır; kimlik kaydedilmez.';
+  @override
+  String get loginOr => 'veya';
+  @override
+  String get loginPanelSubtitle => 'Hesabın yalnızca bu cihazda tutulur. Sunucu yok.';
+  @override
+  String get loginPanelTitle => 'Devam etmek için giriş yap';
+  @override
+  String get loginTagline => 'Denetlenebilir AI kodlama agent’ı';
   @override
   String get logsTitle => 'Log';
   @override

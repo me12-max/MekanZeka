@@ -4,6 +4,26 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([super.localeName = 'en']);
 
   @override
+  String get accountCancel => 'Cancel';
+  @override
+  String get accountGithub => 'GitHub account';
+  @override
+  String get accountGoogle => 'Google account';
+  @override
+  String get accountGuestMode => 'Guest mode — identity is not saved';
+  @override
+  String get accountGuestName => 'Guest';
+  @override
+  String get accountNoSession => 'No session';
+  @override
+  String get accountNotSignedIn => 'Not signed in';
+  @override
+  String get accountSection => 'ACCOUNT';
+  @override
+  String get accountSignOut => 'Sign out';
+  @override
+  String get accountSignOutBody => 'You will be signed out. Your local workspace is not deleted.';
+  @override
   String get active => 'Active';
   @override
   String get activeModel => 'Active model';
@@ -538,6 +558,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get kindLabel => 'Type:';
   @override
+  String get language => 'Language';
+  @override
+  String get languageSubtitle => 'Language of the app interface';
+  @override
   String get leader => 'Leader';
   @override
   String get leave => 'Leave';
@@ -553,6 +577,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get live => 'Live';
   @override
   String get loading => 'Loading…';
+  @override
+  String get loginGithub => 'Continue with GitHub';
+  @override
+  String get loginGithubUnconfigured => 'GitHub (not configured)';
+  @override
+  String get loginGoogle => 'Continue with Google';
+  @override
+  String get loginGoogleUnconfigured => 'Google (not configured)';
+  @override
+  String get loginGuest => 'Continue as guest';
+  @override
+  String get loginGuestNote => 'Guest mode has every feature; your identity is not saved.';
+  @override
+  String get loginOr => 'or';
+  @override
+  String get loginPanelSubtitle => 'Your account is kept on this device only. There is no server.';
+  @override
+  String get loginPanelTitle => 'Sign in to continue';
+  @override
+  String get loginTagline => 'Auditable AI coding agent';
   @override
   String get logsTitle => 'Logs';
   @override

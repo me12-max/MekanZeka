@@ -1,0 +1,81 @@
+name: Bug report / Hata bildirimi
+description: Something does not work as expected / Beklendiği gibi çalışmayan bir şey
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Security problems:** do not use this form, see [SECURITY.md](https://github.com/me12-max/MekanZeka/blob/main/SECURITY.md).
+        Please remove API keys, tokens and personal data from anything you paste.
+  - type: input
+    id: version
+    attributes:
+      label: Version / Sürüm
+      description: Release tag (for example v0.1.0-alpha.1) or commit hash
+      placeholder: v0.1.0-alpha.1
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android arm64-v8a
+        - Android armeabi-v7a
+        - Server (Linux)
+        - Server (Docker)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Alan
+      options:
+        - App UI
+        - Agent and approvals
+        - Terminal
+        - Workspace and files
+        - GitHub integration
+        - Audit log
+        - WASM runtime
+        - Server / API
+        - Build and CI
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened? / Ne oldu?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / Ne bekliyordunuz?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Yeniden üretme adımları
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots / Log veya ekran görüntüsü
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues first
+          required: true
+        - label: I removed secrets and personal data from this report
+          required: true

@@ -157,7 +157,8 @@ değildir.
 - Denetim zinciri bellekteki bir pencere üzerinde doğrulanır; en yeni olayların silinmesi ancak baş hash'i dışarıda saklarsanız fark
   edilir.
 - Terminal desteği yalnızca Linux ve Android'de (Termux) doğrulanmıştır; Windows ve macOS doğrulanmamıştır.
-- `docs/` altındaki belgelerin çoğu şu an Türkçedir.
+- Uygulama arayüzü varsayılan olarak İngilizcedir, Türkçe seçeneği vardır (Ayarlar → Dil); uygulama içi metinlerin bir kısmı (denetim
+  etiketleri, görev ve dosya ekranları) henüz yalnızca Türkçedir. `docs/` altındaki belgelerin çoğu da Türkçedir.
 
 Tam liste: [`docs/GUVENLIK_MODELI.md`](docs/GUVENLIK_MODELI.md) §8.
 
@@ -174,8 +175,15 @@ Tam liste: [`docs/GUVENLIK_MODELI.md`](docs/GUVENLIK_MODELI.md) §8.
 
 ## Katkıda bulunma
 
-Sorunlar (issue) ve çekme istekleri (PR) memnuniyetle karşılanır. Önce [Geliştirme](#geliştirme) bölümündeki kontrolleri çalıştırın.
-Katkılar Apache-2.0 lisansıyla verilir (lisansın 5. maddesi).
+Sorunlar (issue) ve çekme istekleri (PR) memnuniyetle karşılanır. İş akışı ve çalıştırılacak kontroller için
+[`CONTRIBUTING.md`](CONTRIBUTING.md) dosyasına bakın; iyi bir ilk katkı, yalnızca Türkçe kalan arayüz metinlerini ARB dosyalarına
+taşımaktır. Soru ve fikirler için [Discussions](https://github.com/me12-max/MekanZeka/discussions) açıktır. Katkılar Apache-2.0
+lisansıyla verilir (lisansın 5. maddesi).
+
+## Güvenlik
+
+Zafiyetleri herkese açık issue yerine **gizli olarak** bildirin (Security sekmesi, "Report a vulnerability"). Ayrıntı ve kapsam:
+[`SECURITY.md`](SECURITY.md).
 
 ## Lisans
 

@@ -1,0 +1,45 @@
+name: Feature request / Özellik isteği
+description: Suggest an idea / Bir fikir önerin
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Sorun
+      description: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / Öneri
+      description: What would you like MekanZeka to do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / Düşünülen alternatifler
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Alan
+      options:
+        - App UI
+        - Agent and approvals
+        - Terminal
+        - Workspace and files
+        - GitHub integration
+        - Audit log
+        - WASM runtime
+        - Server / API
+        - Build and CI
+        - Documentation
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on this myself

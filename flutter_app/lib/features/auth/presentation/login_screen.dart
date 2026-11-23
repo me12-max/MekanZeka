@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../../ui/design/mekan_theme.dart';
 import '../data/auth_service.dart';
 import 'auth_providers.dart';
@@ -19,6 +20,7 @@ class LoginScreen extends ConsumerWidget {
     final auth = ref.watch(authControllerProvider);
     final busy = auth.isBusy;
     final t = MekanThemeTokens.of(context);
+    final l = context.l10n;
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -52,7 +54,7 @@ class LoginScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Denetlenebilir AI kodlama agent’ı',
+                    l.loginTagline,
                     textAlign: TextAlign.center,
                     style: MekanTypography.uiBody.copyWith(
                       color: t.textSecondary,
@@ -70,7 +72,7 @@ class LoginScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
-                          'Devam etmek için giriş yap',
+                          l.loginPanelTitle,
                           style: MekanTypography.uiBody.copyWith(
                             fontWeight: FontWeight.w600,
                             color: t.textPrimary,
@@ -78,7 +80,7 @@ class LoginScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Hesabın yalnızca bu cihazda tutulur. Sunucu yok.',
+                          l.loginPanelSubtitle,
                           style: MekanTypography.uiCaption.copyWith(
                             color: t.textSecondary,
                           ),
@@ -86,8 +88,8 @@ class LoginScreen extends ConsumerWidget {
                         const SizedBox(height: 20),
                         _ProviderButton(
                           label: AuthConfig.googleConfigured
-                              ? 'Google ile devam et'
-                              : 'Google (yapılandırılmadı)',
+                              ? l.loginGoogle
+                              : l.loginGoogleUnconfigured,
                           icon: Icons.g_mobiledata_rounded,
                           enabled: !busy && AuthConfig.googleConfigured,
                           onPressed: () => ref
@@ -97,8 +99,8 @@ class LoginScreen extends ConsumerWidget {
                         const SizedBox(height: 10),
                         _ProviderButton(
                           label: AuthConfig.githubConfigured
-                              ? 'GitHub ile devam et'
-                              : 'GitHub (yapılandırılmadı)',
+                              ? l.loginGithub
+                              : l.loginGithubUnconfigured,
                           icon: Icons.code,
                           enabled: !busy && AuthConfig.githubConfigured,
                           onPressed: () => ref
@@ -113,7 +115,7 @@ class LoginScreen extends ConsumerWidget {
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 12),
                               child: Text(
-                                'veya',
+                                l.loginOr,
                                 style: MekanTypography.uiCaption.copyWith(
                                   color: t.textSecondary,
                                 ),
@@ -137,7 +139,7 @@ class LoginScreen extends ConsumerWidget {
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
-                          child: const Text('Misafir olarak devam et'),
+                          child: Text(l.loginGuest),
                         ),
                       ],
                     ),
@@ -170,7 +172,7 @@ class LoginScreen extends ConsumerWidget {
                   ],
                   const SizedBox(height: 32),
                   Text(
-                    'Misafir modunda tüm özellikler çalışır; kimlik kaydedilmez.',
+                    l.loginGuestNote,
                     textAlign: TextAlign.center,
                     style: MekanTypography.uiCaption.copyWith(
                       color: t.textTertiary,
