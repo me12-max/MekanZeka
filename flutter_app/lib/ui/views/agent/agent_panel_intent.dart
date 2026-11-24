@@ -119,7 +119,7 @@ class _IntentCardState extends State<_IntentCard> {
   Widget build(BuildContext context) {
     final t = MekanThemeTokens.of(context);
     final p = widget.preview;
-    final hot = p.risk == 'yüksek' || p.risk == 'kritik';
+    final hot = const {'yüksek', 'kritik', 'high', 'critical'}.contains(p.risk);
     final isLight = Theme.of(context).brightness == Brightness.light;
     final warning = isLight ? MekanLightStatus.warning : MekanStatus.warning;
     final color = hot ? warning : t.textSecondary;
@@ -127,8 +127,8 @@ class _IntentCardState extends State<_IntentCard> {
     final summary = [
       context.l10n.intent,
       if (n > 0) context.l10n.goalCount(n),
-      'risk ${p.risk}',
-      if (p.hasQuestion) 'belirsizlik var',
+      context.l10n.intentRiskSummary(localizedIntentRisk(p.risk, context.l10n)),
+      if (p.hasQuestion) context.l10n.intentNeedsClarification,
     ].join(' · ');
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
@@ -202,3 +202,13 @@ class _IntentCardState extends State<_IntentCard> {
     );
   }
 }
+
+/// Rust niyet önerisi risk düzeyini Türkçe verir (düşük|orta|yüksek|kritik); arayüz dilinde gösterilir.
+/// İngilizce ham değerler de kabul edilir; bilinmeyen değer olduğu gibi döner.
+String localizedIntentRisk(String raw, AppLocalizations l) => switch (raw) {
+      'düşük' || 'low' => l.riskLow,
+      'orta' || 'medium' => l.riskMedium,
+      'yüksek' || 'high' => l.riskHigh,
+      'kritik' || 'critical' => l.riskCritical,
+      _ => raw,
+    };

@@ -51,10 +51,12 @@ abstract class AppLocalizations {
   String get addNodeTitle;
   String get addStep;
   String get addressRequired;
+  String get agentClarificationLabel;
   String get agentDetail;
   String get agentEmpty;
   String get agentHintMessage;
   String get agentHintObjective;
+  String get agentHintStartSession;
   String get agentId;
   String get agentManagement;
   String get agentNoSession;
@@ -63,6 +65,9 @@ abstract class AppLocalizations {
   String get agentPrimaryHintTitle;
   String get agentStarted;
   String get agentSummary;
+  String get agentTabApprovals;
+  String get agentTabChat;
+  String get agentTabPlan;
   String get agentTitle;
   String get aiAssistant;
   String get aiInference;
@@ -89,6 +94,7 @@ abstract class AppLocalizations {
   String get appTitle;
   String get apply;
   String get approvalDenied;
+  String get approvalRejected;
   String get approvalsEmptyHint;
   String get approve;
   String get approved;
@@ -301,11 +307,13 @@ abstract class AppLocalizations {
   String get hash64Hint;
   String get healthy;
   String get hide;
+  String get hideDiff;
   String get idCopied;
   String get importFromDevice;
   String get importFromDeviceHint;
   String get increase;
   String get intent;
+  String get intentNeedsClarification;
   String get invalidAnchor;
   String get keepLocal;
   String get keyboardShortcuts;
@@ -449,6 +457,10 @@ abstract class AppLocalizations {
   String get restore;
   String get restoreConfirmTitle;
   String get retry;
+  String get riskCritical;
+  String get riskHigh;
+  String get riskLow;
+  String get riskMedium;
   String get riskPrefix;
   String get runAction;
   String get runCommandBody;
@@ -517,11 +529,13 @@ abstract class AppLocalizations {
   String get statusBar;
   String get statusCompleted;
   String get statusFailed;
+  String get statusIdle;
   String get statusLabel;
   String get statusPending;
   String get statusRunning;
   String get statusUnknown;
   String get statusWaiting;
+  String get statusWaitingApproval;
   String get stay;
   String get stepName;
   String get steps;
@@ -638,6 +652,7 @@ abstract class AppLocalizations {
   String githubConnectionOk(String summary);
   String goalCount(int n);
   String highRiskExcluded(int count);
+  String intentRiskSummary(String risk);
   String kindValue(String kind);
   String listRefreshFailed(String error);
   String modelsFetchFailed(String error);

@@ -121,16 +121,16 @@ _SessionVisual _sessionVisual(BuildContext context, String status) {
   final warning = isLight ? MekanLightStatus.warning : MekanStatus.warning;
 
   return switch (status) {
-    'idle' => _SessionVisual(t.textTertiary, Icons.radio_button_unchecked, 'Beklemede'),
+    'idle' => _SessionVisual(t.textTertiary, Icons.radio_button_unchecked, context.l10n.statusIdle),
     'planning' => _SessionVisual(t.accent, Icons.account_tree_outlined, context.l10n.planning),
     'executing' || 'running' =>
       _SessionVisual(t.accent, Icons.play_circle_outline, context.l10n.statusRunning),
     'waitingApproval' || 'waiting_approval' =>
-      _SessionVisual(warning, Icons.hourglass_top, 'Onay bekliyor'),
+      _SessionVisual(warning, Icons.hourglass_top, context.l10n.statusWaitingApproval),
     'completed' || 'done' =>
       _SessionVisual(success, Icons.check_circle_outline, context.l10n.statusCompleted),
     'failed' || 'error' =>
-      _SessionVisual(danger, Icons.error_outline, 'Hata'),
+      _SessionVisual(danger, Icons.error_outline, context.l10n.errorLabel),
     'cancelled' =>
       _SessionVisual(t.textTertiary, Icons.do_not_disturb, context.l10n.cancelled),
     _ => _SessionVisual(t.textSecondary, Icons.info_outline, status),
@@ -209,12 +209,12 @@ class _TabBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          chip(_AgentTab.chat, 'Sohbet'),
-          chip(_AgentTab.plan, 'Plan'),
-          chip(_AgentTab.changes, 'Dosyalar'),
+          chip(_AgentTab.chat, context.l10n.agentTabChat),
+          chip(_AgentTab.plan, context.l10n.agentTabPlan),
+          chip(_AgentTab.changes, context.l10n.files),
           chip(
             _AgentTab.approvals,
-            'Onay',
+            context.l10n.agentTabApprovals,
             badge: pendingApprovals,
           ),
         ],

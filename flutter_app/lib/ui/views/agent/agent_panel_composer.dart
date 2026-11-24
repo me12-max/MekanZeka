@@ -344,7 +344,7 @@ class _ComposerState extends State<_Composer> {
                   decoration: InputDecoration(
                     hintText: widget.enabled
                         ? context.l10n.agentHintMessage
-                        : 'Önce “Yeni oturum” başlatın',
+                        : context.l10n.agentHintStartSession,
                     hintStyle: MekanTypography.uiCaption.copyWith(
                       color: t.textTertiary,
                     ),

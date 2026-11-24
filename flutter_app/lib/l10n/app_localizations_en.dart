@@ -40,6 +40,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get addressRequired => 'Address cannot be empty.';
   @override
+  String get agentClarificationLabel => 'Clarification';
+  @override
   String get agentDetail => 'Agent detail';
   @override
   String get agentEmpty => 'No agents yet\nStart an agent by setting an objective';
@@ -47,6 +49,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agentHintMessage => 'Write a message to the agent…';
   @override
   String get agentHintObjective => 'Write a goal for the agent…';
+  @override
+  String get agentHintStartSession => 'Start a “New session” first';
   @override
   String get agentId => 'Agent ID';
   @override
@@ -63,6 +67,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agentStarted => 'Agent started';
   @override
   String get agentSummary => 'Agent summary';
+  @override
+  String get agentTabApprovals => 'Approvals';
+  @override
+  String get agentTabChat => 'Chat';
+  @override
+  String get agentTabPlan => 'Plan';
   @override
   String get agentTitle => 'Agent';
   @override
@@ -115,6 +125,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get apply => 'Apply';
   @override
   String get approvalDenied => 'Approval denied';
+  @override
+  String get approvalRejected => 'Rejected';
   @override
   String get approvalsEmptyHint => 'Appears here when a risky command is about to run.';
   @override
@@ -540,6 +552,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hide => 'Hide';
   @override
+  String get hideDiff => 'Hide diff';
+  @override
   String get idCopied => 'ID copied';
   @override
   String get importFromDevice => 'Import from device';
@@ -549,6 +563,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get increase => 'Increase';
   @override
   String get intent => 'Intent';
+  @override
+  String get intentNeedsClarification => 'needs clarification';
   @override
   String get invalidAnchor => 'Invalid anchor';
   @override
@@ -836,6 +852,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get retry => 'Retry';
   @override
+  String get riskCritical => 'critical';
+  @override
+  String get riskHigh => 'high';
+  @override
+  String get riskLow => 'low';
+  @override
+  String get riskMedium => 'medium';
+  @override
   String get riskPrefix => 'Risk: ';
   @override
   String get runAction => 'Run';
@@ -972,6 +996,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get statusFailed => 'Failed';
   @override
+  String get statusIdle => 'Idle';
+  @override
   String get statusLabel => 'Status';
   @override
   String get statusPending => 'Pending';
@@ -981,6 +1007,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusUnknown => 'Unknown status';
   @override
   String get statusWaiting => 'Waiting';
+  @override
+  String get statusWaitingApproval => 'Waiting for approval';
   @override
   String get stay => 'Stay';
   @override
@@ -1213,6 +1241,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String goalCount(int n) => '$n goals';
   @override
   String highRiskExcluded(int count) => '$count high-risk request(s) are not included in bulk approve; review them one by one.';
+  @override
+  String intentRiskSummary(String risk) => 'risk $risk';
   @override
   String kindValue(String kind) => 'Type: $kind';
   @override

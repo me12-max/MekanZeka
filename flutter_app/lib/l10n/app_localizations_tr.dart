@@ -40,6 +40,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get addressRequired => 'Adres boş olamaz.';
   @override
+  String get agentClarificationLabel => 'Netleştirme';
+  @override
   String get agentDetail => 'Agent Detayı';
   @override
   String get agentEmpty => 'Henüz agent yok\nBir hedef belirleyerek agent başlat';
@@ -47,6 +49,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get agentHintMessage => 'Agent’a mesaj yazın…';
   @override
   String get agentHintObjective => 'Agent’a bir hedef yazın…';
+  @override
+  String get agentHintStartSession => 'Önce “Yeni oturum” başlatın';
   @override
   String get agentId => 'Agent ID';
   @override
@@ -63,6 +67,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get agentStarted => 'Agent başlatıldı';
   @override
   String get agentSummary => 'Agent özeti';
+  @override
+  String get agentTabApprovals => 'Onay';
+  @override
+  String get agentTabChat => 'Sohbet';
+  @override
+  String get agentTabPlan => 'Plan';
   @override
   String get agentTitle => 'Agent';
   @override
@@ -115,6 +125,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apply => 'Uygula';
   @override
   String get approvalDenied => 'Onay reddedildi';
+  @override
+  String get approvalRejected => 'Reddedildi';
   @override
   String get approvalsEmptyHint => 'Riskli bir komut çalıştırılmak istendiğinde burada görünür.';
   @override
@@ -540,6 +552,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get hide => 'Gizle';
   @override
+  String get hideDiff => 'Diff\'i gizle';
+  @override
   String get idCopied => 'Kimlik kopyalandı';
   @override
   String get importFromDevice => 'Cihazdan içe aktar';
@@ -549,6 +563,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get increase => 'Büyüt';
   @override
   String get intent => 'Niyet';
+  @override
+  String get intentNeedsClarification => 'belirsizlik var';
   @override
   String get invalidAnchor => 'Geçersiz çıpa';
   @override
@@ -836,6 +852,14 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get retry => 'Yeniden dene';
   @override
+  String get riskCritical => 'kritik';
+  @override
+  String get riskHigh => 'yüksek';
+  @override
+  String get riskLow => 'düşük';
+  @override
+  String get riskMedium => 'orta';
+  @override
   String get riskPrefix => 'Risk: ';
   @override
   String get runAction => 'Çalıştır';
@@ -972,6 +996,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get statusFailed => 'Başarısız';
   @override
+  String get statusIdle => 'Beklemede';
+  @override
   String get statusLabel => 'Durum';
   @override
   String get statusPending => 'Beklemede';
@@ -981,6 +1007,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statusUnknown => 'Durum Bilinmiyor';
   @override
   String get statusWaiting => 'Bekliyor';
+  @override
+  String get statusWaitingApproval => 'Onay bekliyor';
   @override
   String get stay => 'Kal';
   @override
@@ -1213,6 +1241,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String goalCount(int n) => '$n hedef';
   @override
   String highRiskExcluded(int count) => '$count yüksek riskli istek toplu onaya dahil değil; tek tek incele.';
+  @override
+  String intentRiskSummary(String risk) => 'risk $risk';
   @override
   String kindValue(String kind) => 'Tür: $kind';
   @override

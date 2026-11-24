@@ -133,7 +133,8 @@ class _AgentPanelState extends State<AgentPanel> {
               final choice = await _showClarifyDialog(this.context, preview);
               if (choice == null || !mounted) return false;
               if (choice.answer.isNotEmpty) {
-                objective = '$objective\n\nNetleştirme: ${choice.answer}';
+                objective =
+                    '$objective\n\n${this.context.l10n.agentClarificationLabel}: ${choice.answer}';
               }
             }
             // Önceki davranış korunur: oturum çalışırken composer bloklanmaz.

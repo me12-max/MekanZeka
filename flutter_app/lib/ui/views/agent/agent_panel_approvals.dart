@@ -124,9 +124,9 @@ class _ApprovalCard extends StatelessWidget {
               ),
               Text(
                 switch (approval.status) {
-                  ApprovalStatus.pending => 'Bekliyor',
+                  ApprovalStatus.pending => context.l10n.statusWaiting,
                   ApprovalStatus.approved => context.l10n.approved,
-                  ApprovalStatus.rejected => 'Reddedildi',
+                  ApprovalStatus.rejected => context.l10n.approvalRejected,
                   ApprovalStatus.expired => context.l10n.expired,
                 },
                 style: MekanTypography.uiMicro.copyWith(

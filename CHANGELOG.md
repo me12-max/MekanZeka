@@ -14,6 +14,7 @@ Doğrulama notu: "doğrulandı" yalnız komutun çıktısı görülmüşse yazı
 - Belgeler: `docs/MIMARI.md`, `docs/GITHUB.md`, `docs/GELISTIRME_VE_CI.md`, `docs/PERFORMANS.md`, `docs/SURUM_DONDURMA.md`; `scripts/freeze_check.sh`.
 
 ### Değişti
+- Dil: agent paneli (sekmeler, oturum durumları, onay/diff/niyet metinleri) İngilizce/Türkçe oldu. Rust'tan gelen denetim özetleri Türkçe kalır.
 - Dil: varsayılan arayüz dili **İngilizce**; Ayarlar → Dil ile English/Türkçe seçilir (tercih saklanır). Giriş ve hesap ekranları yerelleştirildi. Koda gömülü ~500 Türkçe metin henüz taşınmadı (`docs/I18N.md`).
 - Giriş: Google düğmesi varsayılan olarak kapalı (`GOOGLE_SIGNIN_ENABLED=true` derleme bayrağıyla açılır); yapılandırılmamış Google girişi artık hata ekranı yerine devre dışı düğme gösterir. GitHub düğmesiyle aynı davranış.
 - Lisans: proje **Apache-2.0** altında yayımlanır. `LICENSE` ve `NOTICE` eklendi; alt crate'ler (`mekanzeka-terminal`, `mekanzeka-intent`, `mekanzeka-workspace`) MIT'ten Apache-2.0'a hizalandı. Kök crate ve SDK'lar zaten Apache-2.0'dı.

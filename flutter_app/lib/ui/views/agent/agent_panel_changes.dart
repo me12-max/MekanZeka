@@ -263,7 +263,7 @@ class _ChangeDiffInlineState extends State<_ChangeDiffInline> {
               ),
               label: Text(
                 _open
-                    ? 'Diff\'i gizle'
+                    ? context.l10n.hideDiff
                     : (e == null || e.isEmpty
                         ? context.l10n.showDiff
                         : context.l10n.showDiffStats(e.added, e.removed)),
