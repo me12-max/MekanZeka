@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: ${{ env.RUST_VERSION }}
@@ -53,7 +53,7 @@ jobs:
       # Önceki sonuçlar (karşılaştırma tabanı). Her çalışma yeni anahtarla kaydedilir,
       # restore-keys en sonuncuyu getirir.
       - name: Önceki ölçümleri geri yükle
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: target/criterion
           key: criterion-${{ github.run_id }}
